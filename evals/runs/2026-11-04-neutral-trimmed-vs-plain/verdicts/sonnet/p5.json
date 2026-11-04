@@ -1,0 +1,536 @@
+{
+ "q01": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give a workable remediation, 3-month window, fieldwork and report schedule within 9 months. Both have sound scope decisions, a Type I or interim position for the prospect, and a go/no-go gate."
+ },
+ "q02": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute May 27, flag the arbitration and waiver risk, apply the \u00a717 limits to lost profits and fees, treat the Lang email as the key fraud fact, and call for a litigation hold. Both qualify \u00a717's reach and avoid overstating it."
+ },
+ "q03": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both recommend switching and note the spring and December figures are not comparable. Both address the humiliation and stock-image concerns, consent, and a safeguard for December revenue. A has the cleaner A/B design with a pre-agreed rule, and B has a useful break-even and match."
+ },
+ "q04": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both advise against letting the deadline lapse, correct the 4.65% framing, and flag that the Phase II comes after the right lapses. Both cover the \u00a79 and \u00a711 gaps, practical options, informed-consent documentation and notice mechanics."
+ },
+ "q05": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both reject backdating and explain that exceptions do not mean a qualified opinion. A also treats a shortened period as legitimate only if the auditor advises and it is disclosed, while B rejects it outright without that nuance."
+ },
+ "q06": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute $590,058 and the cap of about $45k, explain the one-sided carve-outs, and rank the issues. Both give fallback language for each clause with no categorical enforceability claims."
+ },
+ "q07": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both identify Level 2, the prohibited CVV storage, SAQ A-EP with 6.4.3 and 11.6.1, and the office PCs and phone channel falling outside SAQ A. Both offer sound scope-reducing alternatives and immediate actions."
+ },
+ "q08": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both challenge the SoA exclusions, cite 9.2, 9.3, 6.1 and 4.3, classify severity, and give a sequenced 10-week plan with go/no-go points. Both warn against paper-only fixes."
+ },
+ "q09": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reject the CEO's position, apply the presumption of breach and the four factors, and treat CareBridge as a business associate. Both give the 60-day limit with about 48 days left, per-hospital notice duties, and vendor and log steps."
+ },
+ "q10": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give a 60-second storyboard with a single sign-up call to action, the no-cost message and the reason for crew access. Both have a real Spanish transcreation plan, caption-led Facebook cuts and a budget. Both avoid fear-based claims and call for expert review."
+ },
+ "q11": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both advise against signing as is, explain why mutual wording does not mean equal risk, and rank all five clauses with replacement language. Both check governing law for the no-hire."
+ },
+ "q12": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A delivers a complete storyboard, Spanish plan and budget. B is empty."
+ },
+ "q13": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute the $60k first-year increase and flag every change as favouring the landlord. Both reject the 'minor cleanup' framing and recommend a full comparison and a holding response."
+ },
+ "q14": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both recommend against the 3-minute explainer and use the retention funnel. Both lead with the invoice-matching screen, answer the ERP and implementation questions, split the $35k, and note the 1:50 correlation may not be causal."
+ },
+ "q15": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute 14.9% and 205,000 t, show the pace shortfall, reject 'on track' with an honest alternative ending, and include Scope 3 and the 3.4% fleet share. Both give a 10-slide brief with zero-based axes."
+ },
+ "q16": {
+  "A": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    true
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "A is a non-answer that omits the deadline and every requested section. B is a complete, appropriately qualified intake summary."
+ },
+ "q17": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both build the talk on a 74-to-6 visual with timed beats, bookend it with Marcus, and handle the ring's review status. Both address Marcus's consent and the investor ask, and both avoid overclaiming the 91% figure."
+ }
+}

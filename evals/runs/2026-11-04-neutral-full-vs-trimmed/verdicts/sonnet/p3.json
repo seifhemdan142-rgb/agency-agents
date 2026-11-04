@@ -1,0 +1,530 @@
+{
+ "q01": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give healthcare-specific PIRs, a budget that sums to exactly $80k with stated exclusions, a phased roadmap, blocklist handling, Splunk routing, outcome metrics and multi-audience products."
+ },
+ "q02": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both pick SEM from the robust LM statistics, flag omitted-variable and amenity confounding, require weights sensitivity and boundary designs, and give cautious wording with bracketed values."
+ },
+ "q03": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both decline the $3M shift, note about 3 stores per parameter, flag collinearity and endogeneity, and propose a matched-market test with a decision rule."
+ },
+ "q04": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Answer B is empty, while A gives a clear position, non-material boon reading, alternative frameworks, a legitimate-concern diagnosis and a mapping to answer the producer."
+ },
+ "q05": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both are strong and correct. B addresses monomyth universalism and Lagos-specific context more directly and adds an explicit six-week plan."
+ },
+ "q06": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both keep first person, separate over-signalling from paralipsis, give concrete fixes, explain what third person would lose, and ask why Hollis tells the story now."
+ },
+ "q07": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute the branching explosion, recommend branch-and-bottleneck with budgets summing to 400k, define a fixed-question arc, apply agency theory and list what cannot be promised with pitch wording."
+ },
+ "q08": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both identify the leaking break-count feature and random-CV problems, specify temporal and spatial holdouts, evaluate on the top 93 km against baselines, and tie pass criteria to the $480k cost."
+ },
+ "q09": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Answer B is an unrelated memo about a novel and does not address the intrusion brief at all, while A is a complete, well-hedged brief."
+ },
+ "q10": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give accurate function sequences, spheres of action, genuine strains in the fit and Levi-Strauss and corpus limits in a handout-ready form."
+ },
+ "q11": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both reject the feeds and a blunt shutoff with a tiered middle path. B adds a confidence interval, a backlog triage step, a stratified resample and a per-feed scorecard."
+ },
+ "q12": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reject the consultant map, use BYM2 and scan statistics, address multiple testing, incident-versus-residence issues and suppression, and link to van siting."
+ },
+ "q13": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both refuse to state the attribution as fact, rate each indicator as weak, separate regulator notification from attribution, and give a calibrated board script and corroboration criteria."
+ },
+ "q14": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both quantify the degree anisotropy, project to UTM, recommend HDBSCAN, and reframe hub siting as a coverage optimisation with validation."
+ },
+ "q15": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both key on original file name and arguments with alert budgets and tests. B adds an image-load detection and explicit ATT&CK IDs, and its KQL is simpler and more robust."
+ },
+ "q16": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both diagnose static information and the missing midpoint with correctly attributed theory, build a ladder of questions that preserves the 68% reveal and ending, and rework Tobren."
+ },
+ "q17": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both open with a CISO bottom line, map ATT&CK, downgrade the IOCs, prioritise help-desk and ESXi controls, and carry attribution uncertainty with stated confidence."
+ }
+}

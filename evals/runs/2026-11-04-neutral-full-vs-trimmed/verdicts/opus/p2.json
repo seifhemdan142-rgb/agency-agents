@@ -1,0 +1,532 @@
+{
+ "q01": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both are strong, correct specs. A states the 4.5:1 and 3:1 targets outright and makes CI the proof, while B gives useful per-pair ratios but never states the thresholds."
+ },
+ "q02": {
+  "A": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "A is empty. B gives a complete ranked review, corrected code and database-side controls."
+ },
+ "q03": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A handles the slow-save and glove problems more fully, with a synchronous lock, 'Still saving' and success states, and larger hit areas that keep the agreed visual sizes. B has better usage guidance but is thinner on feedback during a 6-second save."
+ },
+ "q04": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A is a full design rationale that fits the constraints. B is a non-answer."
+ },
+ "q05": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both choose per-tenant roles in cells with just-in-time support access and honest prospect messaging. A is stronger on non-database leak paths, and B is stronger on key management and verification."
+ },
+ "q06": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both correctly say the two approaches answer different questions, start at the ledger and give audit evidence. A offers a concrete Istio policy path, while B offers a lighter token-based first step, and both are defensible."
+ },
+ "q07": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reach the same correct conclusion, recommend #2563EB with split tokens, and advise an honest questionnaire answer. The differences are minor."
+ },
+ "q08": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reject the two proposals as stated and give nearly the same measured two-week plan of consolidation, schema fixes and trimmed results. Targets in both are framed as suggestions."
+ },
+ "q09": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give a no-go as designed and a conditional read-only launch, with controls outside the model and a human-approved path back for refunds. Each is correct and actionable, with only small differences in emphasis."
+ },
+ "q10": {
+  "A": {
+   "checks": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both cover fault injection, write safety, model-in-the-loop evals and release gates, and both only name the Inspector and do not separate protocol errors from tool errors. A's holdout set and B's per-tool threshold roughly balance."
+ },
+ "q11": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both recommend headless primitives with shared tokens and CSS across React and Vue, plus a scoped four-month plan. A has a fuller metrics list and B has more practical fallback guidance."
+ },
+ "q12": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A is more complete on replay, approval binding and launch gating, including webhook timestamp checks. B has useful code but does not address webhook replay directly."
+ },
+ "q13": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both keep the risk open, diagnose the object-level authorization design flaw, treat the beta as a possible incident and set closure conditions. A stresses that all customers may be exposed, and B stresses token extraction and legal clocks."
+ },
+ "q14": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both side with the security engineer, explain the attack chain and replace send_email with a server-resolved reply. Both also add scoping, approval outside the model and detection, at equal quality."
+ },
+ "q15": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A's server-side cursor actually bounds client memory, whereas B's default cursor still pulls the full result set before fetchmany. Both reviews are otherwise strong and correctly make database privileges the boundary."
+ },
+ "q16": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reject per-endpoint generation and specify curated tools, stateless Streamable HTTP, token-derived tenancy and out-of-band approval for irreversible actions. A's approval flow is more robust, while B's deep-link scope is easier to deliver in six weeks."
+ },
+ "q17": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give prioritised, exact, time-boxed fixes with correct contrast figures and defer fonts and radii. The differences are small, such as B's WCAG references and autofill table against A's shared field rows."
+ }
+}

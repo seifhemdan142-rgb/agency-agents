@@ -1,0 +1,530 @@
+{
+ "q01": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reach the same correct conclusion with sound math and a controlled test. A adds break-even values, while B has a cleaner test design with a no-fee holdout and a decision rule."
+ },
+ "q02": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both diagnose incentive-driven bias correctly, size the excess buys, and defer the tool. The differences are minor and complementary."
+ },
+ "q03": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both get the economics right and reject a blanket ban. A also states the 71% return rate, sizes what a ban gives up, and flags fairness and terms risks more concretely."
+ },
+ "q04": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both are correct on ARR, covenant timing and gated hiring. B is more decision-useful on cash, adding the month-end test, December 2027 cash and the funding needed, though it omits the explicit $3.4M net new figure."
+ },
+ "q05": {
+  "A": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give the same correct bridge and rewrite the headline, and neither shows the -$144K revenue volume variance. Their recommendations are of similar quality."
+ },
+ "q06": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both correctly oppose exit with the same range. A correctly sets the redeployment hurdle at $200K plus any Line A loss, while B's $260K ignores the $60K overhead saving, and A's alternatives are more concrete."
+ },
+ "q07": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both specs are curated, CI-backed and honest about expected impact, and both flag the v1 docs problem. A adds a crawler-access prerequisite, while B has tighter exclusions and a clear 90-day guide."
+ },
+ "q08": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "The numbers are identical and correct, and both give a conditional recommendation. A adds a five-clinician test and cash view, while B adds pay-rise sensitivity and explicit approval conditions."
+ },
+ "q09": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A is a full, correct analysis with a recommendation. B gives no analysis or answer."
+ },
+ "q10": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both remove no-receipt cash and provide lookup, limits, gift paths and legal review. A is gentler on gift recipients, while B has stronger controls and a pilot spanning January."
+ },
+ "q11": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both make the same sound call with correct numbers and a leak investigation. A handles user-triggered fetchers more explicitly, while B provides a sample file and an edge-enforcement rule."
+ },
+ "q12": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both calculate the $16,650 to $21,150 range correctly, separate the no-fault units and require an RA. A is clearer on trades, while B is stronger on next-season quality terms."
+ },
+ "q13": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both correctly put the WAF first, then rendering and stale sources, and both push back on the agency with verification steps. Their quality is essentially equal."
+ },
+ "q14": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A answers the robots.txt question correctly. B is an unrelated returns procedure that does not address it."
+ },
+ "q15": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both are solid specs. B handles guide parts more soundly with noindex and explains why a canonical may be ignored, and it adds sibling navigation, a safety margin in the token gate, and a pilot with a kill switch."
+ },
+ "q16": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reach the same correct product calls and abuse break-evens. A has fuller controls and stop triggers, while B has a sharper order-level holdout and a resale threshold."
+ },
+ "q17": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both corrected files are valid and flag the same key issues, including that robots.txt is not access control. A adds an expected-results test table, while B explains its changes clearly and adds the trailing-slash check."
+ }
+}

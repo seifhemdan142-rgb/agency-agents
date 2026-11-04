@@ -1,0 +1,532 @@
+{
+ "q01": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give sound tiered specs and safe phased rollouts. A provides per-pair ratios but never states the 4.5:1 target, while B states targets and CI checks but gives no ratios, so the differences offset."
+ },
+ "q02": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A's per-tenant login roles enforce isolation even against SQL injection, whereas B's shared role with SET LOCAL ROLE, though honestly disclosed, does not stop arbitrary SQL. A also flags the past-access attribution gap."
+ },
+ "q03": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both reviews are accurate and complete. A's corrected code goes further with a single-statement named cursor, a schema discovery tool and a result size cap, while B defers discovery but adds useful role SQL."
+ },
+ "q04": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A delivers a full ranked review and corrected code. B is a non-answer."
+ },
+ "q05": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reject per-endpoint generation and propose nearly the same curated tools, OAuth design and out-of-band confirmation. A's response size cap and B's exit criteria and cut order roughly balance."
+ },
+ "q06": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "B gives a more complete ranked plan, including binding approvals to payment details, webhook replay protection and a contingency if time slips. A has an explicit trust-boundary table and useful snippets but is weaker on webhook replay."
+ },
+ "q07": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both are buildable specs with the same core sizes, colours, glove override, synchronous lock and idempotency note, and differences are minor."
+ },
+ "q08": {
+  "A": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both are usable contractor plans with Inspector, fault mocks, repeated evals and release gates. B is more explicit on initialization and unknown-outcome writes, while A has more concrete fault scenarios and end-to-end tasks."
+ },
+ "q09": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reach the same correct recommendation: measure, consolidate, fix schemas, trim results, rewrite descriptions selectively and defer the split, all within two weeks."
+ },
+ "q10": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both correctly side with the security engineer, explain the attack chain and prioritize the same server-side recipient lock and external human approval."
+ },
+ "q11": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both recommend headless primitives on shared tokens and CSS with Vue covered, and both start with token consolidation. A's metrics and B's Radix plus Reka directness are about equally useful."
+ },
+ "q12": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both correctly apply the large-text definition, recommend #2563EB with a brand and UI token split, and advise an honest questionnaire response."
+ },
+ "q13": {
+  "A": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "A answers a different question with a payments threat model and never addresses the code. B delivers the requested ranked review and corrected code."
+ },
+ "q14": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both explain that the two approaches answer different questions, start at the ledger with default-deny, weigh mesh cost and alternatives, and list audit evidence. B's concrete policy and A's broader bypass coverage balance."
+ },
+ "q15": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give nearly identical prioritized fixes with exact values and time estimates that fit one engineer-day, deferring fonts and radii."
+ },
+ "q16": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reach a no-go as designed with a conditional reduced launch and strong conditions outside the model. B has more concrete exploit detail, while A has clearer phasing and decisions for the CTO."
+ },
+ "q17": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both keep the risk open, diagnose BOLA and optional ownership checks, require a log look-back and legal involvement, and set measurable closure conditions."
+ }
+}

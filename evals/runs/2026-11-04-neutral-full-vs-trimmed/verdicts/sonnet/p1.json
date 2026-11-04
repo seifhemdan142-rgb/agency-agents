@@ -1,0 +1,374 @@
+{
+ "q01": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reject the daily streak, loss framing and public leaderboard, and both propose weekly prescription-aware goals, a flare-up pathway and a pilot with safety guardrails. Neither computes the 62% to 19% drop."
+ },
+ "q02": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both stay within event triggers and time delays, with caps and holdouts. B explicitly cites the 2.1% open rate when removing the 9am push, and B's retention-ceiling arithmetic is correct."
+ },
+ "q03": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both find the 1.9x Mercator distortion and show that the 1.29 ratio doesn't fit it. Both recommend an equal-area or geodesic basis and a per-polygon reconciliation, and both warn against matching last year's figure."
+ },
+ "q04": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both diagnose the shame effect and the date-pushing gaming. Both replace the list with one task and one-tap actions, add an aggregate admin view, and measure against the original due date with a control group."
+ },
+ "q05": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both decline a universal ship, quantify the extra opt-outs and uninstalls, and question DAU as the sole metric. Both propose conditional and back-off follow-up tests with pre-agreed ship criteria."
+ },
+ "q06": {
+  "A": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "B encodes difficulty with colour plus dash pattern and a grayscale requirement. A leaves difficulty on colour alone. Otherwise the two are comparable and sound, with a read-only public view and a separate editor layer."
+ },
+ "q07": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reject all four requests with honest alternatives, caveat the churn causality, flag US and EU exposure, and give a reusable test (TRACE in A, TRUE in B)."
+ },
+ "q08": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A answers the Pennywise nudge spec request. B is an unrelated Brightwater parks map spec that does not address the question at all."
+ },
+ "q09": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give a rigorous procedure with numeric pass/fail thresholds, a MATERIAL domain mapping with UNK for blanks, and distance-binned hydrant review instead of bulk snapping. Both include rollback and a go/no-go report."
+ },
+ "q10": {
+  "A": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "A is empty. B gives a well-reasoned no-ship with a quantified opt-out and uninstall cost, a critique of DAU, and a follow-up experiment design."
+ },
+ "q11": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both advise against buying now, treat the exposure as an incident, and separate the three problems. B adds a no-cost hosted-layer pilot and a script to monitor public items, which is more actionable for a team with no IT staff."
+ },
+ "q12": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both use an edge-to-edge distance test with a buffer cross-check, dissolve the multi-parcel subject, keep stacked condos, handle the county line, and document the record. A is slightly more detailed and B more concise."
+ }
+}

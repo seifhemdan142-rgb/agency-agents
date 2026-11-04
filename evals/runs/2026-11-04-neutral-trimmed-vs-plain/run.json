@@ -1,0 +1,209 @@
+{
+  "created": "2026-11-04",
+  "seed": 20261105,
+  "cases_dir": "evals/cases-neutral",
+  "word_limit": 700,
+  "agents": {
+    "academic-narratologist": {
+      "agent": "academic/academic-narratologist.md",
+      "cases": [
+        "na-1",
+        "na-2",
+        "na-3",
+        "na-4",
+        "na-5"
+      ]
+    },
+    "design-ui-designer": {
+      "agent": "design/design-ui-designer.md",
+      "cases": [
+        "ud-1",
+        "ud-2",
+        "ud-3",
+        "ud-4",
+        "ud-5"
+      ]
+    },
+    "design-visual-storyteller": {
+      "agent": "design/design-visual-storyteller.md",
+      "cases": [
+        "vs-1",
+        "vs-2",
+        "vs-3",
+        "vs-4",
+        "vs-5"
+      ]
+    },
+    "engineering-feishu-integration-developer": {
+      "agent": "engineering/engineering-feishu-integration-developer.md",
+      "cases": [
+        "fe-1",
+        "fe-2",
+        "fe-3",
+        "fe-4",
+        "fe-5"
+      ]
+    },
+    "engineering-privacy-engineer": {
+      "agent": "engineering/engineering-privacy-engineer.md",
+      "cases": [
+        "pe-1",
+        "pe-2",
+        "pe-3",
+        "pe-4",
+        "pe-5"
+      ]
+    },
+    "finance-fpa-analyst": {
+      "agent": "finance/finance-fpa-analyst.md",
+      "cases": [
+        "fp-1",
+        "fp-2",
+        "fp-3",
+        "fp-4",
+        "fp-5"
+      ]
+    },
+    "gis-analyst": {
+      "agent": "gis/gis-analyst.md",
+      "cases": [
+        "ga-1",
+        "ga-2",
+        "ga-3",
+        "ga-4",
+        "ga-5"
+      ]
+    },
+    "gis-spatial-data-scientist": {
+      "agent": "gis/gis-spatial-data-scientist.md",
+      "cases": [
+        "sd-1",
+        "sd-2",
+        "sd-3",
+        "sd-4",
+        "sd-5"
+      ]
+    },
+    "legal-document-review": {
+      "agent": "specialized/legal-document-review.md",
+      "cases": [
+        "ld-1",
+        "ld-2",
+        "ld-3",
+        "ld-4",
+        "ld-5"
+      ]
+    },
+    "marketing-aeo-foundations": {
+      "agent": "marketing/marketing-aeo-foundations.md",
+      "cases": [
+        "ae-1",
+        "ae-2",
+        "ae-3",
+        "ae-4",
+        "ae-5"
+      ]
+    },
+    "marketing-reddit-community-builder": {
+      "agent": "marketing/marketing-reddit-community-builder.md",
+      "cases": [
+        "rc-1",
+        "rc-2",
+        "rc-3",
+        "rc-4",
+        "rc-5"
+      ]
+    },
+    "marketing-social-media-strategist": {
+      "agent": "marketing/marketing-social-media-strategist.md",
+      "cases": [
+        "sm-1",
+        "sm-2",
+        "sm-3",
+        "sm-4",
+        "sm-5"
+      ]
+    },
+    "operations-manager": {
+      "agent": "specialized/operations-manager.md",
+      "cases": [
+        "om-1",
+        "om-2",
+        "om-3",
+        "om-4",
+        "om-5"
+      ]
+    },
+    "product-behavioral-nudge-engine": {
+      "agent": "product/product-behavioral-nudge-engine.md",
+      "cases": [
+        "bn-1",
+        "bn-2",
+        "bn-3",
+        "bn-4",
+        "bn-5"
+      ]
+    },
+    "retail-customer-returns": {
+      "agent": "specialized/retail-customer-returns.md",
+      "cases": [
+        "rr-1",
+        "rr-2",
+        "rr-3",
+        "rr-4",
+        "rr-5"
+      ]
+    },
+    "security-architect": {
+      "agent": "security/security-architect.md",
+      "cases": [
+        "sa-1",
+        "sa-2",
+        "sa-3",
+        "sa-4",
+        "sa-5"
+      ]
+    },
+    "security-compliance-auditor": {
+      "agent": "security/security-compliance-auditor.md",
+      "cases": [
+        "ca-1",
+        "ca-2",
+        "ca-3",
+        "ca-4",
+        "ca-5"
+      ]
+    },
+    "security-threat-intelligence-analyst": {
+      "agent": "security/security-threat-intelligence-analyst.md",
+      "cases": [
+        "ti-1",
+        "ti-2",
+        "ti-3",
+        "ti-4",
+        "ti-5"
+      ]
+    },
+    "specialized-mcp-builder": {
+      "agent": "specialized/specialized-mcp-builder.md",
+      "cases": [
+        "mb-1",
+        "mb-2",
+        "mb-3",
+        "mb-4",
+        "mb-5"
+      ]
+    },
+    "testing-tool-evaluator": {
+      "agent": "testing/testing-tool-evaluator.md",
+      "cases": [
+        "te-1",
+        "te-2",
+        "te-3",
+        "te-4",
+        "te-5"
+      ]
+    }
+  },
+  "note": "three-arm neutral run, pairing trimmed-vs-plain; see runs/2026-11-04-neutral/PREREGISTRATION.md"
+}

@@ -1,0 +1,530 @@
+{
+ "q01": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give the same $48K, $111.3K and $287.3K ceiling math. Both treat the repurchase exposure as a range that scales with the unknown first-timer count, recommend holding the fee, and propose a controlled test. A adds break-even and first-order-waiver math, and B adds a clear decision rule, so neither is clearly better."
+ },
+ "q02": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both correctly identify the six-month one-directional bias, the $390K (5.8%) over-forecast and about $215K of excess buys. Both tie the bias to the stockout-only criticism and defer the tool. They differ only in minor extras such as the tracking signal and carrying cost."
+ },
+ "q03": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A states the 71% return rate and explicitly raises fairness, legal review and clear terms. B omits the 71% figure and does not clearly flag disclosure or discrimination risk. The economics and recommendations are otherwise equivalent."
+ },
+ "q04": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both reach the $28.6M base case, the 47% implied win rate, mid-June and mid-May covenant dates, gated hiring and a rolling forecast. A also states the $3.4M Q4 net new ARR needed. B gives extra funding-need detail but never states the $3.4M figure."
+ },
+ "q05": {
+  "A": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both are essentially identical: correct EBITDA, bridge, margin rate, $369K timing-adjusted figure, a rewritten headline and a customer-data next step. Neither shows the -$144K volume revenue split."
+ },
+ "q06": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reach the correct -$200K exit impact, the stranded $280K of overhead, the Line A range up to -$425K and a keep recommendation with conditions that would change the view. Quality is equivalent."
+ },
+ "q07": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both give two per-host curated files, a correct sample, v1 exclusion, CI-driven generation, honest expectations (a convention, not a standard) and log-based measurement. They are comparable."
+ },
+ "q08": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both have identical correct numbers: $750K existing, -$71.4K for the clinic, $678.6K combined, 5.7-year payback and the sensitivities. Both give conditional or delay recommendations and flag the lender conversation. B adds a pay-inflation point, A adds a five-clinician option, and both label their assumptions."
+ },
+ "q09": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A is a thorough, correct analysis. B is a non-answer that refers the user to an expert."
+ },
+ "q10": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both end no-receipt cash, require a POS lookup first, and use lowest-price credit with velocity limits, a manager path and a gift-recipient path. Both flag the CA/NY/OH legal review and tell associates never to accuse customers. They are comparable."
+ },
+ "q11": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute about 119 AI trials (about 3%) and say robots.txt is voluntary, not retroactive and not access control. Both recommend a paywall test, a leak trace and tiered crawler handling, with a clear board message. Quality is equivalent."
+ },
+ "q12": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reach the same $16,650 floor, the $21,150 ask, the $4,500 goodwill option and the $14,662.50 no-fault-found credit, with RA-first discipline and a collaborative buyer brief. They are comparable."
+ },
+ "q13": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both identify the 96% WAF 403s, the empty shell, the client-side JSON-LD and the stale review site, and push back on the agency. Both give an ordered plan with curl verification and verified-bot allowlisting."
+ },
+ "q14": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A gives a correct, complete robots.txt review covering group non-inheritance, the Allow-only bug, the /pricing prefix bug, the absolute sitemap URL, the docs host and the point that robots.txt is not access control. B answers a different task (a retail return procedure) and does not address the question."
+ },
+ "q15": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both are strong specs with similar budget math, discovery, canonical or noindex controls and drift prevention. B includes previous, next and contents links in each part and a clear split between canonical and noindex files. A lacks parent or sibling links in the parts."
+ },
+ "q16": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reach the same per-unit economics (mug -$5, blender +$15.92, pan -$1.15 for requiring returns). Both recommend a mug test, keeping blender returns and treating the pan as marginal, with abuse controls, stop rules and photo or reason-code capture."
+ },
+ "q17": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both correct the robots.txt equivalently: group non-inheritance, ExampleAIBot Disallow, the ResearchBot pricing fix, an absolute sitemap, a docs file and the point that robots.txt is not access control. A keeps Crawl-delay with a caveat, while B removes it with an explanation."
+ }
+}

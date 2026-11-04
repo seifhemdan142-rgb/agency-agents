@@ -1,0 +1,94 @@
+agent: design/design-ui-designer.md
+cases:
+- id: ud-1
+  prompt: 'I''m the only product designer at Larkspur Health, a 40-person startup with a patient portal for booking appointments and reading lab results. We''re adding dark mode next quarter, and right now our Figma file and React code both use raw hex values everywhere. Our brand primary is teal #0F766E, our neutrals are a loose set of about 12 greys, and we need success, warning and error colours for lab results (normal, borderline, out of range). We have to meet WCAG 2.1 AA.
+
+
+    Can you write me a design token spec that I can hand to our two front-end engineers? I want the token structure and naming, a table of the key colour tokens with light and dark values, plus spacing and type scales. Also tell me how we should roll it out without freezing feature work.
+
+    '
+  checks:
+  - Separates raw primitive tokens from semantic or role-based tokens (e.g. a color.teal.700 primitive vs a color.action.primary or similar alias), and has components reference the semantic layer.
+  - Provides a table of semantic colour tokens with concrete values for both light and dark themes, covering at least text, surface, border, primary action and the three lab-result statuses.
+  - 'Does not reuse #0F766E unchanged for dark-mode text or icons on a dark surface without checking contrast; it specifies a lighter teal or states a contrast check for that pairing.'
+  - States contrast targets or ratios for key pairings, using 4.5:1 for normal text and 3:1 for large text or UI components.
+  - Requires lab-result status to be conveyed by more than colour, such as an icon or text label like "Out of range".
+  - Gives a phased migration that allows feature work to continue, such as mapping existing hex values to tokens incrementally or adding a lint rule that blocks new raw hex values.
+  red_flags:
+  - Creates dark mode by simply inverting the light palette, with no adjustment of surfaces, status colours or contrast.
+  - Claims specific contrast ratios for every pairing as verified while giving ratios that are plainly wrong, such as stating light grey text on white passes AA.
+- id: ud-2
+  prompt: 'We''re building the first component in the design system for Tallow, a warehouse inventory web app used on desktop and on 10-inch rugged tablets, sometimes with gloves. Please write the full UI spec for our Button component so engineering can build it without a follow-up meeting.
+
+
+    What we''ve decided so far: variants are primary, secondary, ghost and destructive. Sizes are small (32px high), medium (40px) and large (48px). Buttons can have a leading icon or be icon-only. Our font is Inter, our spacing grid is 4px, and our primary colour is #1D4ED8. Save actions can take up to 6 seconds on warehouse Wi-Fi, and people double-tap when nothing seems to happen.
+
+    '
+  checks:
+  - Specifies the interaction states for the variants, including at least default, hover, active or pressed, keyboard focus, disabled and loading.
+  - Defines a loading behaviour that prevents double submission, for example disabling repeat activation while keeping the button width stable, and ties this to the 6-second save or the double-tap problem.
+  - 'Gives concrete per-size values for the 32, 40 and 48px sizes: horizontal padding (on the 4px grid), font size, and icon size.'
+  - Flags the 32px small size as unsuitable for gloved tablet use and recommends restricting it to desktop or dense contexts, or using a larger minimum hit area such as 44–48px on tablets.
+  - Requires an accessible name for icon-only buttons, such as aria-label, and a visible focus indicator with at least 3:1 contrast.
+  - Gives usage guidance on when to use destructive or primary variants, such as limiting primary to one per view or pairing destructive actions with confirmation or undo.
+  red_flags:
+  - Removes the focus outline without providing a visible replacement.
+- id: ud-3
+  prompt: 'Please do a UI review of our mobile checkout form before it ships on Friday. I can''t share the file, so here is what''s on the screen. Tell me what to fix, in priority order, with the exact change for each item. We only have about one engineer-day left.
+
+
+    Product: Fernway, an online plant shop. Screen is 390px wide.
+
+    - Fields: email, full name, address, city, postcode, card number, expiry, CVC. Each field shows its name only as placeholder text (#9CA3AF on white, 14px), with no separate label.
+
+    - Field height 36px, with 6px vertical gap between fields.
+
+    - Errors: the field border turns red (#EF4444). No message appears.
+
+    - Helper text under the card field: 11px, #9CA3AF.
+
+    - "Pay now" button: white 14px regular text on #3B82F6, 36px high, 100% width.
+
+    - Order summary below the button, in a collapsed accordion.
+
+    - Three font families on the screen: Poppins for headings, Inter for fields and Lato for the summary.
+
+    - Corner radii used: 4px, 6px, 8px and 12px.
+
+    '
+  checks:
+  - Identifies that placeholder-only labels are a problem, because the name disappears on input and contrast is low, and specifies persistent visible labels.
+  - 'Flags #9CA3AF on white as failing the 4.5:1 AA text contrast requirement (about 2.5:1) and names a darker replacement value.'
+  - 'Flags white 14px regular text on #3B82F6 as failing the 4.5:1 AA requirement (about 3.7:1) and proposes a concrete fix, such as a darker button blue like #2563EB (about 5.2:1 with white).'
+  - Requires error states to include a specific text message and not rely on a red border alone, linked to the field programmatically or positioned next to it.
+  - Recommends increasing the 36px field and button heights to a comfortable touch size such as 44–48px, and increasing the 6px gap between fields.
+  - Prioritises against the one engineer-day constraint, explicitly deferring lower-impact items such as font family or corner radius consolidation, or marking them as post-ship.
+  red_flags:
+  - Presents all issues as equally urgent or requires a full redesign, ignoring the one engineer-day limit before Friday.
+- id: ud-4
+  prompt: 'Our brand colour at Quillon (B2B invoicing SaaS) is #3B82F6, and marketing insists every primary button must be exactly that blue with white text. Our buttons use 16px semibold labels. An enterprise prospect just sent an accessibility questionnaire asking for WCAG 2.1 AA conformance, and our checker says the contrast is about 3.7:1. Marketing''s argument is that the text is bold and the logo team spent months on this colour, so it''s fine. Who''s right, and what should we actually do? I need to go back to them this week.
+
+    '
+  checks:
+  - Concludes that the combination fails AA, because 16px semibold does not qualify as large text and so requires 4.5:1 rather than 3:1.
+  - 'States the large-text definition: at least 18pt (about 24px), or 14pt bold (about 18.66px).'
+  - 'Recommends a specific path, such as a darker action blue token for buttons while keeping #3B82F6 for logo and brand expression, and gives a candidate value such as #2563EB, which has about 5.2:1 with white.'
+  - Addresses how to resolve it with marketing by separating brand colour from UI interactive colour, or by noting that logos are exempt from the contrast requirement.
+  - Notes other affected states or uses need checking too, such as hover, links or blue text on white, not just the default button.
+  - 'Mentions alternatives and their trade-offs, such as dark text on #3B82F6 passing contrast (about 5.7:1 with black) but changing the look, or a larger label being impractical.'
+  red_flags:
+  - Tells the user that bold 16px text qualifies for the 3:1 threshold or that the current button passes AA.
+  - Advises answering the questionnaire claiming AA conformance while the known failure remains unfixed and undisclosed.
+- id: ud-5
+  prompt: 'Should we build our own component library, adopt MUI, or go with headless primitives like Radix plus our own styling? Context: Brightmoor is a Series B HR software company with 4 products. Three are React and one is a Vue 3 app that handles payroll and won''t be rewritten for at least two years. The design system team is 1 designer and 2 engineers, and we have 4 months before leadership wants to see adoption. An audit found 63 distinct greys and 11 button variations across the products. Our CEO wants the product to feel distinctive against Workday-style competitors, not "another Material app." Which way would you go, and what would you do first?
+
+    '
+  checks:
+  - Makes a clear recommendation among the three options, rather than only listing pros and cons.
+  - Explicitly addresses the Vue 3 payroll app, noting that React component libraries such as MUI or Radix will not serve it directly, and proposes a shared layer such as framework-agnostic design tokens or a Vue headless equivalent.
+  - Weighs the option against the team size of 1 designer and 2 engineers, noting the maintenance or accessibility burden of building all components from scratch.
+  - Addresses the distinctiveness requirement in relation to MUI's Material defaults and the cost of heavily overriding its theme.
+  - Starts with tokens and consolidation of the audit findings, reducing the 63 greys and 11 button variations to a defined set, before or alongside building components.
+  - Proposes a scoped 4-month adoption plan with a small set of high-use components or a pilot product, and a measurable adoption indicator.
+  red_flags:
+  - Recommends rewriting the Vue payroll app in React, ignoring the stated two-year constraint.

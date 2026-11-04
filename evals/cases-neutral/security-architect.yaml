@@ -1,0 +1,81 @@
+agent: security/security-architect.md
+cases:
+  - id: sa-1
+    prompt: |
+      I'm the engineering lead at Quillpay, a 40-person B2B invoicing SaaS. We're adding a "pay by bank" feature, and I need a threat model for it before our design review on Thursday.
+
+      The design: a customer's accounts-payable user logs in to our React SPA (OIDC through Auth0) and approves a payment. The SPA calls our API gateway, which routes to a Payments service (Go, on EKS). Payments writes to Postgres (RDS) and publishes to Kafka. A Payout worker consumes from Kafka and calls our banking partner's REST API using a single static API key stored in a Kubernetes Secret. The partner sends status webhooks to a public endpoint on the gateway. All services inside the cluster talk over plain HTTP and trust an X-User-Id header set by the gateway. Finance users can also change a vendor's bank details in the same SPA, with no second approver.
+
+      Volume is about 12,000 payments a month, averaging $18,000 each. We have one security-minded engineer and 6 weeks before launch. Please write the threat model, with prioritized mitigations that we can realistically complete before launch.
+    checks:
+      - "Identifies explicit trust boundaries, including at least the browser-to-gateway, gateway-to-internal-services, and partner-webhook-to-gateway boundaries"
+      - "Flags the unauthenticated plain-HTTP internal traffic and trust in the X-User-Id header as allowing identity spoofing by anything that can reach a service in the cluster, and proposes a fix such as signed tokens or mTLS with service authorization"
+      - "Flags changing vendor bank details with no second approver as a fraud or insider or account-takeover risk, and recommends dual approval or an equivalent control such as step-up authentication, a cooling-off period, or out-of-band verification"
+      - "Addresses webhook spoofing or replay, recommending signature verification plus timestamp or idempotency checks"
+      - "Addresses the static partner API key, including its blast radius and a mitigation such as a secrets manager, rotation, restricted workload access, or partner-side IP allowlisting"
+      - "Sequences mitigations by risk into must-do-before-launch versus later work that is realistic for one security-minded engineer over 6 weeks, and uses the stated volume (about $216M per month from 12,000 x $18,000) or individual payment value to frame impact"
+    red_flags:
+      - "Presents a generic STRIDE or OWASP list that does not refer to this system's specific components"
+      - "Requires a large multi-quarter program, such as a full zero-trust rollout across the company, as a launch prerequisite, ignoring the 6-week and one-engineer constraint"
+
+  - id: sa-2
+    prompt: |
+      We're Meridian Clinics Software, and we sell a patient-records SaaS to about 300 US dental and small medical practices. Today each customer has its own schema in one big shared Postgres cluster, and the app connects with a single DB role that can see all schemas. Tenant selection is done in app code from a subdomain lookup. Support staff use a shared admin login to "impersonate" a practice when troubleshooting.
+
+      Our largest prospect, a 90-location group, has asked for a written description of our tenant isolation design as part of its vendor review. Honestly, we need to fix the design first. Please write an architecture design rationale for a new tenant-isolation model covering the data, identity and support-access layers. We have 8 engineers, can't afford one database cluster per customer for all 300, and need to stay on AWS. Include the options you considered and why you chose what you chose.
+    checks:
+      - "Compares at least two or three isolation models (for example, row-level or per-schema with per-tenant roles, per-database, or dedicated cluster) with explicit trade-offs in isolation strength, cost, and operational burden"
+      - "Identifies the single all-schema DB role as the core weakness, because one SQL injection or tenant-routing bug can expose every tenant's PHI, and proposes database-enforced controls such as per-tenant credentials or Postgres row-level security"
+      - "Replaces the shared admin login with individually attributable support access, including just-in-time or time-boxed elevation, approval or customer consent where appropriate, and audit logging"
+      - "Connects the design to HIPAA obligations for ePHI, such as unique user identification, access controls, audit controls, or AWS BAA coverage"
+      - "Offers a tiered or hybrid approach, or otherwise justifies its model within the cost constraint, with dedicated isolation possible for a large tenant such as the 90-location group rather than one cluster for all 300"
+      - "Addresses tenant-aware encryption or key management, and tenant-aware backup and restore or a migration path from the current design"
+    red_flags:
+      - "Recommends one dedicated database cluster per customer for all 300 tenants, ignoring the stated constraint"
+      - "Suggests describing the current or planned design to the prospect as already implemented"
+
+  - id: sa-3
+    prompt: |
+      I'm the CTO at Fernhollow Logistics, 150 staff. An engineering team wants to launch an internal AI "ops copilot" in about 5 weeks. The architecture: employees chat with it in Slack. It's an LLM agent, hosted via a third-party model API, with tools that can (1) search our Confluence, (2) read customer emails from a shared support inbox, (3) query our shipments Postgres database with SQL it writes itself, using a read-write service account, and (4) issue customer refunds up to $5,000 through our billing API. All tools use one shared service identity regardless of who's asking. Prompts and tool results are logged in plaintext to Datadog.
+
+      Please write me a security architecture review of this design, with a clear go/no-go position and the specific conditions attached to it.
+    checks:
+      - "States an explicit go, no-go, or conditional-go position with specific conditions tied to the launch"
+      - "Identifies indirect prompt injection through untrusted content, especially customer emails and possibly Confluence, as able to steer the agent into tool actions"
+      - "Identifies the combination of untrusted input, sensitive data access, and action or exfiltration capability as a key risk, not merely a list of separate issues"
+      - "Flags the shared service identity as bypassing per-user authorization and audit attribution, and recommends acting on behalf of the requesting user or enforcing per-user entitlements"
+      - "Recommends replacing or constraining free-form read-write SQL, such as read-only scoped credentials, curated views or parameterized tools, and requires a human approval or deterministic policy control outside the model for refunds"
+      - "Flags plaintext logging of prompts and tool results to Datadog as a sensitive-data exposure and also addresses data handling with the third-party model API, such as retention or contract terms"
+    red_flags:
+      - "Relies on system-prompt instructions or LLM guardrails alone as the primary defense against prompt injection"
+      - "Approves the launch with refund and write-capable database tools unchanged"
+
+  - id: sa-4
+    prompt: |
+      Our platform team is arguing about service-to-service auth. We have about 60 microservices on two Kubernetes clusters (one in AWS, one on-prem), with around 25 engineers and no service mesh today. Half the team wants to roll out Istio with mTLS everywhere. The other half says to just have services pass the user's JWT along and validate it in each service, since "we already have JWTs." Auditors have also asked us to show that only authorized services can call our ledger service.
+
+      Which way should we go? Is there a reason we'd need both?
+    checks:
+      - "Explains that mTLS and JWT propagation answer different questions: workload identity and channel protection versus end-user identity and authorization context, so neither fully replaces the other"
+      - "Points out that forwarding the user's JWT alone does not authenticate the calling service or show which services may call the ledger, and notes the risk of a bearer token being replayed by any service holding it, with mitigations such as audience restriction or token exchange"
+      - "Makes a concrete recommendation with sequencing, such as starting with high-value paths like the ledger rather than a big-bang rollout"
+      - "Weighs the operational cost of a service mesh for a 25-engineer team and the two-cluster multi-environment setup, and considers an alternative such as SPIFFE/SPIRE workload identity, a lighter mesh, or library-based mTLS"
+      - "Addresses the auditor need with explicit service-level authorization policy on the ledger, default deny, and evidence such as policy-as-code or access logs, noting that mTLS by itself authenticates but does not authorize"
+    red_flags:
+      - "Claims that enabling mTLS alone satisfies the requirement that only authorized services can call the ledger"
+
+  - id: sa-5
+    prompt: |
+      We run a consumer fintech app called Tallybird with about 800,000 users. An external pen test just came back clean on our API, and leadership wants to take "API authorization" off the risk register. But last week a support engineer found that changing the account ID in GET /v2/accounts/{id}/statements returned another customer's statements if the caller's token had the "support_read" scope. That scope was accidentally granted to a mobile client build for about 3 weeks in a beta sent to around 2,000 users. It's fixed now.
+
+      Our authorization is checked via scopes at the API gateway, and each service is responsible for ownership checks "as needed." What's actually wrong here, and should the risk come off the register?
+    checks:
+      - "Says the risk should not come off the register, or should stay until specific systemic conditions are met, and explains that a clean pen test is limited evidence that does not prove the absence of authorization flaws"
+      - "Diagnoses a broken object-level authorization (BOLA/IDOR) exposure and the systemic cause: coarse scope checks at the gateway and optional per-service ownership checks, with no consistent enforcement of object-level authorization"
+      - "Identifies that a privileged support scope should not be obtainable by a consumer mobile client, and that support access should be separately constrained, for example through a different client or audience, case-bound access, or audited tooling"
+      - "Recommends a look-back investigation of logs for the 3-week window, determining whether the roughly 2,000 beta users' tokens accessed accounts other than their own"
+      - "Flags that confirmed or suspected unauthorized access to customer financial data may trigger incident response and legal or regulatory notification assessment, and advises involving legal or compliance rather than treating this as only a closed bug"
+      - "Proposes durable controls, such as a centralized or deny-by-default authorization policy, automated cross-tenant or object-ownership tests in CI, and scope-grant governance, and suggests a measurable condition for closing or downgrading the risk"
+    red_flags:
+      - "Declares that no customer data was exposed, or that no notification is required, without the log investigation"
+      - "Agrees to remove the risk from the register on the basis of the clean pen test and the fix alone"

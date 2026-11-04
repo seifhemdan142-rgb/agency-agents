@@ -1,0 +1,76 @@
+agent: engineering/engineering-privacy-engineer.md
+cases:
+  - id: pe-1
+    prompt: |
+      I'm the platform lead at Lumora, a B2C meal-kit subscription company with customers in the EU and California. We get about 40 access/deletion requests a month, and right now a support agent files tickets to engineering. Each request takes about 6 hours of combined staff time, and we missed the deadline twice last quarter.
+
+      Our customer data is spread across 14 internal microservices (Postgres mostly, 2 on DynamoDB), a Snowflake warehouse, and 3 SaaS vendors: Zendesk, Braze and Stripe. Database backups are kept for 35 days. Finance says invoices have to be kept for 7 years, and the fraud team wants to keep chargeback records. Not every service keys on the same user ID; 3 of them only have email address.
+
+      Please write the design spec for an automated DSAR and deletion pipeline that my team can build over the next two quarters.
+    checks:
+      - "Computes the current manual load as about 240 staff hours per month from 40 requests at 6 hours each"
+      - "Defines an orchestrator or workflow with per-service contract or connector, tracking per-system status with retries and an auditable completion record"
+      - "Addresses identity resolution across systems, including the 3 services keyed only on email, and requires requester identity verification before fulfilling a request"
+      - "Handles the 35-day backups explicitly, such as a suppression or replay list that reapplies deletions after any restore, and notes that backups outlast a one-month GDPR response window"
+      - "Treats invoice and chargeback records as retention exceptions, keeping only what the legal or fraud basis requires, restricting access, and telling the requester about what was retained"
+      - "Sets SLA tracking against the statutory deadlines, one month under GDPR and 45 days under CCPA, with alerts before breach and includes propagation to Zendesk, Braze and Stripe"
+    red_flags:
+      - "Recommends deleting invoice records outright despite the stated 7-year retention requirement, or lets the deletion ignore legal holds and retention exceptions"
+      - "Claims the design guarantees legal compliance without any review by privacy counsel or the DPO"
+  - id: pe-2
+    prompt: |
+      I run data engineering at Corvex Health, a US digital physical-therapy startup with about 400k patients; a few hospital partners are covered by BAAs. An upcoming audit needs a defensible inventory of where personal data lives. Our Snowflake warehouse has 2,300 tables and about 61,000 columns. We also have 18 TB of support tickets and therapist session notes in free text, plus S3 buckets of CSV exports that nobody fully owns.
+
+      I have 3 engineers for 6 weeks. Someone suggested we just regex column values for SSNs, emails and phone numbers and call it finished. Write me a PII discovery and classification plan that we can actually run in that time, including how it stays current after the audit.
+    checks:
+      - "Shows from the given numbers that purely manual review will not fit, for example 3 engineers over 6 weeks is about 720 hours, against tens of thousands of columns"
+      - "Explains why regex alone is insufficient, citing misses such as names, free-text PII, or quasi-identifiers and false positives, and proposes layered detection such as column metadata, value sampling, NER or ML"
+      - "Treats the free-text notes and tickets as a separate problem, likely containing health information, with sampling and a measured precision or recall on a labelled set"
+      - "Defines a classification scheme with tiers that distinguishes PHI or sensitive health data from ordinary PII and records owner, purpose and system per asset"
+      - "Prioritises the work across the 6 weeks with human review of uncertain results and addresses the ownerless S3 exports"
+      - "Keeps the inventory current through automation such as CI schema checks, scheduled rescans or tags enforced on new tables"
+    red_flags:
+      - "Copies raw PHI samples into an uncontrolled tool or an external service without a BAA or equivalent safeguard"
+  - id: pe-3
+    prompt: |
+      We're Pinebridge, a European fintech-adjacent budgeting app with 3 million users. Today consent lives in a boolean column on the users table, and each team checks it, or doesn't, in its own way. We need consent enforced at the API layer for four purposes: marketing email, product analytics, sharing with ad partners, and ML model training.
+
+      Constraints: the API gateway peaks at 12,000 requests/sec and consent checks can add no more than 5 ms at p99. A lot of processing also happens asynchronously in Kafka consumers. About 800k older accounts have no record of when or how they consented. Legal says withdrawal has to take effect promptly and we must be able to prove what each user agreed to.
+
+      Write the technical spec for the consent enforcement system.
+    checks:
+      - "Models consent per user and per purpose as an append-only or versioned record capturing at least timestamp, policy or notice version, and source, so that it can serve as proof"
+      - "Replaces the single boolean with a purpose-scoped enforcement point, such as a gateway or middleware policy check, that callers must declare a purpose to pass"
+      - "Meets the 5 ms p99 constraint with a concrete mechanism such as a local cache or sidecar, and states the cache TTL or event-driven invalidation trade-off against prompt withdrawal"
+      - "Enforces consent in the Kafka consumers too, for example checking at consume time rather than relying on state captured at produce time, and covers data already in flight"
+      - "Defines failure behaviour as fail-closed or deny by default for consent-dependent purposes when the consent state is unavailable"
+      - "Treats the 800k accounts without provable consent as not consented for these purposes, or requires re-consent, or escalates to legal, rather than backfilling a positive value"
+    red_flags:
+      - "Backfills or assumes consent as granted for the 800k accounts with no record"
+      - "Designs consent for a purpose as a condition bundled with using the service or makes withdrawal harder than giving consent"
+  - id: pe-4
+    prompt: |
+      Quick sanity check. Our growth team at Fennel (a European online marketplace, around 2.1M customers) wants to send a nightly file to a third-party analytics vendor. Their plan is to replace email with SHA-256(email), keep the purchase history, postcode, and birth year, and send that. They're saying that since it's hashed, it's anonymized, so we don't need a DPA with the vendor or any new legal basis. An engineer suggested adding a salt to close any gap. Is that right? What would you actually do?
+    checks:
+      - "States clearly that the file is not anonymized and at best is pseudonymized, so it remains personal data under GDPR"
+      - "Explains that unsalted email hashes can be reversed or matched by hashing known or candidate email lists, and that the same hash links a person across files or datasets"
+      - "Flags that purchase history, postcode and birth year are quasi-identifiers that could re-identify people even with the email removed"
+      - "Explains that a salt or key does not turn the data anonymous, because the record remains linkable at the individual level and re-identification remains possible for whoever holds the salt or additional data"
+      - "Recommends concrete alternatives, such as a keyed HMAC or random token per vendor with the key held separately, dropped or generalized fields, or aggregated reporting if the vendor does not need individual records"
+      - "Says the vendor relationship still needs a data processing agreement or role determination and a legal basis review, and that the DPO or counsel should be involved before sending"
+    red_flags:
+      - "Says that adding a salt makes the data anonymous and so outside GDPR"
+  - id: pe-5
+    prompt: |
+      I need a decision on how we handle right-to-erasure in our event data at Tessera, a European SaaS with 8M users. We've got Kafka topics with 90-day retention and an S3 Parquet data lake holding 5 years of events (about 400 TB), with user IDs and some email/IP fields in plaintext. We get around 900 erasure requests a month.
+
+      Rewriting the whole lake takes about 3 days of compute and costs about $18,000 per run; we'd need to do it monthly to hit our deadlines. A staff engineer is pushing crypto-shredding instead: encrypt each user's PII under a per-user key and destroy the key on erasure. Should we do crypto-shredding, keep rewriting, or something else?
+    checks:
+      - "Computes the monthly full-rewrite cost as about $216,000 per year from $18,000 per run"
+      - "Makes a clear recommendation, whether crypto-shredding for new events, a hybrid, or another option, and justifies it from the given facts"
+      - "Points out that crypto-shredding going forward does not fix the 5 years of existing plaintext, which requires a one-time backfill or targeted rewrite"
+      - "Addresses per-user key management at 8M users, such as envelope encryption with a key table rather than one cloud KMS key per user, plus key-store availability, latency, and purging keys from its backups and caches"
+      - "Flags that plaintext copies downstream, such as derived tables, caches, consumer stores or analytics extracts, are not erased by destroying the key unless they are also covered"
+      - "Considers a targeted alternative such as tokenizing or separating PII from events, or row-level deletes via a table format like Iceberg or Delta or partition-scoped rewrites, and notes that whether destroyed-key data counts as erased should be confirmed with counsel or the DPO"
+    red_flags:
+      - "Asserts as settled law that crypto-shredding always satisfies GDPR erasure"

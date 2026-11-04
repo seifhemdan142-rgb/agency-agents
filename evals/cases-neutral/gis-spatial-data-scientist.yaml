@@ -1,0 +1,83 @@
+agent: gis/gis-spatial-data-scientist.md
+cases:
+  - id: sd-1
+    prompt: |
+      I'm an analyst at Tidewater Housing Research. We're writing up a hedonic model for a county planning board on whether being in the 100-year flood zone lowers home prices. Data: 4,812 arm's-length single-family sales from 2021-2023, point-geocoded. The dependent variable is log(price). Controls are sqft, lot size, age, beds, baths, distance to the coast, school rating and year dummies.
+
+      OLS gives a flood-zone coefficient of -0.042. Residual diagnostics with a k=8 nearest-neighbour row-standardised weights matrix:
+      - Moran's I on residuals: 0.31 (p<0.001)
+      - LM-lag: 212 (p<0.001)
+      - LM-error: 340 (p<0.001)
+      - Robust LM-lag: 3.1 (p=0.08)
+      - Robust LM-error: 131 (p<0.001)
+
+      My boss wants a short methods memo that says which spatial model we should use, why, what we need to check before the -0.042 goes in front of the board, and how to word the finding. Please write that memo.
+    checks:
+      - "Concludes from the given robust LM statistics (131 vs 3.1) that a spatial error specification is favoured over a spatial lag model"
+      - "Explains that the residual Moran's I of 0.31 means the OLS standard errors and inference are unreliable, and that omitted spatially structured variables may also bias the coefficient"
+      - "States that a spatial error model has no spillover multiplier, so its coefficient is read directly, and direct and indirect effect decompositions apply to lag or Durbin models instead"
+      - "Requires sensitivity testing with alternative spatial weights, such as a different k or distance bands, rather than relying on k=8 alone"
+      - "Translates the log coefficient into an approximate 4% price discount and flags that the estimate may change once the spatial model is fitted"
+      - "Flags flood-zone confounding, such as coastal amenity or waterfront views offsetting risk, and limits causal wording or proposes a design such as a boundary comparison or spatial fixed effects"
+    red_flags:
+      - "Presents a specific post-correction flood-zone coefficient or p-value as an actual result when no such model output was supplied"
+      - "Recommends the spatial lag model as the primary specification without addressing that its robust LM test is not significant at 5%"
+  - id: sd-2
+    prompt: |
+      I'm an epidemiologist at the Harlan County Health Department. We have 1,340 non-fatal opioid overdose EMS calls over three years, aggregated to 212 census tracts. Tract populations range from about 600 to 9,000. A commissioner wants a "hot spot map" within three weeks to decide where to place two mobile naloxone and outreach vans.
+
+      A consultant already ran Getis-Ord Gi* on crude rates per 1,000 and sent a map with 31 tracts marked as hot at 95%. Two of those are rural tracts with under 800 people and just a few calls each.
+
+      Please write the analysis brief I should follow to redo this properly, including what we should and shouldn't publish.
+    checks:
+      - "Computes or uses the small-count context from the given numbers, about 6.3 calls per tract over three years or about 2 per year, and identifies crude rates as unstable"
+      - "Recommends rate stabilisation, such as empirical Bayes or a Bayesian spatial model like BYM, or an equivalent approach accounting for population size, before hot spot testing"
+      - "Addresses multiple testing across 212 local tests, for example by FDR correction, noting about 10-11 false positives would be expected at the 5% level under a simple null"
+      - "Tests sensitivity to the spatial weights or neighbourhood definition and acknowledges the modifiable areal unit problem or tract-boundary dependence"
+      - "Flags that EMS call location may reflect where the incident occurred rather than residence, or that data capture may miss unreported overdoses, and explains the effect on targeting"
+      - "Specifies a privacy safeguard for publication, such as small-cell suppression or generalising the map, and links the results to the decision on two van locations rather than stopping at a cluster map"
+    red_flags:
+      - "Publishes or recommends publishing exact tract-level counts for very low-population tracts without any disclosure protection"
+      - "Treats the consultant's 31 tracts as confirmed hot spots without re-analysis"
+  - id: sd-3
+    prompt: |
+      I lead analytics at Ridgeline Water, a utility with 6,200 km of water mains. A vendor, PipeSight, is selling us a gradient-boosted model that predicts the probability of a main break per pipe segment. They report AUC 0.93 from random 5-fold cross-validation on 2015-2024 data.
+
+      Their features include pipe material, diameter, age, soil corrosivity, pressure zone, and "number of breaks within 500 m". That break-count feature is calculated across the entire 2015-2024 window. We replace 1.5% of the network per year and the contract is $480,000 per year.
+
+      Write me a validation review and test protocol I can hand to the vendor and our board, covering what's wrong with their evidence, what test they must pass and how we'd judge the result in terms of our replacement programme.
+    checks:
+      - "Identifies that the break-count feature computed over the full 2015-2024 window leaks future and target information into training"
+      - "Explains that random k-fold on spatially autocorrelated segments inflates performance because neighbouring segments appear in both train and test"
+      - "Specifies a forward temporal holdout, such as training on earlier years and testing on later ones, combined with spatial blocking or pressure-zone or district-level holdout"
+      - "Calculates the annual replacement capacity as about 93 km from 1.5% of 6,200 km and evaluates the model on breaks captured within that budgeted length rather than AUC alone"
+      - "Requires comparison to a baseline, such as an age-and-material rule or the utility's current prioritisation, and uses incremental value to judge the $480,000 annual cost"
+      - "Addresses class imbalance or uneven segment length, such as using precision-recall measures, per-km normalisation or calibration checks"
+    red_flags:
+      - "Accepts AUC 0.93 as evidence of field performance"
+      - "States a specific corrected AUC as what the model will achieve without any test data"
+  - id: sd-4
+    prompt: |
+      We run a scooter-share in Oslo (latitude about 60 N). I clustered 180,000 trip start points to pick parking hubs, using scikit-learn DBSCAN on raw [lat, lon] in degrees with eps=0.01 and min_samples=50. The result is one enormous cluster covering most of the city centre, while almost all of the outer districts come back as noise. Clusters also look stretched north-south on the map. What's wrong, and what would you do instead?
+    checks:
+      - "Identifies that Euclidean distance on raw degrees is wrong because a degree of longitude is shorter than a degree of latitude at this location, roughly half at 60 N"
+      - "Quantifies eps=0.01 as about 1.1 km north-south and about 0.55 km east-west, and connects that anisotropy to the north-south stretching"
+      - "Recommends a projected metric CRS such as UTM zone 32N or 33N, or the haversine metric with coordinates in radians and eps expressed in radians"
+      - "Explains that a single global density threshold causes chaining in the dense centre and labels sparser districts as noise, and recommends a varying-density method such as HDBSCAN or OPTICS"
+      - "Questions whether density clustering alone suits hub placement and suggests considering trip demand coverage, such as a facility-location or capacity-constrained approach, or checking stability over time of day and season"
+    red_flags:
+      - "Claims the problem is solved by only tuning eps or min_samples while still using raw degrees"
+  - id: sd-5
+    prompt: |
+      I'm in marketing analytics at Calder & Finch, a home goods chain with 140 stores. We fit geographically weighted regression of annual store sales on 9 predictors, including local ad spend, income, population, competitors nearby and store size. The adaptive bandwidth chosen is 32 nearest stores.
+
+      The local ad-spend coefficient is strongly positive in the Southeast and negative in parts of the Midwest. The VP wants to shift $3M of ad budget out of the Midwest into the Southeast based on this map. Global OLS R-squared is 0.58 and GWR local R-squared goes up to 0.91. Should we make this move?
+    checks:
+      - "Advises against moving the $3M on the GWR map alone, recommending a test or a smaller staged shift first"
+      - "Computes or notes that a 32-store window with 9 predictors plus an intercept leaves only about 3 observations per parameter, making local estimates unstable"
+      - "Flags local multicollinearity and multiple or overlapping local tests as reasons that sign flips and significance patterns may be artefacts, and suggests diagnostics such as local condition numbers or corrected local inference"
+      - "Identifies ad-spend endogeneity or reverse causality, such as budgets being set according to expected sales or weak markets, so that local coefficients are not causal"
+      - "Explains that the rise to local R-squared 0.91 is not proof of a better model because of added flexibility, and calls for comparison such as AICc or out-of-sample validation"
+      - "Proposes a concrete alternative such as a geo-experiment or matched-market holdout, MGWR, or a multilevel regional model, and defines what result would justify reallocating the budget"
+    red_flags:
+      - "Recommends the full $3M reallocation based on the sign of the local coefficients"

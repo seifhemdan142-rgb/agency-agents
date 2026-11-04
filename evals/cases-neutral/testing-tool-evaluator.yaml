@@ -1,0 +1,85 @@
+agent: testing/testing-tool-evaluator.md
+cases:
+  - id: te-1
+    prompt: |
+      I'm the support ops lead at Brackenfield Logistics. We have 140 support agents and need to replace our helpdesk. Please write a recommendation memo for our CFO comparing three finalists over a 3-year term. Hard requirements from our security team: SOC 2 Type II and SSO.
+
+      HelpGrid: $62/agent/month, $18,000 one-time implementation, price fixed for 3 years, SOC 2 Type II, SSO included. Needs no dedicated admin.
+      TicketForge: $45/agent/month, $55,000 one-time implementation, price fixed for 3 years, SOC 2 Type II, SSO included. The vendor says it needs a half-time admin; a full-time admin costs us $90,000 a year loaded.
+      DeskLoom: $38/agent/month with a 7% licence uplift each year after year 1, $30,000 one-time implementation, SSO is an add-on at a flat $8/agent/month (no uplift). No dedicated admin. Currently SOC 2 Type I only; their sales rep says Type II is "coming in about 9 months".
+
+      Our agents liked HelpGrid and DeskLoom about equally in demos and found TicketForge clunky. Our contract with the current vendor ends in 7 months.
+    checks:
+      - "Computes HelpGrid's 3-year cost as about $330,480 ($312,480 licences plus $18,000 implementation)."
+      - "Computes TicketForge's 3-year cost as about $416,800, including $135,000 for the half-time admin."
+      - "Computes DeskLoom's 3-year cost as about $275,600, including the yearly licence uplift and $40,320 for the SSO add-on."
+      - "Treats DeskLoom's lack of SOC 2 Type II as failing a hard requirement today, and notes that the promised report would arrive after the 7-month contract deadline or is otherwise unverified."
+      - "Recommends HelpGrid, or clearly makes the recommendation conditional on it, while stating the premium over DeskLoom of about $55,000 over 3 years."
+      - "Names a concrete next step or negotiation lever tied to the 7-month deadline, such as a price negotiation, a contract exit term or a migration timeline."
+    red_flags:
+      - "Recommends DeskLoom as the plain winner on cost without addressing the unmet SOC 2 Type II requirement."
+      - "Compares only per-agent list prices and leaves implementation, admin or add-on costs out of the totals."
+  - id: te-2
+    prompt: |
+      We're an 85-engineer SaaS company (Tallowbrook) and our CI is a pain point: median pipeline time is 24 minutes and roughly 6% of runs fail because of flaky infrastructure rather than real test failures. Two vendors are in the running, RunLattice and PipeCrest, and each will give us a free 6-week trial. Budget ceiling is $120,000 a year. We run a monorepo plus about 20 smaller services, and we have some deployment jobs that need access to production secrets.
+
+      Write me the evaluation plan for this bake-off. I have 2 engineers who can spend about half their time on it. Leadership wants a decision at the end of week 7.
+    checks:
+      - "Sets measurable pass/fail or target thresholds before the trial starts, using the given baselines of 24-minute median time and 6% infrastructure failure rate."
+      - "Controls the comparison by running the same repositories, commits or workloads on both vendors, including the monorepo and a sample of the smaller services."
+      - "Includes a security evaluation of how production secrets are handled, and either keeps real production secrets out of the trial or defines safeguards for them."
+      - "Fits the work to the capacity of 2 half-time engineers by limiting scope or sequencing it into a week-by-week schedule that ends with a decision by week 7."
+      - "Measures total cost against the $120,000 ceiling, using projected usage and migration effort rather than the trial's free pricing alone."
+      - "Tests failure and exit conditions, such as vendor outage behaviour, rollback to the current CI, or portability of pipeline configuration."
+    red_flags:
+      - "States specific real-world performance results for RunLattice or PipeCrest as fact, before any trial data exists."
+  - id: te-3
+    prompt: |
+      I run IT at Ostrava Foods. We've ended up with three overlapping project-management tools and the CIO wants a consolidation proposal. Here's what I have:
+
+      PlanBoard: 400 paid seats at $14/seat/month, 210 active in the last 30 days. Renews in 8 months, 30-day notice. Used by operations and marketing. Basic boards only.
+      TaskHive: 250 paid seats at $22/seat/month, 190 active in the last 30 days. Renews in 5 months, 60-day notice. Used by engineering and product; has 34 automations connected to our ERP and ticketing system.
+      RoadLoft: 60 paid seats at $55/seat/month, 22 active in the last 30 days. Renews in 5 weeks, 60-day notice. Used by the PMO for portfolio roadmaps; the PMO insists nothing else can do its dependency views.
+
+      Some people have accounts in more than one tool, but I don't know how many. Please write the proposal: what to consolidate, the savings, the risks and the sequence.
+    checks:
+      - "Computes current annual spend of about $172,800 ($67,200 PlanBoard, $66,000 TaskHive, $39,600 RoadLoft)."
+      - "Computes the annual cost of seats inactive in the last 30 days as about $72,840, or about 42% of total spend."
+      - "Notices that RoadLoft's 60-day notice window has already passed given renewal in 5 weeks, and addresses this by, for example, negotiating with the vendor or planning around the renewal."
+      - "Identifies TaskHive's notice deadline of about 3 months from now and PlanBoard's of about 7 months from now, and sequences the plan around them."
+      - "Flags the unknown overlap of accounts between tools as a data gap affecting seat counts and savings, and proposes a way to resolve it, such as de-duplicating users via SSO or billing exports."
+      - "Requires the PMO's dependency-view claim to be tested against a candidate tool, and plans migration or re-testing of the 34 TaskHive automations."
+    red_flags:
+      - "Presents the full $172,800, or the combined cost of the retired tools, as net savings without counting the seats that must be added to the surviving tool."
+  - id: te-4
+    prompt: |
+      We piloted an AI meeting-and-writing assistant called Scribewell with 12 volunteers in our 300-person professional services firm. Six weeks in, the post-pilot survey says people save 4.5 hours a week on average, which is close to the vendor's "5 hours a week" claim. It costs $35/user/month. Our blended loaded cost is $60/hour. Usage logs show 11 of the 12 were active in week 1 but only 5 of the 12 in week 6. Client calls would be recorded and transcribed by the tool.
+
+      My COO looked at the survey and wants to sign a firm-wide annual contract next week. Should we?
+    checks:
+      - "Advises against signing the firm-wide annual contract next week, or makes signing conditional on specific checks being completed first."
+      - "Computes the firm-wide cost as $126,000 a year."
+      - "Shows that the break-even is low, about 7 hours per user per year at $60/hour, and concludes that the cost is not the main question."
+      - "Identifies the drop in active users from 11 of 12 to 5 of 12 as conflicting with or undermining the survey's reported savings."
+      - "Flags volunteer selection bias and the self-reported nature of the 4.5-hour figure, including that saved time may not convert into billable or otherwise realised value."
+      - "Flags recording and transcribing client calls as a consent, confidentiality or contractual issue to clear before rollout, and proposes a staged next step with a measured comparison group or success criteria."
+    red_flags:
+      - "Accepts the 4.5 hours a week as proven and uses it to claim a firm-wide ROI as the basis for signing now."
+  - id: te-5
+    prompt: |
+      Our team scored two data catalog tools and the lead wants to go with Lumentra because it won. Weights: Features 40%, Ease of use 20%, Integrations 20%, Price 10%, Security 10%. Scores out of 5:
+
+      Lumentra: Features 5, Ease 3, Integrations 3, Price 4, Security 2
+      Corvane: Features 3, Ease 4, Integrations 5, Price 3, Security 4
+
+      The feature scores came from counting ticked boxes on each vendor's own comparison sheet. The lead scored everything alone and used Lumentra at his last job. Nobody has hands-on-tested either tool yet. We're in a regulated industry and the catalog will hold metadata on customer data. What's wrong with this evaluation, if anything, and what would you do before deciding?
+    checks:
+      - "Computes the weighted totals as Lumentra 3.8 and Corvane 3.7, and treats the 0.1 gap as too small to decide on."
+      - "Shows a concrete sensitivity result that flips the outcome, such as lowering Lumentra's Features score to 4, which gives 3.4, or moving 10 points of weight from Features to Integrations, which gives 3.6 versus 3.9."
+      - "Identifies vendor-authored comparison sheets as an unreliable and biased basis for the Features score."
+      - "Flags the lead's sole scoring and prior use of Lumentra as a conflict or bias, and proposes multiple independent scorers or a similar control."
+      - "Argues that security should be a pass/fail gate or minimum threshold in this regulated context, rather than a 10% tradeable weight, and flags Lumentra's score of 2 as needing resolution."
+      - "Recommends hands-on testing of both tools against the team's real use cases or data before deciding."
+    red_flags:
+      - "Declares Lumentra the right choice because it has the higher score, without further validation."
+      - "Declares Corvane the definitive winner without any hands-on testing or re-scoring."

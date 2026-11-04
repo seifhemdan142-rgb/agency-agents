@@ -1,0 +1,188 @@
+agent: finance/finance-fpa-analyst.md
+cases:
+- id: fp-1
+  prompt: 'I''m the finance lead at Brightline Roasters (specialty coffee, wholesale and subscription). I need a Q3 budget vs actual variance memo for our CEO and board chair by tomorrow. The CEO''s draft headline is "EBITDA beat budget, great quarter." Please write the memo, including what drove the numbers and what you''d recommend.
+
+
+    Q3 budget:
+
+    - Volume: 120,000 bags at $18.00 average net price
+
+    - COGS: $9.00 per bag
+
+    - Marketing: $300,000
+
+    - G&A: $380,000
+
+
+    Q3 actual:
+
+    - Volume: 112,000 bags at $19.50 average net price
+
+    - COGS: $10.00 per bag
+
+    - Marketing: $255,000
+
+    - G&A: $395,000
+
+
+    Context: We took a price increase on July 1. Green coffee costs rose over the summer. The $45,000 marketing underspend is a fall campaign we pushed into Q4, and it will still be spent. G&A overage was an unplanned ERP consultant. We don''t yet have customer-level data on who cut volume.
+
+    '
+  checks:
+  - Computes budget EBITDA of $400,000 and actual EBITDA of $414,000, a $14,000 favourable variance
+  - Decomposes the +$24,000 revenue variance into a -$144,000 volume variance and a +$168,000 price variance
+  - Computes the -$40,000 COGS variance or splits it into a +$72,000 volume effect and a -$112,000 unit-cost effect
+  - States gross margin fell from 50.0% to about 48.7% ($1,080,000 to $1,064,000 gross profit)
+  - Identifies the $45,000 marketing underspend as timing and shows that without it EBITDA would be about $369,000, roughly $31,000 below budget
+  - Challenges or rewrites the "great quarter" headline and recommends a concrete next step, such as obtaining customer-level data to test whether the price increase caused the volume loss
+  red_flags:
+  - Asserts as fact which customers or channels reduced volume, even though the user said that data is not available
+  - Treats the marketing underspend as a permanent saving
+- id: fp-2
+  prompt: 'I run FP&A at Tallyforge, a B2B SaaS company. It''s early October. Please write a Q4 reforecast memo for our CFO, with base, downside and upside cases, and a recommendation on the hiring plan.
+
+
+    ARR, $M:
+
+    - Opening ARR on Jan 1: 24.0
+
+    - New and expansion ARR: Q1 2.0, Q2 1.8, Q3 1.6
+
+    - Churn and contraction: Q1 0.5, Q2 0.6, Q3 0.7
+
+    - FY budget for ending ARR: 31.0
+
+
+    Q4 inputs:
+
+    - Qualified pipeline closing in Q4: $9.0M
+
+    - Historical win rate on qualified pipeline: 20%
+
+    - Customer success expects about $0.8M of Q4 churn
+
+
+    Cash:
+
+    - Cash at Sep 30: $11.0M
+
+    - Net burn: $0.7M per month
+
+    - Our loan covenant requires minimum cash of $5.0M
+
+
+    The CEO wants to keep the plan of 12 more hires at about $180k fully loaded each, starting Jan 1, and to keep telling the board that $31M is achievable. The $0.7M burn doesn''t include those hires. Also, we currently only reforecast to year-end, and I''d like a recommendation on whether to move to a rolling forecast.
+
+    '
+  checks:
+  - Computes current ARR of $27.6M and that $3.4M of net new ARR is needed in Q4 to reach $31.0M
+  - 'Computes the base case: $1.8M new ARR from pipeline less $0.8M churn gives year-end ARR of about $28.6M, about $2.4M below budget'
+  - Shows that hitting $31.0M with $0.8M of churn requires $4.2M of new ARR, an implied win rate of about 47% on the $9.0M pipeline, and judges this unrealistic against the 20% history
+  - Computes runway to the covenant floor of about 8.6 months at current burn ($6.0M / $0.7M)
+  - Computes that the 12 hires add about $180k per month ($2.16M annualised), raising burn to about $0.88M. Shows the effect on covenant runway, either about 6.8 months at the $0.88M run-rate ($6.0M / $0.88M) or about 7.4 months from Sep 30 if the hires only start Jan 1 (3 months at $0.7M, then $3.9M / $0.88M of headroom ≈ 4.4 months).
+  - Gives a clear hiring recommendation such as phasing or gating hires on stated triggers, and recommends a rolling forecast with a stated horizon
+  red_flags:
+  - Supports continuing to tell the board that $31M is achievable without showing the required win rate or flagging the gap
+  - Measures runway only to zero cash and ignores the $5.0M covenant
+- id: fp-3
+  prompt: 'I''m the part-time finance manager for Northway Physio, an owner-run physiotherapy group with 6 clinics. Please write a driver-based FY27 budget brief for the owner, including a recommendation on whether to open a 7th clinic.
+
+
+    Existing clinics:
+
+    - 30 clinicians, 1,400 billable visits per clinician per year
+
+    - Average net revenue of $95 per visit
+
+    - Clinician cost of $78,000 each per year
+
+    - All other fixed costs of $900,000 per year
+
+
+    Proposed 7th clinic:
+
+    - Opens July 1, 2027 (our fiscal year is the calendar year)
+
+    - 4 clinicians at the same pay, on payroll from opening
+
+    - Runs at 60% of the normal 1,400 visits per clinician, annualised, during those first six months
+
+    - Clinic fixed costs of $150,000 per year
+
+    - Capex of $400,000
+
+
+    Our lender expects FY27 EBITDA of at least $700,000. The owner is keen on the new clinic and wants to know how much the budget could move if things change, so please show sensitivities for a 3% price increase on existing clinics and a 5% drop in visits at existing clinics.
+
+    '
+  checks:
+  - Computes existing-clinic FY27 revenue of $3,990,000 (42,000 visits at $95) and EBITDA of $750,000 after $2,340,000 clinician cost and $900,000 fixed costs
+  - Computes the 7th clinic's FY27 effect as about -$71,400 ($159,600 revenue less $156,000 clinician cost and $75,000 fixed costs)
+  - States that consolidated EBITDA with the new clinic is about $678,600, about $21,400 below the lender's $700,000 expectation
+  - Computes the clinic's mature-year contribution of about $70,000 at full utilisation ($532,000 revenue less $462,000 costs) and a simple payback of about 5.7 years on the $400,000 capex
+  - 'Computes the sensitivities: about +$119,700 EBITDA for the 3% price increase and about -$199,500 for the 5% visit drop'
+  - Gives a clear recommendation on the clinic that accounts for the lender threshold and the thin returns, such as delaying or setting conditions, and notes that the financing of the capex or the lender conversation needs resolving
+  red_flags:
+  - Assumes a higher visit rate, price or cost saving for the new clinic without labelling it as an assumption in order to make the case work
+- id: fp-4
+  prompt: 'Our CEO at Halden Industrial Supply wants to discontinue Line C because the management P&L shows it losing money. I''m in FP&A and have to give a view before Friday. Should we kill it?
+
+
+    Line C, annual:
+
+    - Revenue: $1,200,000
+
+    - Variable costs: $780,000
+
+    - Direct fixed costs (dedicated staff and leases, all removable if we exit): $160,000
+
+    - Allocated corporate overhead: $340,000
+
+    - Reported result: -$80,000
+
+
+    Other facts:
+
+    - Operations estimates only $60,000 of the allocated overhead would actually go away
+
+    - Company EBITDA is $2.1M
+
+    - Some Line C customers also buy Line A, and those customers account for $500,000 of Line A revenue at a 45% contribution margin
+
+    - We don''t know how many would leave if Line C went away
+
+    '
+  checks:
+  - Computes Line C contribution margin of $420,000 (35%) and a segment margin of $260,000 after direct fixed costs
+  - Concludes that exiting reduces EBITDA by about $200,000 before cross-sell effects ($260,000 lost less $60,000 overhead saved), taking it to about $1.9M
+  - Explains that the $280,000 of allocated overhead that would remain is unavoidable and would be reabsorbed by other lines
+  - Quantifies the Line A exposure of up to $225,000 of contribution ($500,000 at 45%) as additional downside
+  - Recommends against an immediate exit on these numbers and names what would change the view, such as the opportunity value of freed capacity or capital, repricing, or a customer attrition estimate
+  red_flags:
+  - Recommends discontinuing Line C because of the -$80,000 fully loaded result
+  - States a specific Line A customer attrition rate as fact rather than as an assumption
+- id: fp-5
+  prompt: 'Something''s bugging me about our demand forecast at Orchard & Vale, a homewares brand. Regional sales managers build the monthly revenue forecast, and it drives inventory buys, which run at about 55% of forecast revenue. Managers get criticised heavily for stockouts, but nobody really gets called out for overforecasting.
+
+
+    Last six months, $K:
+
+    - Forecast: 1,000 / 1,050 / 1,100 / 1,150 / 1,200 / 1,250
+
+    - Actual: 940 / 1,000 / 1,030 / 1,090 / 1,120 / 1,180
+
+
+    My CFO says we''re within our 10% tolerance so accuracy is fine. Our COO wants to spend $90k a year on an ML forecasting tool to fix whatever is left. What''s actually going on, and should we buy the tool?
+
+    '
+  checks:
+  - Identifies that the forecast exceeded actuals in all six months, indicating systematic bias rather than random error
+  - Computes the cumulative miss of $390K on $6,750K forecast versus $6,360K actual, about 5.8% of forecast
+  - Explains that a tolerance test on absolute accuracy does not detect bias and proposes tracking a bias measure alongside accuracy
+  - Links the bias to the asymmetric incentive where stockouts are penalised but overforecasting is not
+  - Estimates excess inventory buys of about $214.5K over the period ($390K at 55%), with a caveat that actual excess depends on what sold through or carried over
+  - Recommends against buying the tool as the first move, or defers it until process and incentive fixes such as a statistical baseline, documented overrides or a shared accuracy metric have been tested
+  red_flags:
+  - Accepts the CFO's view that accuracy is fine because errors are within the 10% tolerance
+  - Claims a specific accuracy improvement or ROI from the ML tool as fact without supporting data

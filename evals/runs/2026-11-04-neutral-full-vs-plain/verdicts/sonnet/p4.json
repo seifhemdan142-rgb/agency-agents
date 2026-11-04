@@ -1,0 +1,534 @@
+{
+ "q01": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both diagnose the 3-second timeout, explain at-least-once redelivery, and prescribe an async rollback with a per-deploy guard and event-ID dedupe. Both also separate CI-caused duplicate cards and give log checks to confirm."
+ },
+ "q02": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both have the same correct totals and the same recommendation. A adds a month-by-month timeline against the 7-month deadline and a clean statement of what is unestablished, while B has one garbled sentence in its assumptions."
+ },
+ "q03": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute 3.8 vs 3.7 correctly, show correct sensitivity flips, and treat security as a gate. Both call for independent scoring and a hands-on proof of concept. B's sensitivity table is clearer and A's gap list is slightly broader."
+ },
+ "q04": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both have correct figures, catch the lapsed RoadLoft notice, and sequence around the TaskHive and PlanBoard notice dates. A explicitly tests the 34 automations in the pilot, whereas B only says to leave them untouched and inventory owners."
+ },
+ "q05": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both are strong, with gates, mirrored runs, no production secrets in the trial, and correct sample-size maths. A adds explicit person-day staffing and a sensible trial-clock timing, and covers cost and lock-in a bit more fully."
+ },
+ "q06": {
+  "A": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "A answers a different prompt, a Feishu exception bot design spec, and gives no capacity plan. B gives a correct capacity analysis covering pack stations, the temp ramp, a budget gap and triggers."
+ },
+ "q07": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both key on a unique instance_code, query the ERP by reference after ambiguous failures, and reconcile hourly. Both run the service inside the network and cover rejections, a phased rollout with a kill switch, and boundary tests."
+ },
+ "q08": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both correctly identify C as the constraint (980 units/day) and show that zero changeovers only reach 1,120. Both advise against the B machine and flag B as the next constraint."
+ },
+ "q09": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both have correct labor maths and recommend holding the tier 2 rollout and changing the bonus metric. A explicitly says the bonus pays for closing tickets rather than solving problems, while B only implies the incentive distortion."
+ },
+ "q10": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reject the immediate signing, compute $126k and the low break-even, and use the usage drop to undercut the survey. Both flag client-call recording and propose a staged, controlled second phase."
+ },
+ "q11": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "The numbers are equivalent, including the $144k premium, the $85k switching cost, $24k in credits and $28k of late-cost savings. B has a more prudent decision matrix covering transition safety, while A commits to serving notice by day 25."
+ },
+ "q12": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both pick Bitable with audit controls, test the audit trail first and give change-my-mind triggers. B adds an independent append-only log and a hybrid approval option, and A is more explicit about the timeline and the no-reconstruction cutover."
+ },
+ "q13": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "A fixes the ramp by starting temps 2 weeks early, stays within the overtime cap, and dates the temp order backward from the notice plus ramp. B leaves a weeks 1\u20132 shortfall and backs the date only off the 3-week notice."
+ },
+ "q14": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both rank the findings well, with concrete fixes and rotation of the secret. A specifies single-flight token refresh, which B omits, though B adds a useful note on stable identity keys and pagination."
+ },
+ "q15": {
+  "A": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    true,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both are solid, using Postgres state, a conditional UPDATE for first-wins, an outbox, update_multi, and a sweeper or PATCH. Neither mentions the URL challenge handshake. A shares the token cache in Redis, whereas B relies on a per-instance SDK token cache."
+ },
+ "q16": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute 40 minutes, 72 hours and 0.9% correctly. Both add intake error-proofing and an under-$200 auto-approval with audit sampling, and keep inspection and traceability intact. Both give weekly owners, KPIs and a way to sustain the gains."
+ },
+ "q17": {
+  "A": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    true,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "A is a non-answer. B gives a substantive, mostly correct design spec, though it omits the URL challenge handshake and relies on a per-instance SDK token cache."
+ }
+}

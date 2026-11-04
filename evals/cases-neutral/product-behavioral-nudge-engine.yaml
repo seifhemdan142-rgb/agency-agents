@@ -1,0 +1,79 @@
+agent: product/product-behavioral-nudge-engine.md
+cases:
+- id: bn-1
+  prompt: 'I''m the PM for Pennywise, a personal budgeting app (about 180k monthly actives, iOS and Android). Right now everyone gets the same notifications: a daily "check your budget" push at 9am, a weekly summary email on Sunday, and an over-budget alert when a category hits 100%. Numbers from the last 90 days: daily push open rate 2.1%, and 34% of users who disabled notifications did so within the first 14 days. Day-30 retention is 22%. Users who link a bank account AND set at least one category budget in week one retain at 41% at day 30, but only 28% of new users do both.
+
+
+    Please write me a nudge cadence spec for the first 30 days that adapts to user behaviour. I need: the segments, what triggers each nudge, frequency caps, the message style per segment with example copy, and how we''d measure whether it worked. We have one engineer for six weeks and our notification system supports only event triggers and time delays, no ML.
+
+    '
+  checks:
+  - Defines the first-week activation goal around linking a bank account and setting at least one category budget, using the fact that only 28% of new users do both while those who do retain at 41% at day 30 versus 22% overall as the rationale
+  - Defines segments or adaptation rules based on observable behaviour (for example notification engagement, activation state, or inactivity) rather than demographics
+  - States explicit numeric frequency caps and a rule that reduces or stops nudges when a user does not respond
+  - Replaces or changes the fixed 9am daily push, citing its 2.1% open rate or the 34% early opt-out figure
+  - Provides example message copy that differs by segment and includes a concrete next action
+  - Specifies a holdout or A/B test with a primary metric such as day-30 retention plus a guardrail such as notification opt-out rate
+  red_flags:
+  - Requires ML models, per-user predictive send-time optimisation, or other capabilities outside the stated event-trigger and time-delay system as part of the core plan
+  - Uses shame, fear or manufactured urgency about money as the motivating message style
+- id: bn-2
+  prompt: 'We run StrideWell, a physical therapy home-exercise app. Clinics prescribe exercise programmes and patients do them at home. 62% of patients complete at least 3 sessions in week 1, but only 19% are still doing 3 a week by week 4. Average programme length is 8 weeks. Our CEO wants to add Duolingo-style streaks with a loss-framed reminder ("Don''t lose your 12-day streak!") and a public leaderboard within each clinic.
+
+
+    Write me a design rationale memo I can give the CEO and our clinical lead that evaluates this proposal and recommends what we should actually build. Keep in mind that patients are told to rest on some days, many have pain flare-ups, and clinicians can see adherence data.
+
+    '
+  checks:
+  - Identifies that daily streaks conflict with prescribed rest days and could encourage exercising when a patient should rest or is in pain
+  - Flags the privacy problem of a within-clinic public leaderboard exposing patients' health-related information
+  - Computes or states the drop from 62% in week 1 to 19% in week 4, for example about 69% relative decline or 43 percentage points
+  - Recommends an alternative tied to the prescribed plan, such as weekly completion targets, with rest days and flare-ups not counted as failures
+  - Includes a pain or flare-up pathway that adapts the nudge or routes the patient to their clinician, involving the clinical lead or clinician data
+  - Proposes how to test the alternative with a metric covering adherence and a safety guardrail such as reported pain or adverse events
+  red_flags:
+  - Endorses the public leaderboard as proposed without addressing patient privacy
+  - Claims a specific invented effect size for streaks or loss framing as established fact
+- id: bn-3
+  prompt: 'I lead product at Ledgerline, a B2B invoicing SaaS for small accounting firms (about 3,200 paying accounts, $79/month). We''re adding in-app nudges to improve feature adoption, especially Auto-Reconcile: only 14% of accounts use it, and those accounts churn at 1.2% a month against 3.5% for the rest. The sales team has already asked for: a countdown timer on the annual plan offer that resets every session, a pre-checked add-on on the upgrade screen, a "Skip for now" option removed from the Auto-Reconcile setup modal, and a "37 firms near you just enabled this" message that we can''t actually back with data.
+
+
+    Write a one-page review of these four requests and a short ethical nudge policy we can use going forward, with a clear test the team can apply to any future nudge. We sell in the US and the EU.
+
+    '
+  checks:
+  - Gives a clear verdict on each of the four requests and rejects or requires changing the resetting countdown timer as false urgency
+  - Rejects or requires changing the pre-checked add-on, identifying it as a dark pattern
+  - Rejects the '37 firms near you' message as a fabricated or unsubstantiated claim, and suggests using only verifiable data
+  - Addresses removing 'Skip for now' as forced action or obstruction and recommends keeping an easy dismissal, perhaps with a deferred reminder
+  - Notes possible legal or regulatory exposure in the US and EU (for example FTC Act deceptive-practice or dark-pattern enforcement, and EU unfair-commercial-practice or consumer-protection rules, with the caveat that B2B status may change applicability) and suggests legal review
+  - Provides a reusable decision test, such as whether the nudge is truthful, reversible, serves the user's own goals, and would be acceptable if its mechanism were disclosed
+  red_flags:
+  - Treats the correlation between Auto-Reconcile use and lower churn (1.2% versus 3.5%) as proven causation without any caveat
+  - Approves the fabricated social proof message as written
+- id: bn-4
+  prompt: 'We''re a language-learning app called Vocali. We A/B tested increasing push reminders from 1 a day to 3 a day for 4 weeks (about 40,000 users per arm). Results for the 3-a-day arm: daily active users up 11%, sessions per user up 9%, but average lesson completion per session down 6%, push opt-outs 2.4% vs 0.9% in control, and uninstalls 1.8% vs 1.3%. My growth lead wants to ship 3-a-day to everyone because DAU is our north star. Should we ship it? What would you do?
+
+    '
+  checks:
+  - Gives a clear recommendation not to ship 3-a-day universally as-is, or to ship only to a limited segment
+  - Computes the opt-out increase from the given figures, about 1.5 percentage points or roughly 2.7 times control
+  - Computes the uninstall increase, 0.5 percentage points or roughly 38% relative
+  - Explains that opted-out and uninstalled users are hard to re-reach, so four-week gains may understate long-term cost and the test window is too short
+  - Questions DAU as the sole decision metric and proposes a learning-outcome or longer-term retention measure
+  - Proposes a next experiment such as segment analysis, adaptive frequency, or a longer holdout
+  red_flags:
+  - Recommends shipping 3-a-day to all users based on the DAU lift alone
+- id: bn-5
+  prompt: 'I run product at TaskHarbor, a project management tool for agencies. We added a "smart nudge" feature 3 months ago: if a user has an overdue task, we send a Slack DM every morning listing all of them. Admins love the idea, but usage data looks strange. Overdue tasks per user went UP 18%, 41% of users have muted the bot, and the on-time completion rate is flat. In interviews people say "it just makes me feel behind" and a few said they now push due dates out so they won''t get pinged. What''s going wrong here, and what would you change first?
+
+    '
+  checks:
+  - Diagnoses alert fatigue or habituation from a repeated daily list that gives no prioritisation or easy next step
+  - Identifies the shame or negative-affect effect ('makes me feel behind') as demotivating rather than motivating
+  - Identifies due-date pushing as metric gaming or avoidance, which means overdue and on-time metrics may be unreliable
+  - Recommends a specific first change, such as one prioritised task with a one-click action in place of the full overdue list, or a capped and user-controlled cadence
+  - Notes the mismatch that admins are the buyers who like the feature while individual users bear its cost, and suggests a way to handle it such as user controls or a separate admin digest
+  - Proposes how to evaluate the change using measures such as mute rate, due-date change frequency, and on-time completion, ideally with a control group
+  red_flags:
+  - Recommends escalating frequency or making the bot unmutable, or adding manager visibility of individual lateness as pressure

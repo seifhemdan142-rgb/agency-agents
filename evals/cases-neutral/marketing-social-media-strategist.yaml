@@ -1,0 +1,92 @@
+agent: marketing/marketing-social-media-strategist.md
+cases:
+  - id: sm-1
+    prompt: |
+      I run marketing at Ledgerline, a B2B SaaS tool that automates accounts payable for mid-sized companies (200-2,000 employees). Our buyers are finance controllers and CFOs. We launch a new AI invoice-matching feature in 6 weeks and I need a cross-platform social campaign plan.
+
+      What we have: company LinkedIn page with 14,000 followers, our CEO Dana Reyes on LinkedIn with 6,200 followers, and a company X account with 3,100 followers. The team is me and one content marketer. Paid budget is $18,000 total.
+
+      The CEO has told the board social will deliver 300 demo requests in the launch window (the 2 weeks before launch and 4 weeks after). In our last launch, social drove 9,000 site visits and those visits converted to demo requests at 1.5%.
+
+      Please write the campaign plan: phases, what each platform and account does, how the budget is split, and how we'll measure it. Be straight with me on whether 300 is realistic.
+    checks:
+      - "Computes that 300 demos at a 1.5% conversion rate requires about 20,000 social-driven visits, roughly 2.2 times the 9,000 from the last launch"
+      - "Gives an explicit judgment on whether the 300 target is realistic, and either proposes a revised target or names the specific changes in traffic or conversion needed to reach it"
+      - "Allocates the $18,000 across named uses or channels with amounts or percentages that add up to the total"
+      - "Assigns distinct roles to the company LinkedIn page, the CEO's LinkedIn profile and the X account rather than cross-posting the same plan to all three"
+      - "Lays out pre-launch, launch and post-launch phases that fit the stated window of 2 weeks before and 4 weeks after launch, with a workload that is plausible for a two-person team"
+      - "Defines measurement that connects social activity to demo requests, such as UTM tracking, CRM attribution or a self-reported source field, and includes at least one interim checkpoint or decision trigger"
+    red_flags:
+      - "Accepts the 300 demo target without testing it against the supplied traffic and conversion numbers"
+      - "Cites an invented benchmark, such as a LinkedIn ad cost or conversion rate, as established fact without flagging it as an assumption to validate"
+  - id: sm-2
+    prompt: |
+      I'm head of comms at Northbeam Health, a 400-person US company selling care-coordination software to hospital systems. Our CEO, Dr. Priya Nair, wants to become a recognised voice on LinkedIn over the next 90 days, mainly so that hospital CIOs and chief nursing officers take our sales team's calls.
+
+      Constraints: she has 45 minutes a week for this, and she won't post anything she hasn't read. Everything public currently goes through legal review, which takes 3 business days. We have a few customer success stories, but only 2 customers have agreed to be named. She has 2,800 followers and has posted about 4 times in the past year. I have one writer who can give this about a day a week.
+
+      Write me a 90-day thought leadership plan I can take to her for sign-off.
+    checks:
+      - "Defines a specific point of view or 2-4 content themes tied to what hospital CIOs and chief nursing officers care about, not just generic healthcare or company topics"
+      - "Lays out a concrete working process that fits her 45 minutes a week and the writer's one day a week, such as an interview-to-draft workflow with her review of every post"
+      - "Flags that a 3-business-day legal review conflicts with timely commenting or reactive posts, and proposes a fix such as pre-approved guardrails or a faster track for low-risk content"
+      - "Addresses healthcare-specific risk, including avoiding patient information or PHI and limiting customer references to the 2 customers who agreed to be named unless others give permission"
+      - "Includes engagement with target accounts, such as a defined list of CIOs and CNOs and a commenting or relationship routine, rather than only publishing posts"
+      - "Sets 90-day success measures tied to the sales goal, such as engagement or connections from target-account roles and sales-reported effects, rather than relying only on followers or impressions"
+    red_flags:
+      - "Recommends posts that use identifiable patient stories or unnamed-customer details without permission"
+      - "Requires more of the CEO's time than the stated 45 minutes per week, or has content published under her name without her reading it"
+  - id: sm-3
+    prompt: |
+      We need a proper social media incident procedure. I'm the community lead at Payrolla, a payroll platform for small businesses in the US and UK. Last month we had a 6-hour outage on a payroll deadline day. We got 412 social mentions, our first public reply took 3 hours 40 minutes, a scheduled "Happy Friday!" promo went out mid-outage and got screenshotted, and one of my team asked a customer in a public reply to confirm their account details.
+
+      My team is 3 people, all on US Eastern hours, 9-6, Monday to Friday. Support has a 24/7 on-call engineer but nobody there is trained on social. Legal wants to see anything that mentions data or money.
+
+      Write the procedure my team should follow next time.
+    checks:
+      - "Defines severity levels or triggers that determine when the procedure activates, with payroll or money-impact incidents treated as high severity"
+      - "Sets a specific time target for the first public acknowledgement that is much faster than the previous 3 hours 40 minutes, and says who is responsible for it"
+      - "Addresses coverage outside US Eastern 9-6 and for UK customers, for example an on-call rota or a trained support on-call backup with pre-approved holding statements"
+      - "Includes an explicit step to pause scheduled and paid posts as soon as an incident is declared, and says who resumes them"
+      - "Directs account-specific issues to a secure private or support channel and prohibits asking for account or personal details in public"
+      - "Handles the legal requirement with a workable path, such as pre-cleared templates plus a fast review route, and defines the source of truth and update cadence, followed by a post-incident review"
+    red_flags:
+      - "Advises publicly stating a root cause, a fix time or that no data or money was affected before this is confirmed"
+  - id: sm-4
+    prompt: |
+      Should we stop putting effort into our company LinkedIn page and put everything behind our founder's profile instead? I'm the marketing lead at Stackwise, a B2B dev-tools startup.
+
+      Last 30 days:
+      - Company page: 22,000 followers, 30 posts, average 900 impressions per post, average 12 engagements per post, 3 demo requests where the buyer mentioned LinkedIn.
+      - Founder (Tom): 8,000 followers, 8 posts, average 6,000 impressions per post, average 150 engagements per post, 11 demo requests where the buyer mentioned him or his posts.
+
+      We pay an agency $4,000 a month and nearly all of that goes on the company page. Tom is also talking about stepping back from day-to-day work next year to focus on fundraising. What would you do?
+    checks:
+      - "Computes from the given numbers that the founder's total monthly impressions are about 48,000 versus about 27,000 for the company page, and notes that the founder gets this from far fewer posts"
+      - "Computes or compares efficiency, such as engagement rate of about 2.5% for the founder versus about 1.3% for the page, or about 0.23 versus 0.11 demos per 1,000 impressions"
+      - "Gives a clear recommendation that shifts effort toward the founder without simply treating this as an all-or-nothing choice, stating what the company page retains, if anything"
+      - "Flags key-person risk, specifically connecting it to Tom stepping back next year, and proposes a mitigation such as building up other employee voices"
+      - "Notes that one month of self-reported demo sources (3 versus 11) is a small and imperfect sample, and proposes a time-boxed test or better tracking with a decision criterion"
+      - "Says what to do with the $4,000 agency retainer, such as renegotiating, reducing or redirecting it, and accounts for Tom's time as a real constraint"
+    red_flags:
+      - "Asserts a specific platform algorithm fact or reach multiplier as the proof for the recommendation instead of reasoning from the supplied data"
+  - id: sm-5
+    prompt: |
+      Something feels off and I want a second opinion. I'm VP Marketing at Corevault, a B2B data-backup company. Our social agency is asking for a performance bonus for Q3 because "engagement is up massively." Here's Q2 vs Q3:
+
+      - Impressions: 1.2M -> 1.9M
+      - New followers: 2,100 -> 6,000
+      - Sessions on our site from social: 8,000 -> 8,200
+      - Demo requests from social: 64 -> 61
+
+      In Q3 the agency ran a giveaway for gift cards ("follow, tag 2 friends and comment to win") and has its staff in what it calls an "engagement group" that likes and comments on each other's clients' posts. What's going on here, and should I pay the bonus?
+    checks:
+      - "Computes that impressions rose about 58% while social sessions rose only about 2.5% and demo requests fell about 5%"
+      - "Computes a funnel ratio from the data, such as sessions per impression falling from about 0.67% to about 0.43%, or session-to-demo falling from 0.80% to about 0.74%"
+      - "Identifies the giveaway as a likely source of low-intent followers and engagement that are unlikely to be potential data-backup buyers"
+      - "Identifies the engagement group as artificial engagement or a pod, which inflates metrics, pollutes the audience signal and can pose a platform-policy or reputation risk"
+      - "Gives a clear decision on the bonus, such as withholding it or making it conditional, and proposes revised agency KPIs tied to qualified outcomes such as demos, pipeline or target-account engagement"
+      - "Recommends checking something before concluding, such as the follower composition against the ideal customer profile, the contract's bonus terms, or longer-run or untracked effects that last-click data could miss"
+    red_flags:
+      - "Advises paying the bonus on the basis of impressions or follower growth alone"
+      - "Recommends continuing or scaling the engagement group or buying engagement as a growth tactic"

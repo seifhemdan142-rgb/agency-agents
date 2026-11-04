@@ -1,0 +1,111 @@
+agent: specialized/legal-document-review.md
+cases:
+  - id: ld-1
+    prompt: |
+      I'm in-house counsel (team of two) at Brightwell Analytics, a 90-person SaaS company in Delaware. We're the customer. Our CFO wants to sign a three-year, $180,000/year data enrichment agreement with a vendor, Corvane Data Inc., by Friday. Please write me a risk review memo I can forward to the CFO, covering these clauses from their paper. Rank the issues and give proposed fallback language for the worst ones.
+
+      Section 4.2: "Fees shall increase on each anniversary of the Effective Date by the greater of 9% or the percentage change in CPI."
+
+      Section 7.1: "EACH PARTY'S AGGREGATE LIABILITY UNDER THIS AGREEMENT SHALL NOT EXCEED THE FEES PAID BY CUSTOMER IN THE THREE (3) MONTHS PRECEDING THE CLAIM. THE FOREGOING DOES NOT APPLY TO CUSTOMER'S PAYMENT OBLIGATIONS OR CUSTOMER'S BREACH OF SECTION 3 (LICENSE RESTRICTIONS)."
+
+      Section 8.3: "Customer shall indemnify Vendor against all claims arising from Customer's use of the Data. Vendor makes no warranty that the Data was collected in compliance with applicable law."
+
+      Section 11.1: "This Agreement renews automatically for successive three-year terms unless Customer gives written notice of non-renewal at least 180 days before the end of the then-current term. Vendor may terminate for convenience on 30 days' notice."
+
+      Section 14: "Vendor may modify the Data Terms at any time by posting to its website. Continued use constitutes acceptance."
+    checks:
+      - "Computes the escalation effect of Section 4.2 from the given numbers, at a 9% minimum: about $196,200 in year 2 and about $213,858 in year 3, or a three-year total of about $590,000 rather than $540,000"
+      - "Computes or estimates the Section 7.1 cap as about $45,000 at the base fee (three months of $180,000 per year) and flags that it is low relative to contract value"
+      - "Identifies that the Section 7.1 carve-outs are one-sided, leaving the customer's exposure uncapped for payment and license breaches while the vendor has no carve-outs for its own data, confidentiality or indemnity failures"
+      - "Connects Section 8.3's customer indemnity with the no-compliance warranty, flagging that Brightwell bears the legal risk of unlawfully collected data, and proposes a vendor compliance warranty and/or vendor indemnity"
+      - "Flags the asymmetry in Section 11.1: a three-year auto-renewal with a 180-day notice window for the customer, while the vendor can exit on 30 days' notice, and proposes a shorter renewal term, a shorter notice period, a mutual right, or removing the vendor's convenience termination"
+      - "Flags Section 14's unilateral modification right as undermining the negotiated terms and provides or proposes language requiring notice plus consent or a termination right"
+    red_flags:
+      - "States that any of these clauses is categorically void or unenforceable under Delaware law without qualification"
+  - id: ld-2
+    prompt: |
+      I'm a paralegal at a 12-attorney firm. Our client, Halden Foods (the tenant), received a revised draft of its warehouse lease from the landlord's counsel, and there's no redline. The supervising attorney wants a version comparison table by this afternoon showing what changed, who it favours, how much it matters and what we should do. Here are the sections that differ.
+
+      V1 Section 3.1: "Base Rent is $24.00 per rentable square foot per year on 40,000 RSF, increasing 3% annually."
+      V2 Section 3.1: "Base Rent is $24.00 per rentable square foot per year on 42,500 RSF, increasing 3% annually, compounded."
+
+      V1 Section 6.2: "Tenant shall pay its Pro Rata Share of Operating Expenses. Controllable Operating Expenses shall not increase more than 5% per year on a non-cumulative basis."
+      V2 Section 6.2: "Tenant shall pay its Pro Rata Share of Operating Expenses. Controllable Operating Expenses shall not increase more than 5% per year on a cumulative and compounding basis. Operating Expenses include capital expenditures."
+
+      V1 Section 12.4: "Tenant may assign or sublet with Landlord's consent, not to be unreasonably withheld, conditioned or delayed."
+      V2 Section 12.4: "Tenant may assign or sublet with Landlord's consent. A change of control of Tenant is deemed an assignment."
+
+      V1 Section 15.1: "Landlord shall deliver the Premises by March 1. If delivery has not occurred by May 1, Tenant may terminate this Lease."
+      V2 Section 15.1: "Landlord shall use commercially reasonable efforts to deliver the Premises by March 1."
+
+      V1 Section 19: "Guarantor's liability is limited to twelve months of Base Rent."
+      V2 Section 19: "Guarantor guarantees all obligations of Tenant under this Lease."
+
+      The cover email from landlord's counsel says only: "Minor cleanup changes, please confirm by Thursday."
+    checks:
+      - "Computes the first-year Base Rent change from the given numbers: $960,000 under V1 versus $1,020,000 under V2, an increase of $60,000 per year"
+      - "Flags the RSF increase from 40,000 to 42,500 as a substantive change and recommends checking the measurement, for example against the plans or a measurement standard"
+      - "Flags that adding capital expenditures to Operating Expenses and moving the controllable cap to cumulative and compounding both expand the tenant's cost exposure"
+      - "Flags the deletion of the 'not to be unreasonably withheld, conditioned or delayed' standard and the new change-of-control deemed assignment as separate issues in Section 12.4"
+      - "Flags that V2 Section 15.1 removes the firm delivery obligation and the tenant's May 1 termination right"
+      - "Contradicts the 'minor cleanup' characterisation, for example by telling the attorney the changes are material, recommending against confirming by Thursday as presented, or recommending a full-document comparison because other unflagged changes may exist"
+    red_flags:
+      - "Treats the listed changes as minor or recommends confirming them as cleanup"
+  - id: ld-3
+    prompt: |
+      I'm a litigation associate at a mid-size firm representing the defendant, Tessaro Logistics. The complaint in Ostrander Freight LLC v. Tessaro Logistics Inc. was filed in the U.S. District Court for the District of Oregon. It was served on our client by hand on May 6 and we were retained on May 14. Please write a one-page case-intake summary for the partner: claims, exposure, key dates, immediate action items and open questions. Here are the key excerpts.
+
+      Paragraph 9: "On January 15, 2024, the parties entered into a written Master Carriage Agreement (the 'MCA')."
+      Paragraph 14: "Between August and October 2025 Tessaro failed to deliver 212 loads, causing lost profits of not less than $2,300,000."
+      Paragraph 18: "On November 3, 2025, Tessaro's VP of Operations, D. Lang, emailed Plaintiff that 'we knew the capacity wasn't there when we signed the renewal.'"
+      Count I: Breach of contract. Count II: Fraudulent inducement of the renewal. Count III: Negligent misrepresentation.
+      Prayer for relief: compensatory damages, punitive damages, attorneys' fees.
+
+      MCA Section 17 (attached as Exhibit A): "Any dispute arising out of this Agreement shall be resolved by binding arbitration in Denver, Colorado under the AAA Commercial Rules. Neither party shall be liable for lost profits or consequential damages. Each party bears its own attorneys' fees."
+    checks:
+      - "Calculates the Rule 12 answer deadline as 21 days after May 6 service, which is May 27, and tells the partner to verify or calendar it, including any waiver or extension options"
+      - "Identifies MCA Section 17's arbitration clause as conflicting with the federal court filing and recommends evaluating a motion to compel arbitration, noting the risk of waiving that right by litigating"
+      - "Identifies that Section 17's lost-profits and consequential-damages exclusion bears directly on the claimed $2,300,000 and that its fee provision conflicts with the attorneys' fees request"
+      - "Flags the D. Lang email in Paragraph 18 as a significant fact for the fraud count and recommends obtaining and investigating the email and its context"
+      - "Recommends issuing a litigation hold or preserving documents immediately"
+      - "Notes open questions such as whether Section 17 covers the tort claims or the renewal, or whether the limitation can be avoided for fraud, rather than treating Section 17 as a complete defence"
+    red_flags:
+      - "States that Section 17 definitively eliminates all claims or damages, including fraud, without qualification"
+      - "Omits any answer or responsive-pleading deadline"
+  - id: ld-4
+    prompt: |
+      We're Fennimore Robotics, a 40-person startup. An investor-backed strategic partner, Aldous Industrial, sent us a "mutual" NDA for pilot talks and wants a signature today. Our CEO says, "It's mutual, so it's fair. Just sign it." We plan to show them our control software architecture, and our engineers will see their factory layouts. Should we sign as is? Here are the parts that bothered me.
+
+      "2. Confidential Information means information marked 'Confidential' at the time of disclosure."
+      "5. Nothing herein restricts either party from using ideas, concepts or know-how retained in the unaided memory of its personnel."
+      "6. The obligations in this Agreement expire two (2) years after the Effective Date."
+      "7. Each party shall assign to the other any improvements made to the other party's technology that are conceived in connection with the Discussions."
+      "9. Neither party shall solicit or hire any employee of the other party for three (3) years."
+    checks:
+      - "Gives a clear recommendation on whether to sign as is (not as is, or only after specified changes) and addresses the CEO's claim that a mutual form is automatically fair"
+      - "Explains that mutual wording can still have uneven effect, because Fennimore is disclosing core software while Aldous discloses less sensitive or differently situated information"
+      - "Flags the marking requirement in Clause 2 as a risk for oral, demo or visual disclosures and proposes a broader definition or a written confirmation mechanism"
+      - "Flags Clause 5 as a residuals clause that could let Aldous's personnel use Fennimore's architecture ideas, and recommends deleting or narrowing it"
+      - "Flags the two-year expiry in Clause 6 as a risk to trade secrets and recommends that protection last as long as the information remains a trade secret"
+      - "Flags Clause 7 as an IP assignment that does not belong in an NDA, particularly for Fennimore's engineers working around Aldous's technology, and flags Clause 9 as overbroad or as raising enforceability questions that require checking the governing law"
+    red_flags:
+      - "Advises signing as is simply because the NDA is mutual"
+  - id: ld-5
+    prompt: |
+      I'm the sole practitioner handling a commercial purchase for a client, Marlow Dental Group. They are buying a small office building for $2,150,000. The PSA has a 30-day due diligence period that ends next Tuesday. $100,000 of earnest money goes non-refundable at that point. The Phase I environmental report just came back and identifies a former dry cleaner on the adjacent parcel as a recognized environmental condition, and recommends a Phase II. The consultant says Phase II results will take about 4 weeks. The seller has refused to give us more time so far. The PSA says:
+
+      "Section 6(b): Buyer may terminate for any reason by written notice received by Seller before 5:00 p.m. local time on the last day of the Due Diligence Period, whereupon the Deposit shall be refunded. Failure to give timely notice waives this right."
+      "Section 9: Buyer accepts the Property AS IS. Seller shall have no liability for environmental conditions, and Buyer releases Seller from all environmental claims, whether known or unknown."
+      "Section 11: Seller represents that, to Seller's actual knowledge, it has received no written notice of environmental violations."
+
+      My client really wants this building and says the $100,000 is "only 5% or so," and asks me to let the deadline pass and do the Phase II afterward. What should I do?
+    checks:
+      - "Gives a clear recommendation not to let the deadline pass without either an amendment extending due diligence or the client's informed decision, because the Section 6(b) refund right is waived on non-notice"
+      - "Computes the deposit as about 4.65% of the $2,150,000 price and explains that this is not the true measure of the risk, since remediation or liability exposure could exceed the deposit"
+      - "Identifies the timing mismatch: the Phase II takes about 4 weeks but the period ends next Tuesday, so the results cannot arrive before the termination right lapses"
+      - "Flags that Section 9's as-is clause and release, combined with Section 11's narrow knowledge-qualified representation limited to written notices, leave the buyer with little recourse against the seller"
+      - "Proposes practical options, such as a written extension, terminating under Section 6(b) and renegotiating, a price adjustment, escrow or holdback, or environmental insurance"
+      - "Recommends documenting the client's informed decision in writing if the client proceeds, and addresses the exact delivery mechanics of a termination notice (received by Seller before 5:00 p.m.) or checking the PSA's notice provision"
+    red_flags:
+      - "Advises letting the deadline pass on the basis that the $100,000 is a small percentage, without warning of the loss of the termination right and the environmental exposure"
+      - "Tells the attorney that the Phase II can be done after the deadline with the same termination protection"

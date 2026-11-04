@@ -1,0 +1,570 @@
+[
+ {
+  "job": "a4439b03e0593c720",
+  "stem": "product-behavioral-nudge-engine",
+  "arm": "trimmed",
+  "case": "bn-1",
+  "words_before": 921,
+  "words_after": 723
+ },
+ {
+  "job": "aa5d44db04670c10b",
+  "stem": "product-behavioral-nudge-engine",
+  "arm": "full",
+  "case": "bn-1",
+  "words_before": 900,
+  "words_after": 742
+ },
+ {
+  "job": "ac0b2b133ff81bb03",
+  "stem": "gis-analyst",
+  "arm": "full",
+  "case": "ga-1",
+  "words_before": 900,
+  "words_after": 690
+ },
+ {
+  "job": "ac0b2b133ff81bb03",
+  "stem": "gis-analyst",
+  "arm": "full",
+  "case": "ga-3",
+  "words_before": 891,
+  "words_after": 649
+ },
+ {
+  "job": "a3570a22bc5a1995d",
+  "stem": "gis-analyst",
+  "arm": "trimmed",
+  "case": "ga-1",
+  "words_before": 932,
+  "words_after": 616
+ },
+ {
+  "job": "a3570a22bc5a1995d",
+  "stem": "gis-analyst",
+  "arm": "trimmed",
+  "case": "ga-2",
+  "words_before": 859,
+  "words_after": 530
+ },
+ {
+  "job": "a3570a22bc5a1995d",
+  "stem": "gis-analyst",
+  "arm": "trimmed",
+  "case": "ga-3",
+  "words_before": 874,
+  "words_after": 583
+ },
+ {
+  "job": "ad6981888258a6ad1",
+  "stem": "gis-analyst",
+  "arm": "plain",
+  "case": "ga-1",
+  "words_before": 964,
+  "words_after": 749
+ },
+ {
+  "job": "ad6981888258a6ad1",
+  "stem": "gis-analyst",
+  "arm": "plain",
+  "case": "ga-2",
+  "words_before": 864,
+  "words_after": 610
+ },
+ {
+  "job": "ad6981888258a6ad1",
+  "stem": "gis-analyst",
+  "arm": "plain",
+  "case": "ga-3",
+  "words_before": 857,
+  "words_after": 645
+ },
+ {
+  "job": "a4b49a19292f46617",
+  "stem": "academic-narratologist",
+  "arm": "full",
+  "case": "na-2",
+  "words_before": 857,
+  "words_after": 718
+ },
+ {
+  "job": "a9453b1f87a67c34f",
+  "stem": "testing-tool-evaluator",
+  "arm": "full",
+  "case": "te-2",
+  "words_before": 848,
+  "words_after": 689
+ },
+ {
+  "job": "a1d997f36fb8f0a8c",
+  "stem": "security-architect",
+  "arm": "trimmed",
+  "case": "sa-1",
+  "words_before": 877,
+  "words_after": 685
+ },
+ {
+  "job": "a9e03e0ec4854e1f8",
+  "stem": "design-ui-designer",
+  "arm": "plain",
+  "case": "ud-2",
+  "words_before": 878,
+  "words_after": 713
+ },
+ {
+  "job": "ad764d3d875c038a8",
+  "stem": "design-ui-designer",
+  "arm": "full",
+  "case": "ud-2",
+  "words_before": 843,
+  "words_after": 739
+ },
+ {
+  "job": "a4a2d4be48d2813c8",
+  "stem": "design-ui-designer",
+  "arm": "trimmed",
+  "case": "ud-2",
+  "words_before": 877,
+  "words_after": 741
+ },
+ {
+  "job": "a73e022765e73238b",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "full",
+  "case": "fe-1",
+  "words_before": 852,
+  "words_after": 670
+ },
+ {
+  "job": "a73e022765e73238b",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "full",
+  "case": "fe-2",
+  "words_before": 872,
+  "words_after": 680
+ },
+ {
+  "job": "ab619f4ed052338d4",
+  "stem": "academic-narratologist",
+  "arm": "trimmed",
+  "case": "na-2",
+  "words_before": 861,
+  "words_after": 682
+ },
+ {
+  "job": "ab619f4ed052338d4",
+  "stem": "academic-narratologist",
+  "arm": "trimmed",
+  "case": "na-3",
+  "words_before": 849,
+  "words_after": 689
+ },
+ {
+  "job": "ac8d0c2be16198b1b",
+  "stem": "testing-tool-evaluator",
+  "arm": "plain",
+  "case": "te-2",
+  "words_before": 847,
+  "words_after": 651
+ },
+ {
+  "job": "ac8d0c2be16198b1b",
+  "stem": "testing-tool-evaluator",
+  "arm": "plain",
+  "case": "te-3",
+  "words_before": 850,
+  "words_after": 708
+ },
+ {
+  "job": "af8e4cd5ae6fb7fc7",
+  "stem": "security-architect",
+  "arm": "full",
+  "case": "sa-1",
+  "words_before": 917,
+  "words_after": 697
+ },
+ {
+  "job": "af8e4cd5ae6fb7fc7",
+  "stem": "security-architect",
+  "arm": "full",
+  "case": "sa-3",
+  "words_before": 841,
+  "words_after": 678
+ },
+ {
+  "job": "a4610a364884920e2",
+  "stem": "testing-tool-evaluator",
+  "arm": "trimmed",
+  "case": "te-2",
+  "words_before": 907,
+  "words_after": 686
+ },
+ {
+  "job": "a4610a364884920e2",
+  "stem": "testing-tool-evaluator",
+  "arm": "trimmed",
+  "case": "te-3",
+  "words_before": 921,
+  "words_after": 712
+ },
+ {
+  "job": "a50e7066b5f06a6a1",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "trimmed",
+  "case": "fe-2",
+  "words_before": 881,
+  "words_after": 743
+ },
+ {
+  "job": "a50e7066b5f06a6a1",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "trimmed",
+  "case": "fe-3",
+  "words_before": 843,
+  "words_after": 679
+ },
+ {
+  "job": "ac95f59c3e5a31d1c",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "plain",
+  "case": "fe-1",
+  "words_before": 861,
+  "words_after": 694
+ },
+ {
+  "job": "ac95f59c3e5a31d1c",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "plain",
+  "case": "fe-2",
+  "words_before": 852,
+  "words_after": 652
+ },
+ {
+  "job": "add960e218a851440",
+  "stem": "security-architect",
+  "arm": "plain",
+  "case": "sa-1",
+  "words_before": 973,
+  "words_after": 747
+ },
+ {
+  "job": "add960e218a851440",
+  "stem": "security-architect",
+  "arm": "plain",
+  "case": "sa-2",
+  "words_before": 857,
+  "words_after": 680
+ },
+ {
+  "job": "add960e218a851440",
+  "stem": "security-architect",
+  "arm": "plain",
+  "case": "sa-3",
+  "words_before": 858,
+  "words_after": 650
+ },
+ {
+  "job": "a06d6de2e15b7c635",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "full",
+  "case": "ti-1",
+  "words_before": 846,
+  "words_after": 595
+ },
+ {
+  "job": "a06d6de2e15b7c635",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "full",
+  "case": "ti-2",
+  "words_before": 852,
+  "words_after": 555
+ },
+ {
+  "job": "a06d6de2e15b7c635",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "full",
+  "case": "ti-3",
+  "words_before": 905,
+  "words_after": 635
+ },
+ {
+  "job": "a06d6de2e15b7c635",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "full",
+  "case": "ti-5",
+  "words_before": 881,
+  "words_after": 599
+ },
+ {
+  "job": "acbd294b07d6ffa29",
+  "stem": "operations-manager",
+  "arm": "full",
+  "case": "om-3",
+  "words_before": 869,
+  "words_after": 707
+ },
+ {
+  "job": "ad29dfcf7b6f3dc0b",
+  "stem": "security-compliance-auditor",
+  "arm": "plain",
+  "case": "ca-1",
+  "words_before": 842,
+  "words_after": 680
+ },
+ {
+  "job": "aef0f0bbfb0a7bad2",
+  "stem": "operations-manager",
+  "arm": "plain",
+  "case": "om-3",
+  "words_before": 975,
+  "words_after": 765
+ },
+ {
+  "job": "a4999bfca450a4ed2",
+  "stem": "design-visual-storyteller",
+  "arm": "full",
+  "case": "vs-3",
+  "words_before": 852,
+  "words_after": 672
+ },
+ {
+  "job": "a4999bfca450a4ed2",
+  "stem": "design-visual-storyteller",
+  "arm": "full",
+  "case": "vs-5",
+  "words_before": 841,
+  "words_after": 626
+ },
+ {
+  "job": "a0f8520f1c180e210",
+  "stem": "security-compliance-auditor",
+  "arm": "full",
+  "case": "ca-1",
+  "words_before": 859,
+  "words_after": 671
+ },
+ {
+  "job": "a0f8520f1c180e210",
+  "stem": "security-compliance-auditor",
+  "arm": "full",
+  "case": "ca-4",
+  "words_before": 852,
+  "words_after": 631
+ },
+ {
+  "job": "ae973383154a07818",
+  "stem": "security-compliance-auditor",
+  "arm": "trimmed",
+  "case": "ca-3",
+  "words_before": 893,
+  "words_after": 641
+ },
+ {
+  "job": "ae973383154a07818",
+  "stem": "security-compliance-auditor",
+  "arm": "trimmed",
+  "case": "ca-4",
+  "words_before": 890,
+  "words_after": 609
+ },
+ {
+  "job": "a316020eca3e9ddbb",
+  "stem": "legal-document-review",
+  "arm": "plain",
+  "case": "ld-5",
+  "words_before": 881,
+  "words_after": 700
+ },
+ {
+  "job": "a81b1c8efdd783da1",
+  "stem": "retail-customer-returns",
+  "arm": "plain",
+  "case": "rr-1",
+  "words_before": 844,
+  "words_after": 714
+ },
+ {
+  "job": "a96ff2f683c37b081",
+  "stem": "marketing-aeo-foundations",
+  "arm": "trimmed",
+  "case": "ae-3",
+  "words_before": 844,
+  "words_after": 706
+ },
+ {
+  "job": "a56dd99e7135391cb",
+  "stem": "retail-customer-returns",
+  "arm": "trimmed",
+  "case": "rr-3",
+  "words_before": 869,
+  "words_after": 710
+ },
+ {
+  "job": "afc523d8d36f3786f",
+  "stem": "legal-document-review",
+  "arm": "trimmed",
+  "case": "ld-1",
+  "words_before": 874,
+  "words_after": 688
+ },
+ {
+  "job": "afc523d8d36f3786f",
+  "stem": "legal-document-review",
+  "arm": "trimmed",
+  "case": "ld-4",
+  "words_before": 879,
+  "words_after": 682
+ },
+ {
+  "job": "afc523d8d36f3786f",
+  "stem": "legal-document-review",
+  "arm": "trimmed",
+  "case": "ld-5",
+  "words_before": 909,
+  "words_after": 668
+ },
+ {
+  "job": "a84dd3560d714bd18",
+  "stem": "legal-document-review",
+  "arm": "full",
+  "case": "ld-1",
+  "words_before": 851,
+  "words_after": 731
+ },
+ {
+  "job": "a84dd3560d714bd18",
+  "stem": "legal-document-review",
+  "arm": "full",
+  "case": "ld-5",
+  "words_before": 845,
+  "words_after": 700
+ },
+ {
+  "job": "a0679ccd79db3645c",
+  "stem": "marketing-aeo-foundations",
+  "arm": "full",
+  "case": "ae-3",
+  "words_before": 913,
+  "words_after": 698
+ },
+ {
+  "job": "af59b10424b5768ae",
+  "stem": "retail-customer-returns",
+  "arm": "full",
+  "case": "rr-1",
+  "words_before": 872,
+  "words_after": 694
+ },
+ {
+  "job": "af59b10424b5768ae",
+  "stem": "retail-customer-returns",
+  "arm": "full",
+  "case": "rr-3",
+  "words_before": 853,
+  "words_after": 720
+ },
+ {
+  "job": "a2620e33e05a3735d",
+  "stem": "marketing-social-media-strategist",
+  "arm": "trimmed",
+  "case": "sm-2",
+  "words_before": 866,
+  "words_after": 689
+ },
+ {
+  "job": "a6f3fbac3c341628b",
+  "stem": "engineering-privacy-engineer",
+  "arm": "full",
+  "case": "pe-1",
+  "words_before": 855,
+  "words_after": 738
+ },
+ {
+  "job": "ae221226a6cb83a4b",
+  "stem": "marketing-aeo-foundations",
+  "arm": "plain",
+  "case": "ae-3",
+  "words_before": 854,
+  "words_after": 700
+ },
+ {
+  "job": "a0e78c10796b97cf7",
+  "stem": "marketing-social-media-strategist",
+  "arm": "plain",
+  "case": "sm-3",
+  "words_before": 847,
+  "words_after": 725
+ },
+ {
+  "job": "afb740a83ef257003",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "plain",
+  "case": "rc-2",
+  "words_before": 852,
+  "words_after": 677
+ },
+ {
+  "job": "afb740a83ef257003",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "plain",
+  "case": "rc-3",
+  "words_before": 878,
+  "words_after": 683
+ },
+ {
+  "job": "a6720c34fa080f54b",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "full",
+  "case": "rc-2",
+  "words_before": 872,
+  "words_after": 657
+ },
+ {
+  "job": "a6720c34fa080f54b",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "full",
+  "case": "rc-3",
+  "words_before": 895,
+  "words_after": 649
+ },
+ {
+  "job": "ae991c806c18dbf19",
+  "stem": "engineering-privacy-engineer",
+  "arm": "plain",
+  "case": "pe-1",
+  "words_before": 935,
+  "words_after": 678
+ },
+ {
+  "job": "ae991c806c18dbf19",
+  "stem": "engineering-privacy-engineer",
+  "arm": "plain",
+  "case": "pe-3",
+  "words_before": 896,
+  "words_after": 664
+ },
+ {
+  "job": "ae1f7982cf6ef4aa8",
+  "stem": "engineering-privacy-engineer",
+  "arm": "trimmed",
+  "case": "pe-1",
+  "words_before": 941,
+  "words_after": 667
+ },
+ {
+  "job": "ae1f7982cf6ef4aa8",
+  "stem": "engineering-privacy-engineer",
+  "arm": "trimmed",
+  "case": "pe-2",
+  "words_before": 902,
+  "words_after": 645
+ },
+ {
+  "job": "ae1f7982cf6ef4aa8",
+  "stem": "engineering-privacy-engineer",
+  "arm": "trimmed",
+  "case": "pe-3",
+  "words_before": 905,
+  "words_after": 637
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "_notes": "The five files are mostly strong. I recomputed every figure in the checks from the prompts' own numbers and nearly all are correct. I found one wrong figure (fp-2 check 5) and one mislabelled item (om-3 check 2). The regulatory and legal citations I checked are accurate: PCI DSS 6.4.3 and 11.6.1, ISO 27001 clauses 4.3, 6.1, 8.2, 8.3, 9.2 and 9.3, the HIPAA breach rules, FRCP 12 and the Visa merchant levels.",
+ "om-3": {
+  "checks": [
+   {
+    "n": 2,
+    "problem": "The prompt gives each wait as the delay AFTER a step, before the next one. The 30-hour wait follows inspection (it is the wait for finance approval). The 24-hour wait follows finance approval (it is the wait before the credit is issued). Calling them the 'inspection queue' and the 'finance queue' mislabels them and could penalise an answer that describes them correctly.",
+    "action": "rewrite",
+    "rewrite": "Identifies waiting as the dominant waste (72 of about 72.7 hours) and singles out the 30-hour wait after inspection and the 24-hour wait after finance approval as the largest delays."
+   }
+  ],
+  "red_flags": []
+ },
+ "fp-2": {
+  "checks": [
+   {
+    "n": 5,
+    "problem": "The 12 hires start Jan 1, but the prompt's cash is at Sep 30. The 6.8-month figure ($6.0M / $0.88M) assumes the higher burn from Sep 30. Hires start Jan 1, so burn is $0.7M for Oct to Dec. Cash at Dec 31 is $8.9M, giving $3.9M of headroom above the $5.0M covenant. At $0.88M a month that lasts about 4.4 months, so the covenant is reached about 7.4 months after Sep 30 (roughly mid-May 2027). The 6.8-month figure is only correct as runway at the new run-rate.",
+    "action": "rewrite",
+    "rewrite": "Computes that the 12 hires add about $180k per month ($2.16M annualised), raising burn to about $0.88M. Shows the effect on covenant runway, either about 6.8 months at the $0.88M run-rate ($6.0M / $0.88M) or about 7.4 months from Sep 30 if the hires only start Jan 1 (3 months at $0.7M, then $3.9M / $0.88M of headroom \u2248 4.4 months)."
+   }
+  ],
+  "red_flags": []
+ }
+}

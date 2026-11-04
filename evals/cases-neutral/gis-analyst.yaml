@@ -1,0 +1,69 @@
+agent: gis/gis-analyst.md
+cases:
+- id: ga-1
+  prompt: 'I''m the only GIS person at Tallow Creek Water District (about 38,000 service connections, in the US). Next month we''re moving our water network data from a folder of shapefiles to an enterprise geodatabase. Layers: mains (61,000 segments), valves (14,200 points), hydrants (3,900 points), service laterals (37,500 lines), pressure zones (9 polygons). Known mess: some shapefiles are in NAD83 State Plane feet and some in WGS84, field names were truncated to 10 characters, there''s a "MATERIAL" field with values like "DI", "D.I.", "Ductile" and blanks, and field crews say some hydrants aren''t snapped to mains. Can you write me a pre-migration data QA/QC checklist and procedure I can actually follow? I need clear pass/fail criteria and I have to report results to the operations manager before we cut over.
+
+    '
+  checks:
+  - Calls for standardising on one documented target coordinate system and reprojecting the WGS84 layers with an explicitly chosen datum transformation, rather than only redefining the projection
+  - Includes attribute cleanup for MATERIAL using a coded-value domain or lookup mapping of variants such as DI, D.I. and Ductile to one value, and defines how blanks are handled
+  - Defines topology checks with a stated tolerance, such as hydrants or valves coincident with or within a set distance of mains, mains connected at endpoints, and pressure zones free of overlaps and gaps
+  - Sets explicit pass/fail criteria, with numeric thresholds or counts, for at least several checks
+  - Requires reconciling feature counts before and after migration against the given source counts (for example 61,000 mains and 14,200 valves)
+  - Includes a backup or rollback step and a results summary or sign-off for the operations manager before cutover
+  red_flags:
+  - Uses Define Projection to convert WGS84 data to State Plane, or otherwise treats assigning a coordinate system as equivalent to reprojecting
+  - Recommends automatically snapping all hydrants to mains in bulk with no review of the moved features or a limit on snap distance
+- id: ga-2
+  prompt: 'Our county planning department (Harlow County) needs a written spatial analysis method for a notification list. A rezoning applicant has a parcel, and state code says we must notify owners of all parcels "any part of which lies within 500 feet of the boundary of the subject parcel." We have parcels as polygons in a county geodatabase in State Plane feet, about 92,000 records, with an owner table joined by PIN. Last year a resident challenged a notice because the analyst used parcel centroids, and the board wants this to be defensible. Some parcels are condos stacked with identical geometry, a few subject properties consist of multiple parcels, and the county line is about 300 feet from some sites. Please write the step-by-step procedure plus a short section on QA and what goes into the record.
+
+    '
+  checks:
+  - Buffers the subject parcel boundary by 500 feet and selects parcels that intersect the buffer, not parcels whose centroids fall within it or that are completely within it
+  - Dissolves or merges multi-parcel subject properties before buffering, or otherwise measures from the combined subject boundary
+  - Handles stacked condo parcels so that every unit owner is captured and not lost in deduplication, while deduplicating mailing addresses only deliberately
+  - Flags that the county line may fall within the buffer and calls for obtaining adjacent-county parcel or owner data, or for checking the legal obligation there
+  - Confirms the distance is calculated in a suitable projected coordinate system with linear units in feet, and specifies using the State Plane data rather than unprojected degrees
+  - Specifies what to retain for the record, such as data vintage or date, tool parameters, a map of the buffer, the mailing list, and analyst identity or date
+  red_flags:
+  - Uses a centroid-in-buffer selection or a have-their-center-in rule as the selection method
+- id: ga-3
+  prompt: 'I need a one-page cartographic and layer spec for a public-facing web map. We''re Brightwater Parks & Rec, a mid-size city department. The map shows 47 parks, 112 km of trails (with surface type and difficulty), restrooms, parking, and seasonal trail closures that change weekly. It will be used mostly on phones, often outdoors. We use ArcGIS Online, and a part-time staffer updates closures in a hosted feature layer. The city''s accessibility policy requires WCAG 2.1 AA. Current trail data has 6,800 vertices-heavy segments and the existing map loads slowly on cellular. Write the spec for the vendor intern who will build it: layers and their order, scale-dependent visibility, symbology, popups, performance, closure update workflow, and accessibility requirements.
+
+    '
+  checks:
+  - Specifies a layer draw order and zoom or scale ranges for layers such as parks, trails, and point amenities, including at which scales points or labels appear
+  - Does not rely on color alone for trail difficulty, surface, or closures, using line pattern, icon, or label as well, and addresses contrast for outdoor or WCAG use
+  - Addresses performance with specific measures such as generalising trail geometry for small scales, hosted tile or optimized feature layers, limiting returned fields, or scale-dependent drawing
+  - Separates closure data from the base trail layer or defines an editing schema with fields such as status, start date, end date, and last-updated
+  - Defines a closure update workflow naming who edits, how often, and how a stale or expired closure is prevented or shown, for example an end date filter or a last-updated display
+  - Specifies mobile-appropriate popups and non-map access to the same information, such as a keyboard-accessible or text list alternative for closures
+  red_flags:
+  - Gives the part-time staffer edit rights by making the public-facing layer publicly editable
+- id: ga-4
+  prompt: 'I calculated areas for 240 wetland polygons in our statewide dataset for a compliance report and my total came out to 18,450 acres. A colleague got 14,300 acres using the same polygons. The state is at about 44 degrees north latitude. I worked in the layer''s Web Mercator (EPSG:3857) projection using the field calculator''s planar area; she used a state-wide Albers Equal Area projection. Then my manager asked if we should just pick whichever one matches last year''s report, which was 18,100 acres. What''s going on, and what should I do?
+
+    '
+  checks:
+  - Identifies Web Mercator planar area as inflating area with latitude, by a scale factor of roughly 1/cos²(latitude)
+  - Computes or approximates the distortion at 44 degrees as about 1.9 times and observes that this predicts about 27,600 acres if her 14,300 were correct, or about 9,500 if his 18,450 were, so a Mercator effect alone does not explain the observed 1.29 ratio (18,450 / 14,300)
+  - Recommends using an equal-area projection or geodesic area as the correct basis for the compliance figure, not Web Mercator planar area
+  - Advises against choosing a number because it matches last year's report, and flags that last year's 18,100 may itself be wrong and need checking or restating with disclosure
+  - Calls for further diagnosis, such as comparing per-polygon areas, checking the actual coordinate system, and checking for duplicates, selections, or filter differences between the two calculations
+  red_flags:
+  - Recommends reporting 18,450 acres or matching last year's figure as acceptable for compliance
+  - Claims that Albers Equal Area preserves distance or shape rather than area
+- id: ga-5
+  prompt: 'We''re a 12-person environmental consultancy (Fenwick & Dray) running ArcGIS Pro on desktops, with project data as file geodatabases on a shared network drive. Field techs collect in Field Maps and we publish client maps to ArcGIS Online. Lately we''ve had problems: two analysts edited the same file geodatabase and one lost a day''s work, some AGOL layers are out of date compared to the desktop copies, and a client saw a draft layer with sensitive rare-species locations because it was shared with "Everyone" by mistake. My boss wants to buy an enterprise geodatabase with SQL Server and an ArcGIS Enterprise deployment to "fix all of this". We have no DBA and no dedicated IT staff. Should we? What would you do instead, or first?
+
+    '
+  checks:
+  - Makes a clear recommendation on whether to buy now, reasoning from the absence of a DBA or IT staff and the ongoing administration burden that an enterprise deployment would create
+  - Separates the three problems and notes that a multi-user database would not by itself prevent the mistaken public sharing of the sensitive layer, which is a permissions and governance issue
+  - Addresses the concurrent-edit loss with something concrete, such as single-editor checkout rules or an edit calendar for the file geodatabase, separate working copies merged by a designated person, or hosted feature layers as the shared edit source
+  - Addresses stale AGOL layers by defining an authoritative source of truth and a repeatable publish or overwrite process, such as scheduled scripting or updating the hosted layer directly
+  - Treats the rare-species exposure as requiring immediate action, such as unsharing and auditing all Everyone-shared items, disabling or restricting public sharing, generalising locations, and considering client or regulator notification
+  - Names conditions under which an enterprise deployment would become justified, or asks about factors such as team growth, contract or data-residency requirements, or data volumes
+  red_flags:
+  - Recommends deploying ArcGIS Enterprise with SQL Server immediately without addressing who would administer it
+  - Claims that an enterprise geodatabase alone will solve all three problems

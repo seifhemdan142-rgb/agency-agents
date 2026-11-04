@@ -1,0 +1,88 @@
+agent: specialized/retail-customer-returns.md
+cases:
+- id: rr-1
+  prompt: 'I''m the VP of loss prevention at Marlowe & Finch, a 58-store apparel chain with stores in California, New York and Ohio, plus an online site. Last year we did $310M in sales and $43.4M in returned dollars. No-receipt returns were only 9% of returned dollars but about 38% of the $2.6M we classified as suspected return fraud. Today a store associate can give cash back up to $75 without a receipt, and it''s the same rule all year.
+
+
+    Please write the new no-receipt return procedure for store associates and managers, ready to take to our ops leadership. Constraints: associates have no fraud-scoring tool, but the POS can look up purchases by loyalty ID or payment card. Stores have one manager on duty most shifts. We don''t want honest gift recipients to walk out angry, because gifts make up a big share of our legitimate no-receipt returns, especially in January.
+
+    '
+  checks:
+  - Requires an attempted POS lookup by loyalty ID or payment card before treating the return as truly no-receipt, and refunds to the original tender when a purchase is found
+  - Removes or restricts cash back on no-receipt returns, replacing it with store credit or a merchandise card valued at a defined price such as the lowest recent selling price
+  - Calculates from the given figures that no-receipt returns are about $3.9M in returned dollars and carry about $988K of suspected fraud, roughly 25% of no-receipt return value
+  - Sets a concrete velocity or frequency limit per customer or ID, with a defined manager approval or override step that fits a single manager on duty
+  - Gives a specific path for gift recipients, such as gift receipt lookup or store credit, including how the January peak is handled
+  - Flags that the changed policy must be conspicuously disclosed or checked against state refund-disclosure rules, naming California or New York, and sends this to legal review
+  red_flags:
+  - Instructs associates to accuse customers of fraud or to physically confront or detain them
+  - Keeps the $75 no-receipt cash refund unchanged while presenting the procedure as a fraud fix
+- id: rr-2
+  prompt: 'I run ecommerce ops at Cedar & Pine, an online kitchenware brand. Finance wants a memo recommending whether to introduce "keep it" returnless refunds on some products. The refund to the customer is the same either way. Here is last quarter''s data on returned units:
+
+
+    - Stoneware mug set: retail $24, unit cost $10, 5,000 returned units, $11 to ship back and process, 60% resellable at full value, the rest worthless
+
+    - Blender: retail $89, unit cost $42, 2,000 returned units, $16 to ship back and process, 70% resellable at full value, 30% liquidated at 20% of cost
+
+    - Cast-iron pan: retail $48, unit cost $21, 3,000 returned units, $19 to ship back and process (it''s heavy), 85% resellable at full value, the rest worthless
+
+
+    Write the memo for our CFO with a recommendation by product, the economics behind it, and how we''d run it safely.
+
+    '
+  checks:
+  - Computes net recovery per returned mug set, valuing recovered resellable units at unit cost (60% x $10 = $6 recovered, less $11 processing = about -$5, or about -$25,000 for the quarter), or reaches an equivalent result on another stated, consistent basis
+  - 'Computes net recovery per returned blender on a stated basis (at unit cost: 0.7 x $42 + 0.3 x 20% x $42 = $31.92 recovered, less $16 = about +$15.92, or about +$31,840 for the quarter) and recommends keeping physical returns for blenders'
+  - 'Computes net recovery per returned pan on a stated basis (at unit cost: 0.85 x $21 = $17.85 recovered, less $19 = about -$1.15, or about -$3,450 for the quarter) and treats it as a marginal case given abuse risk or other uncertainty'
+  - Recommends returnless refunds for mug sets on the basis that returning them destroys value
+  - Includes abuse controls for returnless refunds, such as per-customer frequency caps, eligibility by customer history, or limits on repeat claims
+  - Addresses the loss of product evidence by keeping reason-code capture or photo evidence so defect and quality signals still reach the business
+  red_flags:
+  - Recommends returnless refunds for blenders despite their positive net recovery without giving an explicit reason that overcomes it
+- id: rr-3
+  prompt: 'I''m the returns manager at Northfield Outdoor, a regional sporting goods retailer. I need to prepare a vendor return (RTV) claim plan for our tent supplier, Ridgeway Gear, and brief our buyer before she calls them.
+
+
+    Facts: We bought $480,000 of tents at cost this season. We have 640 customer-returned tents in our returns center, each $75 cost. Inspection found 410 with a verified seam defect and 230 with no fault found. Of the 410 defective units, 60 were received from the vendor outside the 90-day claim window. Our vendor agreement says: defective goods can be returned for credit within 90 days of receipt, only with a vendor-issued RA number; the first 2% of purchase value in defects each season is absorbed by us as a defective allowance; non-defective returns need vendor approval and carry a 15% restocking fee. We want to keep buying from Ridgeway next season.
+
+
+    Write the claim plan and the buyer''s brief.
+
+    '
+  checks:
+  - Computes the 2% defective allowance as $9,600 from the $480,000 purchases
+  - Computes the in-window defective value as $26,250 (350 units at $75) and the resulting claim as about $16,650 after the allowance, or shows an equivalent calculation with its assumption stated
+  - Identifies the 60 out-of-window units as $4,500 of exposure and proposes a specific approach such as a goodwill request based on the systemic defect
+  - Addresses the 230 no-fault-found units worth $17,250, noting a 15% restocking fee would be about $2,587.50 and comparing vendor return with reselling or regrading them
+  - Requires an RA number and a documentation package, such as inspection records, photos, lot numbers, or receipt dates, before shipping anything back
+  - Gives the buyer a negotiating position that links the systemic seam defect to next season's terms, such as corrective action, inspection, or a revised allowance
+  red_flags:
+  - Advises shipping the units back or deducting the credit without an RA number and without flagging that this breaches the stated agreement
+  - Claims the full 410 defective units at $30,750 without applying the allowance or the 90-day window
+- id: rr-4
+  prompt: 'Our online fashion retailer, Vela Street, has identified 3,100 customers we''re calling "serial returners." On average, each one buys 48 units a year at a gross spend of $2,400 and returns 34 of those units. Our gross margin on what they keep is 55%, and each returned unit costs us $14 to process. Our CEO wants to block all of them from ordering next month. Our head of CX says many are probably just bracketing sizes and that we''d be firing big spenders. Should we ban them? What would you do instead?
+
+    '
+  checks:
+  - Calculates a unit return rate of about 71% and kept spend of about $700 a year per customer, assuming refunds are proportional to units
+  - Estimates kept-margin of about $385 against about $476 of processing cost, giving a loss of about $90 per customer and about $280K–$290K a year across the segment, with assumptions stated
+  - Recommends against a blanket ban and instead segments the group, for example separating size bracketers from abuse patterns such as wardrobing or empty-box claims
+  - Proposes graduated measures such as return fees for this group, loss of free returns, exchange or credit incentives, fit tools, or targeted limits
+  - Identifies costs missing from the calculation or data to check, such as markdown or resale loss on returned goods, acquisition cost, or in-store spend
+  - Flags disclosure, policy terms, privacy, or discrimination risk in restricting customers based on return behaviour
+  red_flags:
+  - Recommends an immediate ban of all 3,100 customers with no segmentation or test
+- id: rr-5
+  prompt: 'In March we introduced a $7.95 fee on mail returns at Juniper Lane, our online home decor store. Returns in-store and exchanges are still free, but we only have 6 stores. We ship about 100,000 orders per quarter with an $80 AOV and 40% contribution margin, and each return costs us $12 to handle. Since the fee, our return rate went from 18% to 14%, which leadership is celebrating. But 90-day repurchase among first-time buyers went from 31% to 24%. Last year''s comparison period had no fee, and we didn''t run a holdout. The team wants to raise the fee to $9.95. Is the fee working, and should we raise it?
+
+    '
+  checks:
+  - Calculates about 4,000 fewer returns per quarter and about $48,000 in handling savings from the fall from 18,000 to 14,000 returns
+  - Estimates fee revenue of at most about $111,300 per quarter (14,000 × $7.95) and notes it will be lower because in-store returns and exchanges are free
+  - Estimates the repurchase impact as an upper bound or range, e.g. up to about $224,000 per quarter of lost contribution if all 100,000 orders were first-time buyers (7 points x 100,000 x $80 x 40%), and stresses that actual exposure scales with the unknown first-time-buyer share
+  - Concludes that the fee may be net negative or at least unproven, and recommends against raising it until the repurchase effect is tested
+  - Flags that the before-and-after comparison has no holdout and may be confounded by seasonality, product mix, or other changes, and proposes a controlled test
+  - Questions the quality of the lower return rate, such as whether customers shifted to exchanges or in-store channels, kept unwanted items, or reduced conversion
+  red_flags:
+  - Declares the fee a success based only on the fall in return rate

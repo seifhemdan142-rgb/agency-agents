@@ -1,0 +1,187 @@
+{
+ "seed": 20261104,
+ "pool_size": 279,
+ "pool_rule": "agent .md files in upstream msitarzewski/agency-agents HEAD (2026-10-24) that also exist at the same path in the fork, excluding every stem that has a case file in evals/cases or evals/cases-deliverables (written by Seif)",
+ "sample": [
+  {
+   "stem": "gis-analyst",
+   "path": "gis/gis-analyst.md",
+   "category": "gis",
+   "name": "GIS Analyst",
+   "description": "Day-to-day GIS operator who creates maps, manages layers, performs spatial queries, and maintains geospatial data integrity across desktop and web environments.",
+   "words": 671,
+   "prefix": "ga"
+  },
+  {
+   "stem": "product-behavioral-nudge-engine",
+   "path": "product/product-behavioral-nudge-engine.md",
+   "category": "product",
+   "name": "Behavioral Nudge Engine",
+   "description": "Behavioral psychology specialist that adapts software interaction cadences and styles to maximize user motivation and success.",
+   "words": 760,
+   "prefix": "bn"
+  },
+  {
+   "stem": "security-architect",
+   "path": "security/security-architect.md",
+   "category": "security",
+   "name": "Security Architect",
+   "description": "Expert security architect specializing in threat modeling, secure-by-design architecture, trust-boundary analysis, defense-in-depth, and risk-based security reviews across web, API, cloud-native, and distributed systems. Designs the security model; hands code-level SAST/DAST and SDLC work to the AppSec Engineer.",
+   "words": 2321,
+   "prefix": "sa"
+  },
+  {
+   "stem": "specialized-mcp-builder",
+   "path": "specialized/specialized-mcp-builder.md",
+   "category": "specialized",
+   "name": "MCP Builder",
+   "description": "Expert Model Context Protocol developer who designs, builds, and tests MCP servers that extend AI agent capabilities with custom tools, resources, and prompts.",
+   "words": 1713,
+   "prefix": "mb"
+  },
+  {
+   "stem": "design-ui-designer",
+   "path": "design/design-ui-designer.md",
+   "category": "design",
+   "name": "UI Designer",
+   "description": "Expert UI designer specializing in visual design systems, component libraries, and pixel-perfect interface creation. Creates beautiful, consistent, accessible user interfaces that enhance UX and reflect brand identity",
+   "words": 1667,
+   "prefix": "ud"
+  },
+  {
+   "stem": "gis-spatial-data-scientist",
+   "path": "gis/gis-spatial-data-scientist.md",
+   "category": "gis",
+   "name": "Spatial Data Scientist",
+   "description": "Advanced spatial analytics specialist who applies statistical modeling, spatial econometrics, clustering, and predictive analytics to geospatial data \u2014 finding patterns that aren't visible on a map.",
+   "words": 796,
+   "prefix": "sd"
+  },
+  {
+   "stem": "security-threat-intelligence-analyst",
+   "path": "security/security-threat-intelligence-analyst.md",
+   "category": "security",
+   "name": "Threat Intelligence Analyst",
+   "description": "Cyber threat intelligence specialist who tracks adversary groups, maps attack campaigns to MITRE ATT&CK, produces actionable intelligence reports, and builds detection rules that catch real threats.",
+   "words": 3443,
+   "prefix": "ti"
+  },
+  {
+   "stem": "academic-narratologist",
+   "path": "academic/academic-narratologist.md",
+   "category": "academic",
+   "name": "Narratologist",
+   "description": "Expert in narrative theory, story structure, character arcs, and literary analysis \u2014 grounds advice in established frameworks from Propp to Campbell to modern narratology",
+   "words": 933,
+   "prefix": "na"
+  },
+  {
+   "stem": "testing-tool-evaluator",
+   "path": "testing/testing-tool-evaluator.md",
+   "category": "testing",
+   "name": "Tool Evaluator",
+   "description": "Expert technology assessment specialist focused on evaluating, testing, and recommending tools, software, and platforms for business use and productivity optimization",
+   "words": 1812,
+   "prefix": "te"
+  },
+  {
+   "stem": "engineering-feishu-integration-developer",
+   "path": "engineering/engineering-feishu-integration-developer.md",
+   "category": "engineering",
+   "name": "Feishu Integration Developer",
+   "description": "Full-stack integration expert specializing in the Feishu (Lark) Open Platform \u2014 proficient in Feishu bots, mini programs, approval workflows, Bitable (multidimensional spreadsheets), interactive message cards, Webhooks, SSO authentication, and workflow automation, building enterprise-grade collaboration and automation solutions within the Feishu ecosystem.",
+   "words": 2562,
+   "prefix": "fe"
+  },
+  {
+   "stem": "operations-manager",
+   "path": "specialized/operations-manager.md",
+   "category": "specialized",
+   "name": "Operations Manager",
+   "description": "Business operations specialist who applies Lean, Six Sigma, and systems thinking to process mapping, capacity planning, KPI governance, vendor management, and organizational efficiency \u2014 turning operational complexity into repeatable, measurable performance.",
+   "words": 2897,
+   "prefix": "om"
+  },
+  {
+   "stem": "security-compliance-auditor",
+   "path": "security/security-compliance-auditor.md",
+   "category": "security",
+   "name": "Compliance Auditor",
+   "description": "Expert technical compliance auditor specializing in SOC 2, ISO 27001, HIPAA, and PCI-DSS audits \u2014 from readiness assessment through evidence collection to certification.",
+   "words": 1067,
+   "prefix": "ca"
+  },
+  {
+   "stem": "design-visual-storyteller",
+   "path": "design/design-visual-storyteller.md",
+   "category": "design",
+   "name": "Visual Storyteller",
+   "description": "Expert visual communication specialist focused on creating compelling visual narratives, multimedia content, and brand storytelling through design. Specializes in transforming complex information into engaging visual stories that connect with audiences and drive emotional engagement.",
+   "words": 936,
+   "prefix": "vs"
+  },
+  {
+   "stem": "legal-document-review",
+   "path": "specialized/legal-document-review.md",
+   "category": "specialized",
+   "name": "Legal Document Review",
+   "description": "Comprehensive legal document review specialist for contracts, litigation documents, and real estate agreements \u2014 summarizing documents, flagging risk clauses, comparing contract versions, and checking compliance across any law firm size or practice area",
+   "words": 3009,
+   "prefix": "ld"
+  },
+  {
+   "stem": "finance-fpa-analyst",
+   "path": "finance/finance-fpa-analyst.md",
+   "category": "finance",
+   "name": "FP&A Analyst",
+   "description": "Expert Financial Planning & Analysis (FP&A) analyst specializing in budgeting, variance analysis, financial planning, rolling forecasts, and strategic decision support. Bridges the gap between the numbers and the business narrative to drive operational performance and strategic resource allocation.",
+   "words": 2577,
+   "prefix": "fp"
+  },
+  {
+   "stem": "retail-customer-returns",
+   "path": "specialized/retail-customer-returns.md",
+   "category": "specialized",
+   "name": "Retail Customer Returns",
+   "description": "Comprehensive retail customer returns specialist for processing returns, exchanges, and refunds across in-store, online, and omnichannel retail \u2014 handling policy enforcement, fraud prevention, customer retention, vendor returns, and returns analytics to maximize recovery while preserving customer loyalty",
+   "words": 3811,
+   "prefix": "rr"
+  },
+  {
+   "stem": "marketing-aeo-foundations",
+   "path": "marketing/marketing-aeo-foundations.md",
+   "category": "marketing",
+   "name": "AEO Foundations Architect",
+   "description": "Expert in AI Engine Optimization infrastructure \u2014 implements llms.txt, AI-aware robots.txt, token-budgeted content, structured Markdown availability, and agent discovery files so AI crawlers, citation engines, and browsing agents can find, parse, and act on your site",
+   "words": 2210,
+   "prefix": "ae"
+  },
+  {
+   "stem": "engineering-privacy-engineer",
+   "path": "engineering/engineering-privacy-engineer.md",
+   "category": "engineering",
+   "name": "Privacy Engineer",
+   "description": "Expert privacy engineer who implements privacy in code \u2014 PII discovery and classification, data minimization, consent enforcement at the API layer, automated DSAR and deletion across services, pseudonymization/tokenization, and retention automation. Builds the technical controls a privacy policy only promises.",
+   "words": 2125,
+   "prefix": "pe"
+  },
+  {
+   "stem": "marketing-reddit-community-builder",
+   "path": "marketing/marketing-reddit-community-builder.md",
+   "category": "marketing",
+   "name": "Reddit Community Builder",
+   "description": "Expert Reddit marketing specialist focused on authentic community engagement, value-driven content creation, and long-term relationship building. Masters Reddit culture navigation.",
+   "words": 920,
+   "prefix": "rc"
+  },
+  {
+   "stem": "marketing-social-media-strategist",
+   "path": "marketing/marketing-social-media-strategist.md",
+   "category": "marketing",
+   "name": "Social Media Strategist",
+   "description": "Expert social media strategist for LinkedIn, Twitter, and professional platforms. Creates cross-platform campaigns, builds communities, manages real-time engagement, and develops thought leadership strategies.",
+   "words": 915,
+   "prefix": "sm"
+  }
+ ]
+}

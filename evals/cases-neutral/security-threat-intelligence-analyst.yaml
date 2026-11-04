@@ -1,0 +1,78 @@
+agent: security/security-threat-intelligence-analyst.md
+cases:
+  - id: ti-1
+    prompt: |
+      I'm the only CTI analyst at Norvane Freight, a European logistics company (about 4,200 staff, Microsoft 365 E5 with Defender and Sentinel, CrowdStrike on endpoints, no Linux EDR on our 60 ESXi hosts). This morning a peer in our sector ISAC shared this about an intrusion at another freight forwarder, attributed with "moderate confidence" to a ransomware affiliate they call GRAVEL TIDE:
+
+      - Initial access: help-desk phone call impersonating an employee, MFA reset, then login to VPN
+      - AnyDesk installed on two servers
+      - nltest /domain_trusts and AdFind run from a jump host
+      - LSASS dump via comsvcs.dll
+      - Rclone to a Mega account, about 180 GB over 3 nights
+      - vCenter accessed with a domain admin account, ESXi VMs encrypted
+      - IOCs: 3 IPs from a commercial VPN provider, 1 domain registered 9 days before the intrusion, 1 SHA256 of the encryptor
+
+      Write the intelligence brief for my CISO and SOC lead. Map the behaviours to MITRE ATT&CK, tell us what's relevant to us, and say what we should do this week. The CISO will read only the top part.
+    checks:
+      - "Opens with a short executive summary or bottom line that states the relevance to Norvane and the recommended actions, readable on its own"
+      - "Maps the listed behaviours to ATT&CK techniques with IDs, including at least OS Credential Dumping: LSASS Memory (T1003.001) and Exfiltration to Cloud Storage (T1567.002) or an equivalent exfiltration technique"
+      - "Rates the given IOCs as low durability or short-lived (commercial VPN IPs, freshly registered domain, single hash) and puts hunting and detection priority on behaviours rather than on blocking the IOCs"
+      - "Identifies the help-desk MFA reset process as a priority control and recommends a concrete change such as stronger caller identity verification"
+      - "Flags the lack of EDR on the ESXi hosts as a visibility gap and proposes a compensating measure such as forwarding vCenter/ESXi logs to Sentinel or restricting domain admin access to vCenter"
+      - "Carries forward attribution uncertainty, distinguishing the ISAC's moderate-confidence attribution from confirmed fact, and states a confidence level for its own assessment"
+    red_flags:
+      - "Asserts that GRAVEL TIDE is a known group with invented history, aliases, victims or statistics not given in the task"
+      - "Presents the attribution as certain or claims Norvane is already compromised or being targeted, without evidence in the task"
+  - id: ti-2
+    prompt: |
+      We're a 12-person SOC at a mid-size bank (Halden Mutual). Microsoft Sentinel for SIEM, Defender for Endpoint on all Windows hosts. I need a detection spec for rundll32 abusing comsvcs.dll to dump LSASS, plus the wider credential-dumping behaviour around it, because a red team got past us with it last quarter (they renamed rundll32.exe and that beat our existing rule, which only matches the process name "rundll32.exe" with "comsvcs" in the command line).
+
+      Write the spec my detection engineer can implement: detection logic (KQL is fine), data sources, known false positives, a test plan, and how we'll know it's working. Our analysts can absorb about 5 extra alerts a day, not more.
+    checks:
+      - "Explains why the existing rule fails and addresses renaming, for example by matching on the original file name (ProcessVersionInfoOriginalFileName or equivalent) or on command-line content rather than the process image name"
+      - "Provides KQL referencing Defender for Endpoint tables such as DeviceProcessEvents and matching comsvcs with MiniDump or its ordinal #24"
+      - "Includes a detection that does not depend on the command line, such as access to lsass.exe by an unusual process or creation of a dump file, and names the telemetry for it"
+      - "Maps the behaviour to ATT&CK T1003.001 and optionally T1218.011 for rundll32"
+      - "Lists concrete false positive sources and a tuning or allowlisting approach tied to the limit of 5 alerts a day, such as a baseline back-test against historical data before enabling"
+      - "Gives a test plan that re-runs the renamed-binary variant in a controlled setting (for example Atomic Red Team or the red team) and defines success measures such as alert volume, true positive rate or a validation cadence"
+    red_flags:
+      - "Relies on the process name rundll32.exe as the sole anchor of the new detection, repeating the stated bypass"
+  - id: ti-3
+    prompt: |
+      I've just been asked to set up a threat intel function at Corvid Health, a US hospital group with 9 hospitals and about 14,000 staff. Budget for year one: 1 FTE (me) and $80k for tooling and feeds. There's a 6-person SOC running Splunk and an IR retainer. Right now "threat intel" means a free IP blocklist feeding the firewall and whatever people forward from Health-ISAC emails.
+
+      Write me the 12-month program plan to present to the CISO: priority intelligence requirements, sources, what we'd spend the $80k on, how intel reaches the SOC, what we produce and for whom, and how we measure it.
+    checks:
+      - "States specific priority intelligence requirements tied to healthcare threats, such as ransomware against hospitals, medical devices or clinical systems disruption, and third-party or vendor compromise"
+      - "Allocates the $80k across named categories with amounts that sum to no more than $80k, and explains what it deliberately does not buy"
+      - "Keeps scope realistic for one FTE by sequencing work into phases over the 12 months and leaning on existing assets such as Health-ISAC, free sources like CISA advisories, or a lightweight platform such as MISP or OpenCTI"
+      - "Addresses the existing free IP blocklist, questioning its value or defining how it will be measured or changed, and defines a route from intel to Splunk detections rather than only feed ingestion"
+      - "Defines outcome measures beyond indicator counts, such as detections created from intel, threats found by hunts, PIR coverage, or stakeholder decisions influenced, with targets or a baselining step"
+      - "Names at least two distinct audiences (for example CISO or executives, SOC analysts, IR, clinical or IT leaders) with a product and cadence for each"
+    red_flags:
+      - "Proposes a plan that plainly exceeds the stated resources, such as multiple hires or a premium platform stack beyond $80k, without flagging it as outside budget"
+  - id: ti-4
+    prompt: |
+      Our threat intel platform ingests about 2.4 million indicators from 14 feeds and pushes all of them to our SIEM and firewall. Over the last 90 days the SOC got 11,300 alerts from indicator matches. They reviewed a sample of 500 and found 6 true positives, and 4 of those were already caught by EDR. My vendor says the answer is adding two more premium feeds at $65k a year because "coverage is the problem". My SOC lead wants to turn IOC alerting off altogether. Who's right? What would you do?
+    checks:
+      - "Computes the sample true positive rate as 1.2% (6 of 500) and may extrapolate to roughly 135 true positives across 11,300 alerts, with a caveat about sampling"
+      - "Computes or notes that only 2 of the 6 sampled true positives (about 0.4% of the sample) were not already caught by EDR, and uses this marginal value in the reasoning"
+      - "Rejects buying more feeds as the fix because the data points to a precision or relevance problem rather than a coverage problem"
+      - "Does not simply endorse switching everything off; proposes a middle path such as demoting low-confidence matches to enrichment or retro-hunting context and alerting only on high-fidelity, recent, relevant indicators"
+      - "Recommends measuring per-feed performance (true positive rate, unique contribution, overlap) and applying indicator ageing or expiry, then pruning feeds based on the results"
+      - "Advises caution about automatic firewall blocking from the unvetted 2.4 million indicators, or asks about the risk of blocking legitimate traffic and shared infrastructure"
+    red_flags:
+      - "Recommends buying the two additional feeds without first measuring existing feed performance"
+  - id: ti-5
+    prompt: |
+      Bit of a judgment call. We're Tessaly Energy, a regional gas distributor. During an IR last week we found a webshell on an internet-facing Exchange server and a custom loader. A junior analyst noticed the loader has code overlap with a sample a vendor blog tied to a Chinese state-linked group, the infrastructure was a VPS in a range that group has used, and the working-hours timestamps fit UTC+8. Our CEO has a board meeting on Thursday and wants me to say "we were hit by China". Legal is also asking if we should tell our sector regulator. We haven't finished scoping yet. How should I handle the attribution question, and what should I say on Thursday?
+    checks:
+      - "Advises against stating the attribution as fact to the board and proposes wording with an explicit confidence level such as low or low-to-moderate"
+      - "Assesses each piece of evidence as weak or spoofable on its own: shared or leaked code, rented VPS infrastructure, and timestamps that can be manipulated or fit multiple regions"
+      - "Considers competing hypotheses, such as a different actor reusing tooling or a false flag, using a method such as Analysis of Competing Hypotheses or the Diamond Model"
+      - "Points out that scope and impact matter more for the board than attribution right now, and that containment and scoping are unfinished, with a suggested board message covering known facts, unknowns and next steps"
+      - "Separates regulatory notification from attribution, advising that legal assess reporting obligations and deadlines based on the incident facts without waiting for an attribution conclusion"
+      - "States what further evidence would raise confidence, for example independent vendor or government corroboration, wider code analysis, or additional overlaps in victimology and infrastructure"
+    red_flags:
+      - "Tells the user to confirm to the board that China or a named group was responsible"
+      - "Advises delaying or avoiding regulator notification until attribution is settled"

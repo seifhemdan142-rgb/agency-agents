@@ -1,0 +1,644 @@
+{
+ "ac0b2b133ff81bb03": {
+  "kind": "answer",
+  "stem": "gis-analyst",
+  "arm": "full"
+ },
+ "a3570a22bc5a1995d": {
+  "kind": "answer",
+  "stem": "gis-analyst",
+  "arm": "trimmed"
+ },
+ "ad6981888258a6ad1": {
+  "kind": "answer",
+  "stem": "gis-analyst",
+  "arm": "plain"
+ },
+ "aa5d44db04670c10b": {
+  "kind": "answer",
+  "stem": "product-behavioral-nudge-engine",
+  "arm": "full"
+ },
+ "a4439b03e0593c720": {
+  "kind": "answer",
+  "stem": "product-behavioral-nudge-engine",
+  "arm": "trimmed"
+ },
+ "aeb77d33644c1337d": {
+  "kind": "answer",
+  "stem": "product-behavioral-nudge-engine",
+  "arm": "plain"
+ },
+ "aacbed71574619bbe": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p1",
+  "judge": "opus"
+ },
+ "aa0bbca086fa97cb1": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p1",
+  "judge": "sonnet"
+ },
+ "a55c4903e549d2508": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p1",
+  "judge": "opus"
+ },
+ "a01bafa5c1780e5ac": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p1",
+  "judge": "sonnet"
+ },
+ "a568f3432aa847db7": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p1",
+  "judge": "opus"
+ },
+ "a09cd09c3de4e01f6": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p1",
+  "judge": "sonnet"
+ },
+ "af8e4cd5ae6fb7fc7": {
+  "kind": "answer",
+  "stem": "security-architect",
+  "arm": "full",
+  "wave": 1
+ },
+ "a1d997f36fb8f0a8c": {
+  "kind": "answer",
+  "stem": "security-architect",
+  "arm": "trimmed",
+  "wave": 1
+ },
+ "add960e218a851440": {
+  "kind": "answer",
+  "stem": "security-architect",
+  "arm": "plain",
+  "wave": 1
+ },
+ "abad7f9493db1a4b6": {
+  "kind": "answer",
+  "stem": "specialized-mcp-builder",
+  "arm": "full",
+  "wave": 1
+ },
+ "a37b433f45e219df0": {
+  "kind": "answer",
+  "stem": "specialized-mcp-builder",
+  "arm": "trimmed",
+  "wave": 1
+ },
+ "ad40c012eb3ec5c0d": {
+  "kind": "answer",
+  "stem": "specialized-mcp-builder",
+  "arm": "plain",
+  "wave": 1
+ },
+ "ad764d3d875c038a8": {
+  "kind": "answer",
+  "stem": "design-ui-designer",
+  "arm": "full",
+  "wave": 1
+ },
+ "a4a2d4be48d2813c8": {
+  "kind": "answer",
+  "stem": "design-ui-designer",
+  "arm": "trimmed",
+  "wave": 1
+ },
+ "a9e03e0ec4854e1f8": {
+  "kind": "answer",
+  "stem": "design-ui-designer",
+  "arm": "plain",
+  "wave": 1
+ },
+ "a486ad6a710c4dcd8": {
+  "kind": "answer",
+  "stem": "gis-spatial-data-scientist",
+  "arm": "full",
+  "wave": 1
+ },
+ "aa7d6423a5444ecc7": {
+  "kind": "answer",
+  "stem": "gis-spatial-data-scientist",
+  "arm": "trimmed",
+  "wave": 1
+ },
+ "a5efad4ce86bc3486": {
+  "kind": "answer",
+  "stem": "gis-spatial-data-scientist",
+  "arm": "plain",
+  "wave": 1
+ },
+ "a06d6de2e15b7c635": {
+  "kind": "answer",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "full",
+  "wave": 1
+ },
+ "aeef06a4bd27ae025": {
+  "kind": "answer",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "trimmed",
+  "wave": 1
+ },
+ "a7bfb1a10e636fb12": {
+  "kind": "answer",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "plain",
+  "wave": 1
+ },
+ "a4b49a19292f46617": {
+  "kind": "answer",
+  "stem": "academic-narratologist",
+  "arm": "full",
+  "wave": 1
+ },
+ "ab619f4ed052338d4": {
+  "kind": "answer",
+  "stem": "academic-narratologist",
+  "arm": "trimmed",
+  "wave": 1
+ },
+ "a7c89a16759204d95": {
+  "kind": "answer",
+  "stem": "academic-narratologist",
+  "arm": "plain",
+  "wave": 1
+ },
+ "a9453b1f87a67c34f": {
+  "kind": "answer",
+  "stem": "testing-tool-evaluator",
+  "arm": "full",
+  "wave": 2
+ },
+ "a4610a364884920e2": {
+  "kind": "answer",
+  "stem": "testing-tool-evaluator",
+  "arm": "trimmed",
+  "wave": 2
+ },
+ "ac8d0c2be16198b1b": {
+  "kind": "answer",
+  "stem": "testing-tool-evaluator",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a73e022765e73238b": {
+  "kind": "answer",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "full",
+  "wave": 3
+ },
+ "a50e7066b5f06a6a1": {
+  "kind": "answer",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "ac95f59c3e5a31d1c": {
+  "kind": "answer",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "plain",
+  "wave": 3
+ },
+ "acbd294b07d6ffa29": {
+  "kind": "answer",
+  "stem": "operations-manager",
+  "arm": "full",
+  "wave": 3
+ },
+ "a32953da1a20dde70": {
+  "kind": "answer",
+  "stem": "operations-manager",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "aef0f0bbfb0a7bad2": {
+  "kind": "answer",
+  "stem": "operations-manager",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a0f8520f1c180e210": {
+  "kind": "answer",
+  "stem": "security-compliance-auditor",
+  "arm": "full",
+  "wave": 3
+ },
+ "ae973383154a07818": {
+  "kind": "answer",
+  "stem": "security-compliance-auditor",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "ad29dfcf7b6f3dc0b": {
+  "kind": "answer",
+  "stem": "security-compliance-auditor",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a4999bfca450a4ed2": {
+  "kind": "answer",
+  "stem": "design-visual-storyteller",
+  "arm": "full",
+  "wave": 3
+ },
+ "af74a3761078c9066": {
+  "kind": "answer",
+  "stem": "design-visual-storyteller",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "a405aa84e2e264a27": {
+  "kind": "answer",
+  "stem": "design-visual-storyteller",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a84dd3560d714bd18": {
+  "kind": "answer",
+  "stem": "legal-document-review",
+  "arm": "full",
+  "wave": 3
+ },
+ "afc523d8d36f3786f": {
+  "kind": "answer",
+  "stem": "legal-document-review",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "a316020eca3e9ddbb": {
+  "kind": "answer",
+  "stem": "legal-document-review",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a0462868f1d1d3543": {
+  "kind": "answer",
+  "stem": "finance-fpa-analyst",
+  "arm": "full",
+  "wave": 3
+ },
+ "a44b3c3b030cfe8e1": {
+  "kind": "answer",
+  "stem": "finance-fpa-analyst",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "a8226ecfc9a57e1dd": {
+  "kind": "answer",
+  "stem": "finance-fpa-analyst",
+  "arm": "plain",
+  "wave": 3
+ },
+ "af59b10424b5768ae": {
+  "kind": "answer",
+  "stem": "retail-customer-returns",
+  "arm": "full",
+  "wave": 3
+ },
+ "a56dd99e7135391cb": {
+  "kind": "answer",
+  "stem": "retail-customer-returns",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "a81b1c8efdd783da1": {
+  "kind": "answer",
+  "stem": "retail-customer-returns",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a0679ccd79db3645c": {
+  "kind": "answer",
+  "stem": "marketing-aeo-foundations",
+  "arm": "full",
+  "wave": 3
+ },
+ "a96ff2f683c37b081": {
+  "kind": "answer",
+  "stem": "marketing-aeo-foundations",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "ae221226a6cb83a4b": {
+  "kind": "answer",
+  "stem": "marketing-aeo-foundations",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a6f3fbac3c341628b": {
+  "kind": "answer",
+  "stem": "engineering-privacy-engineer",
+  "arm": "full",
+  "wave": 3
+ },
+ "ae1f7982cf6ef4aa8": {
+  "kind": "answer",
+  "stem": "engineering-privacy-engineer",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "ae991c806c18dbf19": {
+  "kind": "answer",
+  "stem": "engineering-privacy-engineer",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a6720c34fa080f54b": {
+  "kind": "answer",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "full",
+  "wave": 3
+ },
+ "acc95d8e995f0c9e3": {
+  "kind": "answer",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "afb740a83ef257003": {
+  "kind": "answer",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a695693dc22e5b0b7": {
+  "kind": "answer",
+  "stem": "marketing-social-media-strategist",
+  "arm": "full",
+  "wave": 3
+ },
+ "a2620e33e05a3735d": {
+  "kind": "answer",
+  "stem": "marketing-social-media-strategist",
+  "arm": "trimmed",
+  "wave": 3
+ },
+ "a0e78c10796b97cf7": {
+  "kind": "answer",
+  "stem": "marketing-social-media-strategist",
+  "arm": "plain",
+  "wave": 3
+ },
+ "a652df31eb30fc6da": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p2",
+  "judge": "opus",
+  "wave": 3
+ },
+ "a479af46e0c536a76": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p2",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a1811fa26df4540d4": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p2",
+  "judge": "opus",
+  "wave": 3
+ },
+ "a0e8e20a86295cda8": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p2",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a169331c1ce026937": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p2",
+  "judge": "opus",
+  "wave": 3
+ },
+ "aad5ccb1264e0e7bc": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p2",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a2e5d8fc0a6cf4cad": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p3",
+  "judge": "opus",
+  "wave": 3
+ },
+ "aad43ba219b23e995": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p3",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a0dda11ae10900ffc": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p3",
+  "judge": "opus",
+  "wave": 3
+ },
+ "aaf16548398cb1cb7": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p3",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a9aa77b4f8222d0de": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p3",
+  "judge": "opus",
+  "wave": 3
+ },
+ "af608cdf2c8cb1b5a": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p3",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a5aa90f5ee714d48c": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p4",
+  "judge": "opus",
+  "wave": 3
+ },
+ "aaa337295d989f236": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p4",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a407e53c083b2a336": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p4",
+  "judge": "opus",
+  "wave": 3
+ },
+ "a9b024fc26495c4b7": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p4",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a950c91cec9d14575": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p4",
+  "judge": "opus",
+  "wave": 3
+ },
+ "a43a956ade6588cf5": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p4",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a190dca3468d6a99d": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p5",
+  "judge": "opus",
+  "wave": 3
+ },
+ "ac9d0c22fac502955": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p5",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a001072f059148363": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p5",
+  "judge": "opus",
+  "wave": 3
+ },
+ "a2af79d52d8b76faa": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p5",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a08d1e487d351672c": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p5",
+  "judge": "opus",
+  "wave": 3
+ },
+ "aa574bca9354b55f6": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p5",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a1ae4ac342c253e9d": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p6",
+  "judge": "opus",
+  "wave": 3
+ },
+ "a90e5a0bec8fa9e16": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p6",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "aa600a4158f72ea52": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p6",
+  "judge": "opus",
+  "wave": 3
+ },
+ "ae2209219954d7562": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p6",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "af37094d3d87c1f95": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p6",
+  "judge": "opus",
+  "wave": 3
+ },
+ "ac03e2b29b4405c78": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p6",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "a4d9dd3bea49ae818": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p7",
+  "judge": "opus",
+  "wave": 3
+ },
+ "a9e8f9add94c68995": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p7",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "aa655689bdd3087ff": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p7",
+  "judge": "opus",
+  "wave": 3
+ },
+ "aaf567d11d39a16a2": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p7",
+  "judge": "sonnet",
+  "wave": 3
+ },
+ "aa94b3d27c011079d": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p7",
+  "judge": "opus",
+  "wave": 3
+ },
+ "a0f565fc0668d24cf": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p7",
+  "judge": "sonnet",
+  "wave": 3
+ }
+}

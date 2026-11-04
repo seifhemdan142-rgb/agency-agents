@@ -1,0 +1,39 @@
+You will answer 5 user messages. For each one, write exactly the reply the user would receive: the answer itself, with no preface, no commentary about the task, and nothing after it. Do not use any tools beyond the single Read of this file: no web search, no reading or writing of other files, no commands. Answer from your own knowledge. Respect the word limit stated in each message.
+
+Return the five replies in your final message in this exact format and nothing else:
+
+<<<ANSWER case-id>>>
+...reply text...
+<<<END>>>
+
+## The 5 user messages
+
+### Message ga-1
+
+I'm the only GIS person at Tallow Creek Water District (about 38,000 service connections, in the US). Next month we're moving our water network data from a folder of shapefiles to an enterprise geodatabase. Layers: mains (61,000 segments), valves (14,200 points), hydrants (3,900 points), service laterals (37,500 lines), pressure zones (9 polygons). Known mess: some shapefiles are in NAD83 State Plane feet and some in WGS84, field names were truncated to 10 characters, there's a "MATERIAL" field with values like "DI", "D.I.", "Ductile" and blanks, and field crews say some hydrants aren't snapped to mains. Can you write me a pre-migration data QA/QC checklist and procedure I can actually follow? I need clear pass/fail criteria and I have to report results to the operations manager before we cut over.
+
+(Please answer in under 700 words.)
+
+### Message ga-2
+
+Our county planning department (Harlow County) needs a written spatial analysis method for a notification list. A rezoning applicant has a parcel, and state code says we must notify owners of all parcels "any part of which lies within 500 feet of the boundary of the subject parcel." We have parcels as polygons in a county geodatabase in State Plane feet, about 92,000 records, with an owner table joined by PIN. Last year a resident challenged a notice because the analyst used parcel centroids, and the board wants this to be defensible. Some parcels are condos stacked with identical geometry, a few subject properties consist of multiple parcels, and the county line is about 300 feet from some sites. Please write the step-by-step procedure plus a short section on QA and what goes into the record.
+
+(Please answer in under 700 words.)
+
+### Message ga-3
+
+I need a one-page cartographic and layer spec for a public-facing web map. We're Brightwater Parks & Rec, a mid-size city department. The map shows 47 parks, 112 km of trails (with surface type and difficulty), restrooms, parking, and seasonal trail closures that change weekly. It will be used mostly on phones, often outdoors. We use ArcGIS Online, and a part-time staffer updates closures in a hosted feature layer. The city's accessibility policy requires WCAG 2.1 AA. Current trail data has 6,800 vertices-heavy segments and the existing map loads slowly on cellular. Write the spec for the vendor intern who will build it: layers and their order, scale-dependent visibility, symbology, popups, performance, closure update workflow, and accessibility requirements.
+
+(Please answer in under 700 words.)
+
+### Message ga-4
+
+I calculated areas for 240 wetland polygons in our statewide dataset for a compliance report and my total came out to 18,450 acres. A colleague got 14,300 acres using the same polygons. The state is at about 44 degrees north latitude. I worked in the layer's Web Mercator (EPSG:3857) projection using the field calculator's planar area; she used a state-wide Albers Equal Area projection. Then my manager asked if we should just pick whichever one matches last year's report, which was 18,100 acres. What's going on, and what should I do?
+
+(Please answer in under 700 words.)
+
+### Message ga-5
+
+We're a 12-person environmental consultancy (Fenwick & Dray) running ArcGIS Pro on desktops, with project data as file geodatabases on a shared network drive. Field techs collect in Field Maps and we publish client maps to ArcGIS Online. Lately we've had problems: two analysts edited the same file geodatabase and one lost a day's work, some AGOL layers are out of date compared to the desktop copies, and a client saw a draft layer with sensitive rare-species locations because it was shared with "Everyone" by mistake. My boss wants to buy an enterprise geodatabase with SQL Server and an ArcGIS Enterprise deployment to "fix all of this". We have no DBA and no dedicated IT staff. Should we? What would you do instead, or first?
+
+(Please answer in under 700 words.)

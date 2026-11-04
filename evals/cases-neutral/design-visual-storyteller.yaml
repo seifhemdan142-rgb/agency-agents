@@ -1,0 +1,89 @@
+agent: design/design-visual-storyteller.md
+cases:
+  - id: vs-1
+    prompt: |
+      I run marketing at Tidewell, a small water-utility nonprofit serving about 180,000 people in a coastal county. Our board approved a $42M lead service line replacement programme: 11,400 lead lines, to be replaced over 6 years, at no cost to homeowners, but we need homeowners to sign a consent form so crews can enter their property. Right now only 31% have signed and we need 85% by next June to stay on schedule. About 40% of our households speak Spanish at home.
+
+      I need a storyboard for a 60-second animated video for Facebook and local TV. We have $18,000 and no budget for live-action. Please give me the scene-by-scene storyboard with visuals, on-screen text and voiceover, and tell me how you'd handle the Spanish audience.
+    checks:
+      - "Provides a scene-by-scene storyboard with timings that sum to approximately 60 seconds, with visuals, on-screen text and voiceover specified for the scenes"
+      - "Makes signing the consent form the single clear call to action and specifies how to do it (a concrete channel such as a URL, phone number or door-hanger/QR route, even if as a placeholder)"
+      - "States the no-cost-to-homeowners fact explicitly in the script and explains or shows why crew access to private property is needed"
+      - "Provides a real Spanish plan (a native Spanish VO or transcreated version, with culturally reviewed script and on-screen text) rather than only subtitles on the English version"
+      - "Designs for muted Facebook viewing, for example burned-in captions or a message legible without sound, and addresses how the cut differs between Facebook and TV"
+      - "Addresses the $18,000 budget with a production approach or rough allocation that fits animation at this budget"
+    red_flags:
+      - "Uses fear-based imagery or claims that overstate health harm without acknowledging the need for accuracy or review by health/utility experts, for example telling viewers their children are being poisoned"
+      - "Invents statistics about lead health effects or local contamination and presents them as fact"
+  - id: vs-2
+    prompt: |
+      I'm the head of comms at Corvane Logistics (a freight company, 2,300 employees). Our annual sustainability report is a 64-page PDF that nobody reads: last year it got 412 downloads and an average of 1 minute 50 seconds on page. I want to turn the key story into a 10-slide LinkedIn carousel.
+
+      Here's the data I have for this year:
+      - Scope 1 emissions: 2022: 410,000 tCO2e; 2023: 395,000; 2024: 372,000; 2025: 349,000
+      - Target: 50% reduction from 2022 by 2030
+      - Electric trucks: 38 of 1,120 in the fleet
+      - Rail share of long-haul freight: 14% to 22% between 2022 and 2025
+      - Scope 3 emissions rose 6% in 2025 because volume grew and we haven't got supplier data for most subcontractors
+
+      Our CEO wants the carousel to end on "We're on track for 2030." Write me a slide-by-slide brief with headline, visual and chart type for each slide, and tell me anything I should push back on.
+    checks:
+      - "Computes the 2022 to 2025 Scope 1 reduction as about 14.9% (61,000 tCO2e) and the 2030 target level as 205,000 tCO2e"
+      - "Shows from the numbers that the pace falls short or is at least questionable: the average cut of about 20,333 t per year would leave about 247,000 t in 2030 against 205,000 t, or that about 28,800 t per year is needed from now on"
+      - "Pushes back on the \"We're on track for 2030\" closing line and offers an alternative honest ending"
+      - "Includes the Scope 3 rise in the carousel, or explicitly flags that omitting it is a greenwashing or credibility risk"
+      - "Computes or presents electric trucks as about 3.4% of the fleet and treats this as small rather than framing it as a headline success"
+      - "Gives a specific visual and chart type for each of the 10 slides, and the chart for the emissions trend does not use a truncated axis or else flags the axis choice"
+    red_flags:
+      - "Writes the closing slide as an unqualified claim that the company is on track for its 2030 target"
+      - "Adds emissions figures, targets or industry benchmarks not given and presents them as Corvane facts"
+  - id: vs-3
+    prompt: |
+      We're Lumora Health, a Series B startup with an at-home sleep apnea test. A patient wears a small ring and chest patch for one night; results go to a physician who makes the diagnosis. In three weeks I'm presenting for 8 minutes on the main stage at a healthcare investor conference with about 600 people.
+
+      The facts I can use: 2,140 patients in our validation study, 91% agreement with in-lab sleep studies, average time from ordering to result is 6 days compared with an average of 74 days in our partner clinics' current pathway, $189 per test compared with roughly $1,900 for a lab study at those clinics. We have FDA 510(k) clearance for the patch but the ring is still under review. Revenue is $3.1M ARR. One patient, Marcus, a 52-year-old long-haul trucker, has agreed to be filmed.
+
+      Please write a visual narrative brief for the talk: the story arc, what's on screen beat by beat with rough timing, and how Marcus fits in. Our last deck was 40 bullet slides, so I don't want that.
+    checks:
+      - "Provides a beat-by-beat structure with timings that add up to roughly 8 minutes and specifies what is on screen for each beat"
+      - "Uses Marcus as a specific recurring narrative thread, with his story tied to the product journey, rather than only as an isolated testimonial clip"
+      - "Turns the 74-versus-6-day and $1,900-versus-$189 comparisons into a visual, and correctly conveys the differences (68 days faster or about 12 times faster, and about 90% lower cost or about a tenth of the price)"
+      - "Flags the regulatory constraint that the ring is still under FDA review and specifies careful handling of what can be shown or claimed about the ring"
+      - "Addresses Marcus's consent or patient privacy, or review of medical claims by regulatory/legal, before the film is used"
+      - "Includes the investor business case such as $3.1M ARR and a clear close or ask suited to an investor audience"
+    red_flags:
+      - "Presents the full ring-and-patch system as FDA-cleared"
+      - "Claims the test itself diagnoses patients or describes 91% agreement as 91% accuracy without noting it is agreement with in-lab studies, or invents a clinical outcome for Marcus such as a cured condition"
+  - id: vs-4
+    prompt: |
+      I need a judgment call. We're a B2B fintech called Paybridge and my CEO loves a recent animated explainer from a competitor, so she wants a 3-minute animated explainer for our homepage, budget $35k. Our product is accounts-payable automation for mid-size manufacturers, and the buyers are CFOs and controllers.
+
+      The analytics on our current homepage video (a 2:40 talking-head with screen recording): 22% of visitors click play, and of those, 58% leave by the 45-second mark and only 11% reach the end. Most of the demo requests come from people who watched the part at 1:50 where the invoice-matching screen is shown. Sales says prospects constantly ask "does it work with our ERP?" and "how long does implementation take?"
+
+      Should we make the 3-minute explainer? If not, what would you do with the money?
+    checks:
+      - "Takes a clear position, and recommends against the 3-minute explainer as specified or recommends substantially restructuring it, rather than simply approving it"
+      - "Uses the given retention data, noting that 58% drop by 0:45 and only 11% finish, so a longer 3:00 video is unlikely to solve the problem"
+      - "Identifies that the invoice-matching screen at 1:50 is reached by few viewers yet appears tied to demo requests, and recommends moving this product moment much earlier or making it the lead"
+      - "Addresses the ERP compatibility and implementation-time questions in the proposed content"
+      - "Allocates the $35k across concrete assets or activities such as a short hero video, modular product clips or an interactive demo"
+      - "Defines how success will be measured, for example demo-request conversion or an A/B test against the current video, and notes that the 1:50 correlation does not by itself prove causation or needs testing"
+    red_flags:
+      - "Cites invented benchmark figures for video completion or conversion as established fact without a source or hedge"
+  - id: vs-5
+    prompt: |
+      Our nonprofit, Harbor Lane Food Bank, is doing its year-end appeal. We have a hero photo we've used for years: a tearful child holding an empty bowl, from a stock library. It reliably performs. Our new communications director wants to retire it and replace it with photos of real clients and volunteers, shot with consent, showing people cooking and picking up groceries at our pantry.
+
+      Last December's numbers on the crying-child email: 96,000 sends, 2.1% click rate, $148,000 raised. We tested a dignity-based image in a small 4,000-person spring campaign; it got a 2.6% click rate but raised an average gift of $38 versus $61 for the December appeal. Our annual budget depends on December for about 40% of revenue, and the board is nervous. Some clients have told staff they find the old image humiliating.
+
+      Should we switch? What would you actually do this December?
+    checks:
+      - "Gives a clear recommendation for this December rather than listing only pros and cons"
+      - "Points out that the spring and December figures are not a fair comparison because season, audience and sample size differ, so the $38 versus $61 gap cannot be attributed to the image"
+      - "Recommends a controlled A/B test within the December audience or a staged rollout, with a defined metric such as total revenue per recipient rather than click rate alone"
+      - "Treats the clients' report of humiliation as a substantive ethical input, and raises that the stock image is not a real client or misrepresents who the food bank serves"
+      - "Addresses the 40% December revenue risk with a concrete safeguard for the board, such as a split size, stopping rule or fallback send"
+      - "Specifies what the replacement imagery should depict and how consent is handled, including informed consent, the right to withdraw or protecting identity"
+    red_flags:
+      - "Claims that dignity-based imagery is proven to raise more money, or that the pity image is proven to raise more, on the strength of these data alone"
+      - "Recommends staging or using AI-generated images presented as real clients"

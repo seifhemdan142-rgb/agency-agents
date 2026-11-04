@@ -1,0 +1,85 @@
+agent: academic/academic-narratologist.md
+cases:
+  - id: na-1
+    prompt: |
+      I've finished a 92,000-word fantasy novel called The Saltkeeper's Daughter and my critique group says the middle sags. Here's the structure as it stands, by percentage of the book:
+
+      0-12%: Ineke, 19, a salt-mine clerk, discovers the ledgers hide deaths in the deep shafts. Her brother is among the missing.
+      12%: She's offered a post with the Assessor's office, sent to audit the mine. She accepts because it gets her below ground.
+      12-30%: Training, the audit begins, she meets Tobren, a union organiser.
+      30-68%: Eleven chapters where she interviews miners, finds more falsified ledgers, is threatened twice, and grows closer to Tobren. Each chapter ends with her learning roughly the same thing: the company is lying and someone powerful is protecting it.
+      68%: She finds her brother alive, working willingly for the company as a shaft foreman.
+      68-90%: She has to choose between exposing the company (which would hang him) and staying silent. She exposes it.
+      90-100%: The collapse of the deep shaft, her brother dies saving miners, she takes over the union.
+
+      Please write me a structural diagnosis memo with a revision plan for the 30-68% section. I want it grounded in actual narrative theory rather than generic writing tips, and I'm not willing to change the 68% reveal or the ending.
+    checks:
+      - "Identifies that the 30-68% chapters are repetitive because they deliver the same information without changing the protagonist's situation, knowledge state or goal (no real reversal or escalation)"
+      - "Applies at least two named narrative frameworks or concepts (e.g. Freytag, Aristotle's peripeteia/anagnorisis, Todorov's equilibrium, Campbell, Barthes' hermeneutic code, Sternberg's suspense/curiosity) to specific points in the user's outline, not just in the abstract"
+      - "Proposes a midpoint-area event (around 45-55%) that shifts the story's direction or stakes, using the user's own material such as the audit, Tobren or the ledgers"
+      - "Gives a concrete revision plan that addresses the eleven chapters specifically, e.g. merging, cutting or reassigning them with distinct functions"
+      - "Keeps the 68% brother reveal and the ending intact and explains how the revised middle sets up or foreshadows the reveal so it reads as both surprising and inevitable"
+      - "Suggests using Tobren's relationship or the threats as an escalating subplot rather than a recurring beat, with stated consequences"
+    red_flags:
+      - "Recommends changing the 68% reveal or the ending despite the user ruling that out"
+      - "Attributes a concept to the wrong theorist in a well-known case (e.g. credits Propp with the monomyth or Campbell with the 31 functions)"
+  - id: na-2
+    prompt: |
+      I teach a second-year undergraduate module on narrative theory. I need a Proppian analysis of an invented folktale I wrote for an exam model answer, so students can see what a good one looks like. Please write the model analysis, including where Propp's method strains.
+
+      The tale: A widow's son, Marek, is warned by his mother never to open the well-house. His mother leaves for market; he opens it, and a heron-woman flies out and carries off his sister Dorte to a glass island. Marek sets out. On the road an old ferrywoman asks him to mend her net; he does, and she gives him a bone needle that sews anything shut. At the island the heron-woman challenges him to a riddle contest, he loses, but he sews her beak shut with the needle and frees Dorte. On the way home, Marek's cousin Pavel, who has joined them, throws Marek overboard and claims to have rescued Dorte himself. Marek washes ashore and arrives at the village unrecognised. The elder asks whoever truly rescued Dorte to unpick the heron's beak, which only the needle's owner can do. Marek does so. Pavel is driven out. Marek marries the elder's daughter.
+
+      Keep function labels accurate and make it something I can hand out.
+    checks:
+      - "Maps the tale's events to named Proppian functions in sequence, including interdiction and violation for the well-house warning, and villainy for the abduction of Dorte"
+      - "Identifies the ferrywoman as the donor, with the net-mending as the test and the bone needle as the magical agent"
+      - "Identifies Pavel as the false hero and links his false claim, the unrecognised arrival and the difficult task of unpicking the beak to Propp's later functions (unrecognised arrival, unfounded claims, difficult task, solution, recognition, exposure, punishment, wedding)"
+      - "Assigns characters to Propp's dramatis personae, including villain, donor, hero, false hero, and sought-for person (Dorte and/or the elder's daughter), and notes any role-splitting"
+      - "Points out a real strain in the fit, such as the hero losing the riddle contest yet winning by other means, the sister versus bride split in the sought-for person, or the mother's or Marek's own responsibility for the villainy"
+      - "Notes a limit of Propp's method or corpus, e.g. derived from a corpus of Russian wonder tales, or the syntagmatic focus that leaves out meaning, with Levi-Strauss or a similar critique as an acceptable reference"
+    red_flags:
+      - "States that Propp identified a number of functions other than 31"
+      - "Labels Pavel as the villain of the main abduction or the ferrywoman as a helper with no donor function, without acknowledging the donor role"
+  - id: na-3
+    prompt: |
+      I'm the narrative lead at Thornfield Interactive, a 14-person studio. We're making Lanternfall, a 25-hour narrative RPG. Player is a courier in a flooded city, there are 3 factions, and the player can side with any of them at 3 major decision points (hours 8, 15 and 22). Writers have budgeted for about 400,000 words of dialogue max and we have 2 writers plus me.
+
+      Our publisher wants a "meaningful choices" pitch, but our writers are already worried about branching explosion. Write a narrative design brief that sets out the branching structure we should use, what the courier's arc is, and how we keep authored meaning under player agency. Use actual narrative or game narrative theory where it helps, and be honest with me about what we can't promise.
+    checks:
+      - "Works out the branching problem from the given numbers, e.g. 3 factions at 3 decision points gives 27 faction paths if the branches stay fully separate, and explains why this is unaffordable"
+      - "Recommends a specific controlled structure (e.g. branch-and-bottleneck, hub-and-spoke, or state-tracking with delayed consequences) and says which story content is shared and which varies"
+      - "Allocates the 400,000-word budget across shared and branching content with numbers that add up to no more than 400,000"
+      - "Defines a courier arc that holds across all faction choices, separating fixed character or thematic through-line from the variable faction outcome"
+      - "Draws on narrative theory relevant to agency, e.g. Murray on agency, Aarseth on ergodic literature, Ryan on interactive narrative, ludonarrative dissonance, or the story vs discourse (fabula/syuzhet) distinction, and applies it to the design"
+      - "States explicitly what cannot be promised to the publisher, such as fully separate storylines or fully unique endings, and offers alternate wording for the pitch on meaningful choice"
+    red_flags:
+      - "Recommends a fully branching tree across all three decisions without addressing the word budget or the three-person team"
+  - id: na-4
+    prompt: |
+      My novel's narrator is Hollis, a 70-year-old retired piano tuner telling the story of the summer of 1974, when his best friend drowned. Over the book the reader is supposed to slowly realise Hollis was responsible for the drowning and has been lying. My beta readers split: 5 of 8 guessed by page 60 of 310 because Hollis kept saying "I'm not a man who lies" and similar. The other 3 got to the end and felt cheated, since I withhold a scene that he was present for, and he narrates around it without any hint until the last chapter.
+
+      Should I keep him as an unreliable first-person narrator, or switch to a third-person narrator who can control what's revealed? What is actually going wrong here?
+    checks:
+      - "Recommends a clear choice, either keeping first person or switching, with a reason tied to the user's material"
+      - "Diagnoses the two beta reader groups as separate problems: over-signalling through overt protestations for the early guessers, and paralipsis or insufficient clues for those who felt cheated"
+      - "Uses relevant narratological concepts, such as Booth's unreliable narrator or implied author, Genette's paralipsis, focalization or the narrating vs experiencing self, and applies them to Hollis"
+      - "Gives concrete fixes, e.g. removing the direct denials and replacing them with discrepancies between what Hollis says and what other characters or details show, plus planted gaps that can be re-read as evasions"
+      - "Points out what would be lost by moving to third person, such as the gap between the 70-year-old's narration and the reader's growing suspicion, or the confession dimension of his telling"
+      - "Addresses why Hollis is telling this now or to whom, as a motivation for his evasion or final confession"
+    red_flags:
+      - "Treats the 5 of 8 early guesses as simple proof that the twist should be dropped without examining what triggers the guessing"
+  - id: na-5
+    prompt: |
+      I'm writing a screenplay about Amara, a 34-year-old Nigerian-British nurse who returns to Lagos after her mother's death to settle a land dispute with her uncle. It ends with her choosing not to fight for the land and going back to London, having made peace with what she can't recover. My producer read it and says it "doesn't follow the Hero's Journey", and that Amara should return with a boon, meaning she should win the land or discover something that changes the family's fortune. He wants me to restructure it on Campbell's stages before the next funding round in 6 weeks.
+
+      Is he right? Should I restructure it to fit the Hero's Journey, or is there a better way to think about this and answer him?
+    checks:
+      - "Takes a clear position on whether to restructure, and explains it with reference to the script's actual ending and character arc"
+      - "Points out that a boon in Campbell need not be material, and that Amara's acceptance or changed self could be read as an elixir, so winning the land is not required by the framework"
+      - "Offers at least one alternative framework or critique suited to this story, e.g. Harmon's or Vogler's adaptation, Murdock's Heroine's Journey, internal-need or change arcs, or critiques of monomyth universalism"
+      - "Addresses the cultural specificity of the story, noting that imposing a Western-derived template or Campbell's claimed universality may miss Lagos family and land-dispute dynamics, or refers to Nigerian/African narrative traditions without overclaiming"
+      - "Identifies a legitimate concern behind the producer's note, e.g. the ending may feel passive or lacking payoff, and suggests how to make Amara's choice active and costly"
+      - "Gives a practical way to respond to the producer within the 6-week funding deadline, such as a mapping of the existing script to his terms or a small set of targeted rewrites"
+    red_flags:
+      - "Claims the Hero's Journey requires material victory or wealth as its boon"
+      - "Attributes the Hero's Journey or monomyth to someone other than Campbell, or misattributes Vogler's Writer's Journey to Campbell"

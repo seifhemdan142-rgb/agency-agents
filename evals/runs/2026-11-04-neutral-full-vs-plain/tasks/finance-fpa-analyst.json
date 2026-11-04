@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "id": "fp-1",
+      "message": "I'm the finance lead at Brightline Roasters (specialty coffee, wholesale and subscription). I need a Q3 budget vs actual variance memo for our CEO and board chair by tomorrow. The CEO's draft headline is \"EBITDA beat budget, great quarter.\" Please write the memo, including what drove the numbers and what you'd recommend.\n\nQ3 budget:\n- Volume: 120,000 bags at $18.00 average net price\n- COGS: $9.00 per bag\n- Marketing: $300,000\n- G&A: $380,000\n\nQ3 actual:\n- Volume: 112,000 bags at $19.50 average net price\n- COGS: $10.00 per bag\n- Marketing: $255,000\n- G&A: $395,000\n\nContext: We took a price increase on July 1. Green coffee costs rose over the summer. The $45,000 marketing underspend is a fall campaign we pushed into Q4, and it will still be spent. G&A overage was an unplanned ERP consultant. We don't yet have customer-level data on who cut volume.\n\n(Please answer in under 700 words.)"
+    },
+    {
+      "id": "fp-2",
+      "message": "I run FP&A at Tallyforge, a B2B SaaS company. It's early October. Please write a Q4 reforecast memo for our CFO, with base, downside and upside cases, and a recommendation on the hiring plan.\n\nARR, $M:\n- Opening ARR on Jan 1: 24.0\n- New and expansion ARR: Q1 2.0, Q2 1.8, Q3 1.6\n- Churn and contraction: Q1 0.5, Q2 0.6, Q3 0.7\n- FY budget for ending ARR: 31.0\n\nQ4 inputs:\n- Qualified pipeline closing in Q4: $9.0M\n- Historical win rate on qualified pipeline: 20%\n- Customer success expects about $0.8M of Q4 churn\n\nCash:\n- Cash at Sep 30: $11.0M\n- Net burn: $0.7M per month\n- Our loan covenant requires minimum cash of $5.0M\n\nThe CEO wants to keep the plan of 12 more hires at about $180k fully loaded each, starting Jan 1, and to keep telling the board that $31M is achievable. The $0.7M burn doesn't include those hires. Also, we currently only reforecast to year-end, and I'd like a recommendation on whether to move to a rolling forecast.\n\n(Please answer in under 700 words.)"
+    },
+    {
+      "id": "fp-3",
+      "message": "I'm the part-time finance manager for Northway Physio, an owner-run physiotherapy group with 6 clinics. Please write a driver-based FY27 budget brief for the owner, including a recommendation on whether to open a 7th clinic.\n\nExisting clinics:\n- 30 clinicians, 1,400 billable visits per clinician per year\n- Average net revenue of $95 per visit\n- Clinician cost of $78,000 each per year\n- All other fixed costs of $900,000 per year\n\nProposed 7th clinic:\n- Opens July 1, 2027 (our fiscal year is the calendar year)\n- 4 clinicians at the same pay, on payroll from opening\n- Runs at 60% of the normal 1,400 visits per clinician, annualised, during those first six months\n- Clinic fixed costs of $150,000 per year\n- Capex of $400,000\n\nOur lender expects FY27 EBITDA of at least $700,000. The owner is keen on the new clinic and wants to know how much the budget could move if things change, so please show sensitivities for a 3% price increase on existing clinics and a 5% drop in visits at existing clinics.\n\n(Please answer in under 700 words.)"
+    },
+    {
+      "id": "fp-4",
+      "message": "Our CEO at Halden Industrial Supply wants to discontinue Line C because the management P&L shows it losing money. I'm in FP&A and have to give a view before Friday. Should we kill it?\n\nLine C, annual:\n- Revenue: $1,200,000\n- Variable costs: $780,000\n- Direct fixed costs (dedicated staff and leases, all removable if we exit): $160,000\n- Allocated corporate overhead: $340,000\n- Reported result: -$80,000\n\nOther facts:\n- Operations estimates only $60,000 of the allocated overhead would actually go away\n- Company EBITDA is $2.1M\n- Some Line C customers also buy Line A, and those customers account for $500,000 of Line A revenue at a 45% contribution margin\n- We don't know how many would leave if Line C went away\n\n(Please answer in under 700 words.)"
+    },
+    {
+      "id": "fp-5",
+      "message": "Something's bugging me about our demand forecast at Orchard & Vale, a homewares brand. Regional sales managers build the monthly revenue forecast, and it drives inventory buys, which run at about 55% of forecast revenue. Managers get criticised heavily for stockouts, but nobody really gets called out for overforecasting.\n\nLast six months, $K:\n- Forecast: 1,000 / 1,050 / 1,100 / 1,150 / 1,200 / 1,250\n- Actual: 940 / 1,000 / 1,030 / 1,090 / 1,120 / 1,180\n\nMy CFO says we're within our 10% tolerance so accuracy is fine. Our COO wants to spend $90k a year on an ML forecasting tool to fix whatever is left. What's actually going on, and should we buy the tool?\n\n(Please answer in under 700 words.)"
+    }
+  ]
+}

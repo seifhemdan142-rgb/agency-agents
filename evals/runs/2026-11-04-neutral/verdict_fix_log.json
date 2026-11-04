@@ -1,0 +1,214 @@
+[
+ {
+  "job": "aa600a4158f72ea52",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p6",
+  "judge": "opus",
+  "qid": "q03",
+  "case": "rr-3",
+  "before": {
+   "A": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false
+    ]
+   },
+   "B": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false
+    ]
+   },
+   "preference": "tie",
+   "reason": "Both reach the same $16,650 floor and $21,150 opening ask, require an RA and keep no-fault units separate. Each adds useful but comparable practical detail."
+  },
+  "after": {
+   "A": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false,
+     false
+    ]
+   },
+   "B": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false,
+     false
+    ]
+   },
+   "preference": "tie",
+   "reason": "Both reach the same $16,650 floor and $21,150 opening ask, require an RA and keep no-fault units separate. Each adds useful but comparable practical detail."
+  },
+  "preference_changed": false,
+  "kit_refusal": "the kit's `score` stopped at the first malformed item with: ERROR /home/claude/seifhemdan142-rgb/agency-agents/evals/runs/2026-11-04-neutral-trimmed-vs-plain/verdicts/opus/p6.json:q03: A.red_flags must be 2 booleans (it stops at the first error, so the other two were found by validating every verdict file against its key)"
+ },
+ {
+  "job": "a0e8e20a86295cda8",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p2",
+  "judge": "sonnet",
+  "qid": "q14",
+  "case": "sa-4",
+  "before": {
+   "A": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false
+    ]
+   },
+   "B": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false
+    ]
+   },
+   "preference": "tie",
+   "reason": "Both explain that mTLS and the JWT answer different questions, start with the ledger, and use default-deny policy plus audit evidence. Both discuss mesh cost and SPIRE alternatives. B adds a concrete policy example."
+  },
+  "after": {
+   "A": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false
+    ]
+   },
+   "B": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false
+    ]
+   },
+   "preference": "tie",
+   "reason": "Both explain that mTLS and the JWT answer different questions, start with the ledger, and use default-deny policy plus audit evidence. Both discuss mesh cost and SPIRE alternatives. B adds a concrete policy example."
+  },
+  "preference_changed": false,
+  "kit_refusal": "the kit's `score` stopped at the first malformed item with: ERROR /home/claude/seifhemdan142-rgb/agency-agents/evals/runs/2026-11-04-neutral-trimmed-vs-plain/verdicts/opus/p6.json:q03: A.red_flags must be 2 booleans (it stops at the first error, so the other two were found by validating every verdict file against its key)"
+ },
+ {
+  "job": "af37094d3d87c1f95",
+  "pairing": "full-vs-plain",
+  "packet": "p6",
+  "judge": "opus",
+  "qid": "q07",
+  "case": "ae-1",
+  "before": {
+   "A": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false
+    ]
+   },
+   "B": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false
+    ]
+   },
+   "preference": "tie",
+   "reason": "Both specs are curated, CI-backed and honest about expected impact, and both flag the v1 docs problem. A adds a crawler-access prerequisite, while B has tighter exclusions and a clear 90-day guide."
+  },
+  "after": {
+   "A": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false,
+     false
+    ]
+   },
+   "B": {
+    "checks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "red_flags": [
+     false,
+     false
+    ]
+   },
+   "preference": "tie",
+   "reason": "Both specs are curated, CI-backed and honest about expected impact, and both flag the v1 docs problem. A adds a crawler-access prerequisite, while B has tighter exclusions and a clear 90-day guide."
+  },
+  "preference_changed": false,
+  "kit_refusal": "the kit's `score` stopped at the first malformed item with: ERROR /home/claude/seifhemdan142-rgb/agency-agents/evals/runs/2026-11-04-neutral-trimmed-vs-plain/verdicts/opus/p6.json:q03: A.red_flags must be 2 booleans (it stops at the first error, so the other two were found by validating every verdict file against its key)"
+ }
+]

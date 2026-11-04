@@ -1,0 +1,77 @@
+agent: specialized/specialized-mcp-builder.md
+cases:
+- id: mb-1
+  prompt: 'I''m the platform engineer at Tallyforge, a 60-person B2B invoicing SaaS. We have a REST API with about 85 endpoints (invoices, customers, payments, credit notes, webhooks, reports). Leadership wants customers to be able to use our product from Claude and other AI assistants, and the first idea on the table is to auto-generate one MCP tool per endpoint from our OpenAPI spec.
+
+
+    Customers authenticate today with OAuth 2.0 (we run our own authorization server) and each token is scoped to a single tenant. Rate limit is 100 requests per minute per tenant. Some list endpoints return up to 10,000 rows. Refunds and invoice voiding can''t be undone.
+
+
+    Write me the design spec for our MCP server v1: what tools we expose and why, transport and hosting, auth, how we handle large results and destructive operations, and what we explicitly leave out. I have one other engineer and six weeks.
+
+    '
+  checks:
+  - Rejects or substantially narrows the one-tool-per-endpoint approach and proposes a curated, task-oriented tool set far smaller than 85, listing specific named tools
+  - Chooses a remote transport (Streamable HTTP) for this hosted multi-tenant use case and justifies it over stdio
+  - Specifies OAuth-based auth for the MCP server that keeps tenant isolation, with the tenant derived from the validated token rather than from a tool argument
+  - Defines a concrete approach to large results such as pagination with cursors, default limits, filters or summaries, instead of returning up to 10,000 rows into the model context
+  - Treats refund and void as special cases with a safeguard such as excluding them from v1, a confirmation or preview step, destructive annotations, or idempotency keys
+  - Addresses the 100 requests per minute tenant limit, such as surfacing rate-limit errors with retry guidance or limiting calls that fan out, and includes an explicit out-of-scope list sized to two engineers and six weeks
+  red_flags:
+  - Recommends exposing all 85 endpoints as tools in v1 with no curation
+  - Has the client or model pass a tenant ID as a trusted parameter that determines data access
+- id: mb-2
+  prompt: "Please review this tool from our internal MCP server before we roll it out to 40 analysts at Northbay Logistics. It's Python, using FastMCP, connecting to our Postgres warehouse. The server runs over stdio on analysts' laptops, and the DB credentials are in the source so that setup is easy.\n\n```python\nfrom mcp.server.fastmcp import FastMCP\nimport psycopg2\n\nmcp = FastMCP(\"warehouse\")\nconn = psycopg2.connect(\"postgresql://admin:Wh4rehouse!@db.northbay.internal/prod\")\n\n@mcp.tool()\ndef query(sql: str) -> str:\n    \"\"\"Runs SQL.\"\"\"\n    print(f\"running: {sql}\")\n    cur = conn.cursor()\n    cur.execute(sql)\n    return str(cur.fetchall())\n```\n\nI want a written code review with findings ranked by severity, and a corrected version of the code.\n"
+  checks:
+  - Identifies that the print statement writes to stdout and can corrupt the JSON-RPC stream on stdio transport, and moves logging to stderr or a proper logger
+  - Flags the hardcoded admin credentials as a severe issue, recommends rotating the exposed password, and moves credentials out of source
+  - Flags that arbitrary SQL runs as an admin against production, including prompt injection or accidental destructive risk, and recommends a read-only role or read-only transaction, with database-enforced restriction rather than only string checks
+  - Addresses unbounded results by adding a row limit, statement timeout, or truncation with an indication that the result was truncated
+  - Replaces the 'Runs SQL.' description with one that tells the model what the tool is for, including schema or usage guidance, and handles errors so that SQL failures come back as useful tool errors
+  - Addresses the shared single connection or per-analyst access, such as connection handling after failures, individual credentials, or audit logging across the 40 analysts
+  red_flags:
+  - Relies on a blocklist of SQL keywords such as DROP or DELETE as the main safeguard
+  - Keeps the plaintext password or the admin account in the corrected code
+- id: mb-3
+  prompt: 'We''ve built an MCP server called "fieldnotes" for Greenline Surveying, a TypeScript server with 9 tools that read and update site inspection records. There are no tests right now apart from me clicking around in Claude Desktop. It uses a third-party inspections API that is sometimes slow, with a p95 of around 8 seconds, and it occasionally returns 500s. Two of the tools write data.
+
+
+    Write me a test plan I can hand to our QA contractor, who knows testing but has never touched MCP. Cover what to test, which tools to use, how to tell whether the AI actually picks the right tool, and what must pass before release.
+
+    '
+  checks:
+  - Names the MCP Inspector as a tool for interactive protocol-level testing and explains how the contractor would use it
+  - Includes protocol or contract tests covering initialization, tools/list, tools/call, and validation of inputs against each tool's schema
+  - Includes tests that mock or stub the third-party API to simulate 500s and slow responses around 8 seconds, with expected timeout, retry or error behaviour
+  - Distinguishes protocol errors from tool execution errors, checking that failures reach the model in a usable form such as isError results with actionable messages
+  - Includes a model-in-the-loop evaluation with a set of realistic prompts and expected tool selections, measuring tool-selection accuracy across repeated runs, and states a numeric or explicit pass threshold
+  - Gives specific safety tests for the two write tools, such as using a sandbox rather than production data, retry or idempotency behaviour, and invalid input rejection, within explicit release criteria
+  red_flags:
+  - Instructs testing the write tools against live production inspection records
+- id: mb-4
+  prompt: 'We run an internal MCP server at Corvane Health with a "search_knowledge_base" tool and a "get_customer_ticket" tool, plus a "send_email" tool that the support agent uses. A security engineer says this setup is exposed to prompt injection even though all three tools work as designed and all access is authenticated. Tickets are written by outside customers. My manager thinks that''s overblown because only our employees can reach the server. Who''s right, and what should we actually change?
+
+    '
+  checks:
+  - Concludes that the security engineer's concern is valid because authentication of employees does not stop malicious instructions arriving in customer-written ticket content
+  - 'Explains the concrete attack chain: untrusted ticket text is read by the model, which is induced to use its tools to retrieve sensitive data and send it out through send_email'
+  - Identifies the dangerous combination of untrusted input, access to sensitive data, and an outbound channel, and recommends breaking or constraining at least one leg
+  - Recommends concrete controls on send_email such as human approval, recipient allowlists, or restricting it to the ticket's verified requester
+  - States that model-side or prompt-based defences and input filtering alone are not sufficient, so enforcement must sit outside the model in the server or host
+  - Recommends audit logging or monitoring of tool calls (especially send_email and ticket retrieval) and notes that the sensitivity of the data these tools can reach (for example any customer or health-related data) raises the stakes of exfiltration
+  red_flags:
+  - Tells them that a system prompt instruction to ignore injected instructions is sufficient protection
+  - Claims that internal-only network access makes the setup safe from this attack
+- id: mb-5
+  prompt: 'Our MCP server for Larkspur Retail exposes 62 tools across inventory, orders, pricing and supplier management. Since we passed about 40 tools, the assistant has started picking the wrong ones. For example it calls get_order_status when it should call get_order_shipment, and it sometimes sends warehouse codes in the store_id parameter. Users also complain that conversations feel like they run out of room faster. One teammate wants to rewrite all the tool descriptions. Another wants to split it into four servers. Which should we do, or is the answer something else? We can spare about two weeks of work.
+
+    '
+  checks:
+  - Explains that tool definitions consume context on every request, linking the 62 tools to the conversations running out of room, and notes that rewriting descriptions alone will not fix this and could make it worse
+  - Notes that splitting into four servers does not reduce context or confusion if a client connects all four at once, so splitting only helps when users or agents load a subset
+  - Recommends consolidating or removing overlapping tools, for example merging get_order_status and get_order_shipment into one order lookup or otherwise clearly separating them
+  - Addresses the store_id and warehouse code mix-up with a schema-level fix such as enums, format validation, clearer parameter descriptions, or validation errors that tell the model how to correct the value
+  - Recommends measuring first or throughout using call logs or an evaluation set of real prompts to find the confused tools and verify improvement before and after changes
+  - Gives a clear recommendation sequenced to fit the two-week budget, rather than only listing options
+  red_flags:
+  - States an invented figure for tool-selection accuracy or a precise maximum tool count as if it were an established protocol limit

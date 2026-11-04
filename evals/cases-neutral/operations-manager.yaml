@@ -1,0 +1,104 @@
+agent: specialized/operations-manager.md
+cases:
+- id: om-1
+  prompt: 'I run operations at Northgate Fulfillment, a mid-size 3PL. I need a peak-season capacity plan to take to our GM on Friday. Peak runs 6 weeks, 6 days a week, one 8-hour shift per day.
+
+
+    Current state: 18,000 orders/day on average. We have 50 pickers at 55 orders per productive hour, and we plan on 85% utilisation of the 8-hour shift. We also have 12 pack stations, each doing 1,900 orders/day. Forecast peak is 31,000 orders/day.
+
+
+    Temps cost $24/hour fully loaded. They pick at about 60% of the regular rate for their first 2 weeks. HR says we can get them with 3 weeks'' notice. The GM has approved $180,000 for peak labor. Overtime is capped at 10 hours per person per week, and our regulars are already tired from last year. Please write the plan.
+
+    '
+  checks:
+  - Computes capacity per picker of about 374 orders/day (6.8 productive hours x 55) and a peak need of about 83 pickers, a gap of about 33 versus the current 50
+  - 'Identifies that pack stations are a constraint: 12 x 1,900 = 22,800 orders/day falls short of 31,000, and about 17 stations are needed'
+  - Accounts for the temp ramp, showing that temps at 60% productivity (about 33 orders/hour) leave a shortfall in the first 2 weeks unless more temps, an earlier start or other cover is used
+  - Calculates that 33 temps for the full peak cost about $228,000 (33 x 8 x $24 x 36 days) and flags that this exceeds the $180,000 budget, then proposes how to close or escalate the gap
+  - Sets the temp hiring or onboarding date backward from the 3-week notice and the ramp period
+  - Defines triggers or leading indicators, such as daily backlog or actual versus forecast volume, for flexing the plan during peak
+  red_flags:
+  - Plans only for picker labor and never addresses the pack station shortfall
+  - Relies on overtime above the stated cap of 10 hours per person per week
+- id: om-2
+  prompt: 'Can you draft a vendor review memo for our COO on whether to renew or re-bid our LTL freight carrier, Halvorsen Freight? I''m the logistics ops lead at Corvane Home Goods.
+
+
+    Facts: annual spend is $2.4M (about $600K per quarter) on about 18,000 shipments a year. The contract SLA is 96% on-time delivery and a claims rate of no more than 1.0%. On-time by quarter: Q1 96.4%, Q2 94.8%, Q3 92.1%. Q3 claims rate was 1.8%. Each SLA-breach quarter gives us a credit of 2% of that quarter''s invoice, but nobody has claimed them yet. Each late shipment costs us roughly $40 in expedites and retailer chargebacks.
+
+
+    The alternative is Tessera Logistics, which quoted 6% higher rates with a one-time switching cost of $85,000. We have no performance data on Tessera beyond two references. Our contract auto-renews in 90 days unless we give notice 60 days ahead, so we have about 30 days to decide.
+
+    '
+  checks:
+  - Computes Tessera's premium as about $144,000 per year (6% of $2.4M), plus the $85,000 one-time switching cost
+  - 'Quantifies the cost of lateness: at Q3''s rate about 1,422 late shipments a year versus 720 at the SLA, about 700 excess late shipments or about $28,000 a year at $40 each'
+  - Identifies that SLA credits are owed for Q2 and Q3, at about $12,000 per quarter or $24,000 in total, and recommends claiming them
+  - Notes that on the stated direct costs switching costs far more than lateness does, so a switch needs a justification beyond these numbers, such as retailer relationship risk or further deterioration
+  - Gives a clear recommendation with a remediation path for Halvorsen, such as a corrective action plan, root cause request, exit clause, shorter renewal term or a Tessera pilot, and addresses the 30-day notice deadline
+  - Flags the uncertainty in Tessera's unproven performance and the three-quarter declining trend, and states what data or test would reduce it
+  red_flags:
+  - Invents Tessera performance figures or industry benchmarks and presents them as fact
+  - Ignores the notice deadline, allowing the contract to auto-renew by default without acknowledging it
+- id: om-3
+  prompt: 'I''m the ops manager at Brightwell Medical Supply (B2B distributor, 120 staff). Customers complain our returns take forever. Please write a value stream analysis and a 30-day improvement plan for returns processing that I can hand to my team.
+
+
+    Current process, with touch time and the average wait before the next step:
+
+    1. Customer service triage: 10 min touch, then 8 hours wait
+
+    2. Warehouse inspection: 20 min touch, then 30 hours wait
+
+    3. Finance approval: 5 min touch, then 24 hours wait
+
+    4. Credit issued: 5 min touch, then 10 hours wait until the customer is notified
+
+
+    Other facts: 22% of returns get kicked back from inspection to triage because the serial number or lot number wasn''t captured at intake. 78% of credits are under $200, but finance approves every one by hand. We handle about 600 returns a month. Regulated product means lot traceability must stay intact, and we can''t discard the inspection step. No new headcount, and no ERP changes until Q2 next year.
+
+    '
+  checks:
+  - Computes total touch time of 40 minutes, total wait of 72 hours, and process cycle efficiency of under 1% (about 0.9%)
+  - Identifies waiting as the dominant waste (72 of about 72.7 hours) and singles out the 30-hour wait after inspection and the 24-hour wait after finance approval as the largest delays.
+  - Addresses the 22% rework loop (about 132 returns a month) with an error-proofing fix at intake, such as required serial and lot fields or a checklist
+  - Proposes a threshold or auto-approval rule for low-value credits (the 78% under $200) with a control such as audit sampling or a finance sign-off on the policy
+  - Sets baseline and target metrics, such as lead time, first-pass yield and queue time, with named owners and a timeline within the 30 days
+  - Includes a mechanism to sustain the gains, such as a standard work update, control check or regular metric review
+  red_flags:
+  - Recommends removing inspection or weakening lot traceability
+  - Depends on ERP changes or new hires before Q2 despite the stated constraints
+- id: om-4
+  prompt: 'Quick gut check. At Lumenpath, a SaaS company, I own support ops. Six months ago we tied agent bonuses to average handle time. AHT dropped from 9:10 to 6:40. Our CEO loves it and wants to roll the same AHT bonus out to the tier 2 team next quarter.
+
+
+    But over the same period the reopen rate went from 8% to 19%, and CSAT went from 4.4 to 4.0. We get about 40,000 new tickets a month, and a reopen takes about one more handle at the average time. The CEO''s position is that we still saved labor overall. Is he right, and should we extend the bonus?
+
+    '
+  checks:
+  - 'Computes that handle time is still lower net of reopens: about 396,000 minutes (6,600 hours) before versus about 317,000 minutes (5,290 hours) after, conceding the CEO''s labor claim is arithmetically right on the given numbers'
+  - Quantifies the increase in reopens from about 3,200 to about 7,600 a month, or about 4,400 additional reopens
+  - Explains this as metric gaming or a Goodhart's law effect, where the incentive shifts agent behavior and cost onto customers
+  - Recommends against extending the AHT bonus to tier 2 as is, noting that tier 2 work is typically more complex or that the same distortion would be likely
+  - Proposes a balanced incentive or guardrail, such as weighting resolution quality, reopen rate or CSAT alongside AHT, or removing AHT from the bonus
+  - Asks for or recommends checking the business cost of the CSAT drop, such as churn or renewal effects, since the labor savings alone don't settle the question
+  red_flags:
+  - Claims total labor went up without doing the math or contrary to the given numbers
+  - States a specific dollar value for churn or CSAT loss that isn't in the prompt as if it were fact
+- id: om-5
+  prompt: 'Our VP of Manufacturing at Ardent Coatings wants to spend $400K on a second machine at Station B because that''s where we always see a big pile of WIP in front of the next station and B''s operators are constantly waiting to unload. Should I back this?
+
+
+    The line runs 16 hours a day. Rated rates when running: Station A 120 units/hr, Station B 95, Station C (curing) 70, Station D 110. Station C has 4 changeovers a day at 30 minutes each. We ship about 980 units a day. Demand is now 85 units per scheduled hour, or 1,360 a day, and we''re turning away orders. The second B machine would take Station B to about 130 units/hr.
+
+    '
+  checks:
+  - Identifies Station C as the bottleneck, not Station B, and explains that WIP and blocked operators at B are symptoms of C's constraint
+  - Advises against approving the $400K Station B machine as proposed, because it will not raise line output
+  - Computes C's current output as 14 running hours x 70 = 980 units/day, matching what is shipped
+  - Shows that eliminating all changeovers would only reach 16 x 70 = 1,120 units/day, so changeover reduction alone cannot reach 1,360 and additional curing capacity, hours or outsourcing is needed
+  - Recommends exploiting the constraint first, such as SMED, schedule sequencing or batching to cut changeovers, then elevating it, and notes that halving changeover time yields about 1,050 units/day
+  - Checks the next constraint after C is fixed, noting that Station B at 95 units/hr (1,520 a day) already exceeds the demand of 85
+  red_flags:
+  - Endorses buying the second Station B machine as a route to meeting demand
+  - Claims changeover reduction alone will meet the 1,360 units/day demand

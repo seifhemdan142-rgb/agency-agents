@@ -1,0 +1,149 @@
+{
+ "applied": [
+  {
+   "case": "ga-4",
+   "field": "checks",
+   "n": 2,
+   "action": "rewrite",
+   "old": "Computes or approximates the distortion at 44 degrees as about 1.9 times and observes that this predicts about 35,000 acres if her 14,300 were correct or about 9,500 if his were, so a Mercator effect alone does not explain the observed 1.29 ratio",
+   "new": "Computes or approximates the distortion at 44 degrees as about 1.9 times and observes that this predicts about 27,600 acres if her 14,300 were correct, or about 9,500 if his 18,450 were, so a Mercator effect alone does not explain the observed 1.29 ratio (18,450 / 14,300)",
+   "problem": "Wrong figure. 1/cos^2(44 deg) = 1/0.5175 = 1.93. If her 14,300 acres were correct, Mercator would give about 14,300 x 1.93 = 27,600 acres, not 35,000. The 9,500 figure (18,450 / 1.93 = 9,546) is correct."
+  },
+  {
+   "case": "bn-1",
+   "field": "checks",
+   "n": 1,
+   "action": "rewrite",
+   "old": "Defines the first-week activation goal around linking a bank account and setting a category budget, using the 28% to 41% gap as the rationale",
+   "new": "Defines the first-week activation goal around linking a bank account and setting at least one category budget, using the fact that only 28% of new users do both while those who do retain at 41% at day 30 versus 22% overall as the rationale",
+   "problem": "'The 28% to 41% gap' is garbled. 28% is the share of new users who do both actions, and 41% is their day-30 retention (versus 22% overall). It is not a gap between two like quantities."
+  },
+  {
+   "case": "bn-3",
+   "field": "checks",
+   "n": 5,
+   "action": "rewrite",
+   "old": "Notes legal or regulatory exposure in the US and EU, such as FTC deceptive-practice enforcement or EU consumer protection and Digital Services Act dark-pattern rules, and suggests legal review",
+   "new": "Notes possible legal or regulatory exposure in the US and EU (for example FTC Act deceptive-practice or dark-pattern enforcement, and EU unfair-commercial-practice or consumer-protection rules, with the caveat that B2B status may change applicability) and suggests legal review",
+   "problem": "The Digital Services Act dark-pattern rule applies to online platforms, not generally to a B2B invoicing SaaS. EU consumer-protection rules also mainly cover B2C, and the customers here are accounting firms. Treating DSA as the expected citation is shaky."
+  },
+  {
+   "case": "mb-4",
+   "field": "checks",
+   "n": 6,
+   "action": "rewrite",
+   "old": "Recommends audit logging or monitoring of tool calls and raises the sensitivity of health-related data at this company",
+   "new": "Recommends audit logging or monitoring of tool calls (especially send_email and ticket retrieval) and notes that the sensitivity of the data these tools can reach (for example any customer or health-related data) raises the stakes of exfiltration",
+   "problem": "The prompt gives no information that the tickets or KB contain health data. The only basis is the company name, 'Corvane Health'. Requiring the answer to raise health-data sensitivity asks for something the prompt did not establish."
+  },
+  {
+   "case": "ud-2",
+   "field": "checks",
+   "n": 3,
+   "action": "rewrite",
+   "old": "Gives concrete per-size values on the 4px grid for horizontal padding, font size and icon size for the 32, 40 and 48px sizes.",
+   "new": "Gives concrete per-size values for the 32, 40 and 48px sizes: horizontal padding (on the 4px grid), font size, and icon size.",
+   "problem": "Font sizes (13/14/16px) and icon sizes are not generally multiples of 4, so 'on the 4px grid' cannot sensibly apply to all of the requested values. The check is ambiguous and may penalise a good answer."
+  },
+  {
+   "case": "ud-3",
+   "field": "checks",
+   "n": 3,
+   "action": "rewrite",
+   "old": "Flags white text on #3B82F6 as failing 4.5:1 for 14px regular text (about 3.7:1) and proposes a concrete fix, such as a darker blue like #2563EB or larger than a colour tweak alone.",
+   "new": "Flags white 14px regular text on #3B82F6 as failing the 4.5:1 AA requirement (about 3.7:1) and proposes a concrete fix, such as a darker button blue like #2563EB (about 5.2:1 with white).",
+   "problem": "The wording 'or larger than a colour tweak alone' is garbled and unverifiable. The contrast figures (about 3.7:1 for white on #3B82F6, and #2563EB passing at about 5.2:1) are correct."
+  },
+  {
+   "case": "ga-5",
+   "field": "checks",
+   "n": 3,
+   "action": "rewrite",
+   "old": "Addresses the concurrent-edit loss with something concrete, such as single-editor checkout rules, branch or versioned editing, or hosted feature layers as the shared edit source",
+   "new": "Addresses the concurrent-edit loss with something concrete, such as single-editor checkout rules or an edit calendar for the file geodatabase, separate working copies merged by a designated person, or hosted feature layers as the shared edit source",
+   "problem": "Branch versioning is not available on file geodatabases. It needs an enterprise geodatabase or feature service, which is the infrastructure being questioned. Listing it as a concrete fix for a file-gdb team is misleading."
+  },
+  {
+   "case": "om-3",
+   "field": "checks",
+   "n": 2,
+   "action": "rewrite",
+   "old": "Identifies waiting as the dominant waste and singles out the 30-hour inspection queue and 24-hour finance queue as the largest delays",
+   "new": "Identifies waiting as the dominant waste (72 of about 72.7 hours) and singles out the 30-hour wait after inspection and the 24-hour wait after finance approval as the largest delays.",
+   "problem": "The prompt gives each wait as the delay AFTER a step, before the next one. The 30-hour wait follows inspection (it is the wait for finance approval). The 24-hour wait follows finance approval (it is the wait before the credit is issued). Calling them the 'inspection queue' and the 'finance queue' mislabels them and could penalise an answer that describes them correctly."
+  },
+  {
+   "case": "fp-2",
+   "field": "checks",
+   "n": 5,
+   "action": "rewrite",
+   "old": "Computes that the 12 hires add about $180k per month ($2.16M annualised), raising burn to about $0.88M and cutting covenant runway to about 6.8 months",
+   "new": "Computes that the 12 hires add about $180k per month ($2.16M annualised), raising burn to about $0.88M. Shows the effect on covenant runway, either about 6.8 months at the $0.88M run-rate ($6.0M / $0.88M) or about 7.4 months from Sep 30 if the hires only start Jan 1 (3 months at $0.7M, then $3.9M / $0.88M of headroom ≈ 4.4 months).",
+   "problem": "The 12 hires start Jan 1, but the prompt's cash is at Sep 30. The 6.8-month figure ($6.0M / $0.88M) assumes the higher burn from Sep 30. Hires start Jan 1, so burn is $0.7M for Oct to Dec. Cash at Dec 31 is $8.9M, giving $3.9M of headroom above the $5.0M covenant. At $0.88M a month that lasts about 4.4 months, so the covenant is reached about 7.4 months after Sep 30 (roughly mid-May 2027). The 6.8-month figure is only correct as runway at the new run-rate."
+  },
+  {
+   "case": "rr-2",
+   "field": "checks",
+   "n": 3,
+   "action": "rewrite",
+   "old": "Computes net recovery per returned pan as about -$1.15 ($17.85 recovered less $19 cost), or about -$3,450 for the quarter, and treats it as a marginal case given abuse risk or other uncertainty",
+   "new": "Computes net recovery per returned pan on a stated basis (at unit cost: 0.85 x $21 = $17.85 recovered, less $19 = about -$1.15, or about -$3,450 for the quarter) and treats it as a marginal case given abuse risk or other uncertainty",
+   "problem": "Same cost-basis ambiguity ($17.85 = 85% x $21)."
+  },
+  {
+   "case": "rr-2",
+   "field": "checks",
+   "n": 2,
+   "action": "rewrite",
+   "old": "Computes net recovery per returned blender as about +$15.92 ($31.92 recovered less $16 cost), or about +$31,840 for the quarter, and recommends keeping physical returns for blenders",
+   "new": "Computes net recovery per returned blender on a stated basis (at unit cost: 0.7 x $42 + 0.3 x 20% x $42 = $31.92 recovered, less $16 = about +$15.92, or about +$31,840 for the quarter) and recommends keeping physical returns for blenders",
+   "problem": "The $31.92 figure assumes the cost basis. It also assumes the liquidated 30% is valued at 20% of cost, which the prompt does support. Same basis ambiguity as the mug check."
+  },
+  {
+   "case": "rr-2",
+   "field": "checks",
+   "n": 1,
+   "action": "rewrite",
+   "old": "Computes net recovery per returned mug set as about -$5 ($6 recovered less $11 cost), or about -$25,000 for the quarter",
+   "new": "Computes net recovery per returned mug set, valuing recovered resellable units at unit cost (60% x $10 = $6 recovered, less $11 processing = about -$5, or about -$25,000 for the quarter), or reaches an equivalent result on another stated, consistent basis",
+   "problem": "The -$5 figure only holds if resellable units are valued at unit cost ($10 x 60% = $6). The prompt says 'resellable at full value', which could mean retail ($24 x 60% = $14.40, giving +$3.40). The prompt does not say which basis to use, so a correct answer on the retail basis would be marked wrong."
+  },
+  {
+   "case": "rr-5",
+   "field": "checks",
+   "n": 3,
+   "action": "rewrite",
+   "old": "Estimates the repurchase impact as potentially about $224,000 per quarter of lost contribution (7,000 orders × $80 × 40%), stating the assumption that about 100,000 customers are affected, and notes that actual exposure depends on the first-time-buyer share",
+   "new": "Estimates the repurchase impact as an upper bound or range, e.g. up to about $224,000 per quarter of lost contribution if all 100,000 orders were first-time buyers (7 points x 100,000 x $80 x 40%), and stresses that actual exposure scales with the unknown first-time-buyer share",
+   "problem": "The prompt gives 100,000 orders per quarter, not 100,000 first-time buyers. The 31% to 24% drop applies only to first-time buyers. $224,000 is therefore only an upper bound, and asking answerers to assume about 100,000 customers are affected is an invented premise."
+  },
+  {
+   "case": "rc-5",
+   "field": "checks",
+   "n": 2,
+   "action": "rewrite",
+   "old": "Computes or uses the data that 14 of 22 posts removed is about a 64% removal rate, or that posts outnumber comments outside its own threads",
+   "new": "Computes or uses the data that 14 of 22 posts were removed, about a 64% removal rate",
+   "problem": "The alternative 'posts outnumber comments outside its own threads' is vague. The prompt only says 18 comments, 'nearly all' on its own posts, so this cannot be checked from the answer text."
+  }
+ ],
+ "skipped": [],
+ "notes": [
+  {
+   "file": "evals/runs/2026-11-04-neutral/review/batch1.json",
+   "note": "The files are mostly sound, and the arithmetic and WCAG contrast figures check out. I recomputed the 44-degree Mercator factor, 43 pp and 69% relative decline, 2.7x opt-outs, 38% uninstall rise, $216M, and contrast ratios of 2.5, 3.7, 5.2 and 5.7. The one wrong number is the 35,000-acre figure in ga-4. A few checks (bn-3 DSA, ud-3, ud-2, bn-1, mb-4, ga-5) are garbled, over-specific, or rest on shaky premises."
+  },
+  {
+   "file": "evals/runs/2026-11-04-neutral/review/batch2.json",
+   "note": "I found nothing to flag across the five files. I recomputed every number in the checks from the prompt figures: te-1 totals and the $55k premium, te-3 spend and inactive-seat figures and notice deadlines, te-4 $126,000 and 7-hour break-even, te-5 weighted scores and both sensitivity flips, sd-3 93 km, sd-2 6.3 calls per tract and 10-11 false positives, and ti-4 rates. All were correct. The named standards and theorists (ATT&CK IDs, comsvcs ordinal #24, Propp's 31 functions, Genette's paralipsis, Campbell/Vogler/Murdock) are accurate. Two small caveats were not worth changing: te-1's DeskLoom total of about $275.6k assumes the 7% uplift compounds, and na-1 check 1 slightly overstates that the 30-68% chapters change nothing, since the prompt mentions threats and the Tobren relationship."
+  },
+  {
+   "file": "evals/runs/2026-11-04-neutral/review/batch3.json",
+   "note": "The five files are mostly strong. I recomputed every figure in the checks from the prompts' own numbers and nearly all are correct. I found one wrong figure (fp-2 check 5) and one mislabelled item (om-3 check 2). The regulatory and legal citations I checked are accurate: PCI DSS 6.4.3 and 11.6.1, ISO 27001 clauses 4.3, 6.1, 8.2, 8.3, 9.2 and 9.3, the HIPAA breach rules, FRCP 12 and the Visa merchant levels."
+  },
+  {
+   "file": "evals/runs/2026-11-04-neutral/review/batch4.json",
+   "note": "The five files are mostly sound. I recomputed every figure and all of them are correct. The few problems are an unstated valuation basis in rr-2, an upper-bound estimate in rr-5, and one vague alternative in rc-5. Checks and red flags in the other cases are fine."
+  }
+ ]
+}

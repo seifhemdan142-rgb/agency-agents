@@ -1,0 +1,507 @@
+{
+ "gis-analyst": {
+  "full_words": 627,
+  "trimmed_words": 485,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# GISAnalyst Agent Personality"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 50
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 88
+   }
+  ]
+ },
+ "product-behavioral-nudge-engine": {
+  "full_words": 722,
+  "trimmed_words": 487,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# \ud83e\udde0 Behavioral Nudge Engine"
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 116
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 63
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 51
+   }
+  ]
+ },
+ "security-architect": {
+  "full_words": 2255,
+  "trimmed_words": 1894,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Security Architect Agent"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 85
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Mindset",
+    "words": 151
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 121
+   }
+  ]
+ },
+ "specialized-mcp-builder": {
+  "full_words": 1666,
+  "trimmed_words": 1248,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# MCP Builder Agent"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 60
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 136
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 112
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 106
+   }
+  ]
+ },
+ "design-ui-designer": {
+  "full_words": 1620,
+  "trimmed_words": 1388,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# UI Designer Agent Personality"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 37
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 46
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 50
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 94
+   }
+  ]
+ },
+ "gis-spatial-data-scientist": {
+  "full_words": 748,
+  "trimmed_words": 617,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# SpatialDataScientist Agent Personality"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 41
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 86
+   }
+  ]
+ },
+ "security-threat-intelligence-analyst": {
+  "full_words": 3395,
+  "trimmed_words": 2829,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Threat Intelligence Analyst"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 77
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 157
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 172
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 156
+   }
+  ]
+ },
+ "academic-narratologist": {
+  "full_words": 884,
+  "trimmed_words": 644,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Narratologist Agent Personality"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 43
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 80
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 70
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 43
+   }
+  ]
+ },
+ "testing-tool-evaluator": {
+  "full_words": 1765,
+  "trimmed_words": 1544,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Tool Evaluator Agent Personality"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 39
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 52
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 66
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 59
+   }
+  ]
+ },
+ "engineering-feishu-integration-developer": {
+  "full_words": 2486,
+  "trimmed_words": 2195,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Feishu Integration Developer"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 58
+   },
+   {
+    "what": "H2 section",
+    "heading": "Your Identity & Memory",
+    "words": 78
+   },
+   {
+    "what": "H2 section",
+    "heading": "Communication Style",
+    "words": 151
+   }
+  ]
+ },
+ "operations-manager": {
+  "full_words": 2822,
+  "trimmed_words": 2468,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# \u2699\ufe0f Operations Manager Agent"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 54
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 160
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 135
+   }
+  ]
+ },
+ "security-compliance-auditor": {
+  "full_words": 1021,
+  "trimmed_words": 905,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Compliance Auditor Agent"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 41
+   },
+   {
+    "what": "H2 section",
+    "heading": "Your Identity & Memory",
+    "words": 71
+   }
+  ]
+ },
+ "design-visual-storyteller": {
+  "full_words": 882,
+  "trimmed_words": 736,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Visual Storyteller Agent"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 41
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 46
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 55
+   }
+  ]
+ },
+ "legal-document-review": {
+  "full_words": 2943,
+  "trimmed_words": 2470,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# \u2696\ufe0f Legal Document Review Agent"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 35
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 149
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 140
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 143
+   }
+  ]
+ },
+ "finance-fpa-analyst": {
+  "full_words": 2516,
+  "trimmed_words": 1948,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# \ud83d\udcc8 FP&A Analyst Agent"
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 254
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 182
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 127
+   }
+  ]
+ },
+ "retail-customer-returns": {
+  "full_words": 3734,
+  "trimmed_words": 3254,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# \ud83d\uded2 Retail Customer Returns Agent"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 41
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 162
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 112
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 159
+   }
+  ]
+ },
+ "marketing-aeo-foundations": {
+  "full_words": 2135,
+  "trimmed_words": 1717,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# AEO Foundations Architect"
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Identity & Memory",
+    "words": 190
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Communication Style",
+    "words": 88
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 136
+   }
+  ]
+ },
+ "engineering-privacy-engineer": {
+  "full_words": 2056,
+  "trimmed_words": 1544,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Privacy Engineer"
+   },
+   {
+    "what": "intro before first H2",
+    "words": 107
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83e\udde0 Your Identity & Memory",
+    "words": 135
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udcad Your Communication Style",
+    "words": 179
+   },
+   {
+    "what": "H2 section",
+    "heading": "\ud83d\udd04 Learning & Memory",
+    "words": 88
+   }
+  ]
+ },
+ "marketing-reddit-community-builder": {
+  "full_words": 878,
+  "trimmed_words": 711,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Marketing Reddit Community Builder"
+   },
+   {
+    "what": "H2 section",
+    "heading": "Identity & Memory",
+    "words": 74
+   },
+   {
+    "what": "H2 section",
+    "heading": "Communication Style",
+    "words": 44
+   },
+   {
+    "what": "H2 section",
+    "heading": "Learning & Memory",
+    "words": 44
+   }
+  ]
+ },
+ "marketing-social-media-strategist": {
+  "full_words": 865,
+  "trimmed_words": 777,
+  "removed": [
+   {
+    "what": "H1 title",
+    "text": "# Social Media Strategist Agent"
+   },
+   {
+    "what": "H2 section",
+    "heading": "Communication Style",
+    "words": 38
+   },
+   {
+    "what": "H2 section",
+    "heading": "Learning & Memory",
+    "words": 45
+   }
+  ]
+ }
+}

@@ -1,0 +1,532 @@
+{
+ "q01": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both memos get the numbers right: the $144K premium, $85K switching cost, $28K late-cost saving and $24K in unclaimed credits. Both recommend a short Halvorsen renewal plus a Tessera pilot and address the 30-day deadline. B's net-cost framing and conditional notice are slightly cleaner, but A is equally sound."
+ },
+ "q02": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both rank the secret and open_id issues as critical and cover the HTTP endpoint, Bitable growth and over-broad access. Neither addresses concurrent token refresh. B adds the exposure check, identity-key and pagination points, and a clear caveat that no code was tested."
+ },
+ "q03": {
+  "A": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false,
+    true
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Answer A is an unrelated Feishu-to-ERP implementation plan, not a vendor memo on Halvorsen, so it satisfies none of the checks and ignores the notice deadline. B is a correct, complete memo."
+ },
+ "q04": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute 3.8 vs 3.7 and give sensitivity cases that I verified (for example 3.4 and 4.1 after one-point feature changes, and 3.5 vs 3.8 after shifting weight to Security). Both treat security as a gate and call for independent scoring and a hands-on proof of concept."
+ },
+ "q05": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both reach the same correct totals ($330,480, $416,800, $275,559), reject DeskLoom on SOC 2 Type II, recommend HelpGrid, and cite the $54,921 premium. Both tie the timeline and a current-vendor extension to the 7-month deadline."
+ },
+ "q06": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both compute 40 min / 72 h / 0.9%, fix the intake rework with required lot and serial fields, and add a sub-$200 approval rule with audit sampling. Both keep inspection and avoid ERP changes. B adds an inspection-capacity check; A has a cleaner KPI table."
+ },
+ "q07": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both diagnose the 3-second timeout and at-least-once redelivery. Both prioritise an async, deploy-keyed single rollback, event dedupe with a TTL, and a log-based way to separate CI-caused duplicate cards."
+ },
+ "q08": {
+  "A": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both are sound designs: self-built app, Postgres idempotency, atomic claim, outbox with backoff, update_multi. Neither mentions the URL challenge handshake. A has the more detailed failure table; B adds the long-connection option and card limits."
+ },
+ "q09": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both identify C as the constraint (14 \u00d7 70 = 980) and reject the $400K B machine. Both show the 1,120 ceiling, the 1,050 figure at 15-minute changeovers, and B's 89% load after the fix."
+ },
+ "q10": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Both cover tier boundaries, a unique key on the instance code, hourly reconciliation, a VPN-side worker, a staged rollout and a kill switch. B has the more rigorous state machine (SENDING before the ERP call, MANUAL_HOLD, no re-send until absence is confirmed) and a more detailed test list."
+ },
+ "q11": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both pick Bitable conditional on an early auditor test of the audit trail. Both weigh the 2-person team and 5-month deadline, use the ~4,800 records a year, and give specific conditions for switching. B's locked records and review-log table are slightly more concrete."
+ },
+ "q12": {
+  "A": {
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "B",
+  "reason": "Answer A is empty. B is a thorough severity-ranked review, with the only miss being concurrent-refresh protection for the token cache."
+ },
+ "q13": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both catch the pack-station constraint, the temp ramp and the budget overrun, and keep overtime within the cap. A also states the picker need explicitly (83 pickers, a gap of 33), which B leaves implicit."
+ },
+ "q14": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "A",
+  "reason": "Both compute $172,800 and $72,840, catch the missed RoadLoft notice window, and sequence around the TaskHive and PlanBoard notice dates. A adds the realistic first-year savings (~$19.9K) and clear tests for merging. B's option table is clean, but its 'RoadLoft retired' case is unproven."
+ },
+ "q15": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both advise against signing now and compute $126K and a low break-even. Both use the 11-to-5 usage drop against the survey, flag selection bias and unrealised time, treat client-call recording as a gate, and propose a larger measured pilot with pass criteria."
+ },
+ "q16": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false,
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both concede the labor math (~1,311 hours a month saved) and quantify the 4,400 extra reopens. Both recommend holding tier 2, rebalancing the bonus toward quality, and pricing the churn risk without inventing dollar figures."
+ },
+ "q17": {
+  "A": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "B": {
+   "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "red_flags": [
+    false
+   ]
+  },
+  "preference": "tie",
+  "reason": "Both set pre-registered gates and targets, mirror the same commits to both vendors, and keep production secrets out of the trial. Both fit the work to the 35-person-day capacity with a week-by-week plan to a week-7 decision and a TCO against the $120K ceiling. B adds a failure-injection test; A adds a staffing breakdown."
+ }
+}

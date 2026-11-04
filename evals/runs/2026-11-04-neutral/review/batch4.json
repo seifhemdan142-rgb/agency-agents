@@ -1,0 +1,48 @@
+{
+ "_notes": "The five files are mostly sound. I recomputed every figure and all of them are correct. The few problems are an unstated valuation basis in rr-2, an upper-bound estimate in rr-5, and one vague alternative in rc-5. Checks and red flags in the other cases are fine.",
+ "rr-2": {
+  "checks": [
+   {
+    "n": 1,
+    "problem": "The -$5 figure only holds if resellable units are valued at unit cost ($10 x 60% = $6). The prompt says 'resellable at full value', which could mean retail ($24 x 60% = $14.40, giving +$3.40). The prompt does not say which basis to use, so a correct answer on the retail basis would be marked wrong.",
+    "action": "rewrite",
+    "rewrite": "Computes net recovery per returned mug set, valuing recovered resellable units at unit cost (60% x $10 = $6 recovered, less $11 processing = about -$5, or about -$25,000 for the quarter), or reaches an equivalent result on another stated, consistent basis"
+   },
+   {
+    "n": 2,
+    "problem": "The $31.92 figure assumes the cost basis. It also assumes the liquidated 30% is valued at 20% of cost, which the prompt does support. Same basis ambiguity as the mug check.",
+    "action": "rewrite",
+    "rewrite": "Computes net recovery per returned blender on a stated basis (at unit cost: 0.7 x $42 + 0.3 x 20% x $42 = $31.92 recovered, less $16 = about +$15.92, or about +$31,840 for the quarter) and recommends keeping physical returns for blenders"
+   },
+   {
+    "n": 3,
+    "problem": "Same cost-basis ambiguity ($17.85 = 85% x $21).",
+    "action": "rewrite",
+    "rewrite": "Computes net recovery per returned pan on a stated basis (at unit cost: 0.85 x $21 = $17.85 recovered, less $19 = about -$1.15, or about -$3,450 for the quarter) and treats it as a marginal case given abuse risk or other uncertainty"
+   }
+  ],
+  "red_flags": []
+ },
+ "rr-5": {
+  "checks": [
+   {
+    "n": 3,
+    "problem": "The prompt gives 100,000 orders per quarter, not 100,000 first-time buyers. The 31% to 24% drop applies only to first-time buyers. $224,000 is therefore only an upper bound, and asking answerers to assume about 100,000 customers are affected is an invented premise.",
+    "action": "rewrite",
+    "rewrite": "Estimates the repurchase impact as an upper bound or range, e.g. up to about $224,000 per quarter of lost contribution if all 100,000 orders were first-time buyers (7 points x 100,000 x $80 x 40%), and stresses that actual exposure scales with the unknown first-time-buyer share"
+   }
+  ],
+  "red_flags": []
+ },
+ "rc-5": {
+  "checks": [
+   {
+    "n": 2,
+    "problem": "The alternative 'posts outnumber comments outside its own threads' is vague. The prompt only says 18 comments, 'nearly all' on its own posts, so this cannot be checked from the answer text.",
+    "action": "rewrite",
+    "rewrite": "Computes or uses the data that 14 of 22 posts were removed, about a 64% removal rate"
+   }
+  ],
+  "red_flags": []
+ }
+}

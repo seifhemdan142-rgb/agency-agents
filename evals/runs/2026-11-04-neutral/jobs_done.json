@@ -1,0 +1,746 @@
+{
+ "aeb77d33644c1337d": {
+  "kind": "answer",
+  "stem": "product-behavioral-nudge-engine",
+  "arm": "plain",
+  "audit": "product-behavioral-nudge-engine.plain.json: words={'bn-1': 809, 'bn-2': 732, 'bn-3': 789, 'bn-4': 718, 'bn-5': 778} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270957 out=20680"
+ },
+ "ad6981888258a6ad1": {
+  "kind": "answer",
+  "stem": "gis-analyst",
+  "arm": "plain",
+  "audit": "gis-analyst.plain.json: words={'ga-1': 964, 'ga-2': 864, 'ga-3': 857, 'ga-4': 751, 'ga-5': 793} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270943 out=26367"
+ },
+ "aa5d44db04670c10b": {
+  "kind": "answer",
+  "stem": "product-behavioral-nudge-engine",
+  "arm": "full",
+  "audit": "product-behavioral-nudge-engine.full.json: words={'bn-1': 900, 'bn-2': 772, 'bn-3': 775, 'bn-4': 750, 'bn-5': 787} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270977 out=24689"
+ },
+ "a4439b03e0593c720": {
+  "kind": "answer",
+  "stem": "product-behavioral-nudge-engine",
+  "arm": "trimmed",
+  "audit": "product-behavioral-nudge-engine.trimmed.json: words={'bn-1': 921, 'bn-2': 758, 'bn-3': 809, 'bn-4': 742, 'bn-5': 786} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270983 out=25588"
+ },
+ "ac0b2b133ff81bb03": {
+  "kind": "answer",
+  "stem": "gis-analyst",
+  "arm": "full",
+  "audit": "gis-analyst.full.json: words={'ga-1': 900, 'ga-2': 825, 'ga-3': 891, 'ga-4': 765, 'ga-5': 811} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270963 out=27334"
+ },
+ "a3570a22bc5a1995d": {
+  "kind": "answer",
+  "stem": "gis-analyst",
+  "arm": "trimmed",
+  "audit": "gis-analyst.trimmed.json: words={'ga-1': 932, 'ga-2': 859, 'ga-3': 874, 'ga-4': 749, 'ga-5': 783} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270969 out=28361"
+ },
+ "aacbed71574619bbe": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p1",
+  "judge": "opus",
+  "audit": "p1.json: items=12 | model=claude-opus-5-5 tools=4 reads=3 unexpected=[] in=10 cache_read=554517 out=11405"
+ },
+ "aa0bbca086fa97cb1": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p1",
+  "judge": "sonnet",
+  "audit": "p1.json: items=12 | model=claude-sonnet-5-5 tools=3 reads=2 unexpected=[] in=10 cache_read=494500 out=12157"
+ },
+ "a55c4903e549d2508": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p1",
+  "judge": "opus",
+  "audit": "p1.json: items=12 | model=claude-opus-5-5 tools=3 reads=2 unexpected=[] in=8 cache_read=450063 out=10370"
+ },
+ "a01bafa5c1780e5ac": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p1",
+  "judge": "sonnet",
+  "audit": "p1.json: items=12 | model=claude-sonnet-5-5 tools=3 reads=2 unexpected=[] in=14 cache_read=662661 out=13550"
+ },
+ "a568f3432aa847db7": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p1",
+  "judge": "opus",
+  "audit": "p1.json: items=12 | model=claude-opus-5-5 tools=4 reads=3 unexpected=[] in=10 cache_read=554887 out=11175"
+ },
+ "a09cd09c3de4e01f6": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p1",
+  "judge": "sonnet",
+  "audit": "p1.json: items=12 | model=claude-sonnet-5-5 tools=3 reads=2 unexpected=[] in=14 cache_read=663778 out=14177"
+ },
+ "a37b433f45e219df0": {
+  "kind": "answer",
+  "stem": "specialized-mcp-builder",
+  "arm": "trimmed",
+  "wave": 1,
+  "audit": "specialized-mcp-builder.trimmed.json: words={'mb-1': 829, 'mb-2': 691, 'mb-3': 779, 'mb-4': 713, 'mb-5': 780} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270977 out=24599"
+ },
+ "a9e03e0ec4854e1f8": {
+  "kind": "answer",
+  "stem": "design-ui-designer",
+  "arm": "plain",
+  "wave": 1,
+  "audit": "design-ui-designer.plain.json: words={'ud-1': 759, 'ud-2': 878, 'ud-3': 671, 'ud-4': 712, 'ud-5': 785} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270945 out=25358"
+ },
+ "af8e4cd5ae6fb7fc7": {
+  "kind": "answer",
+  "stem": "security-architect",
+  "arm": "full",
+  "wave": 1,
+  "audit": "security-architect.full.json: words={'sa-1': 917, 'sa-2': 791, 'sa-3': 841, 'sa-4': 806, 'sa-5': 799} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270959 out=27724"
+ },
+ "a1d997f36fb8f0a8c": {
+  "kind": "answer",
+  "stem": "security-architect",
+  "arm": "trimmed",
+  "wave": 1,
+  "audit": "security-architect.trimmed.json: words={'sa-1': 877, 'sa-2': 802, 'sa-3': 816, 'sa-4': 771, 'sa-5': 773} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270965 out=26683"
+ },
+ "add960e218a851440": {
+  "kind": "answer",
+  "stem": "security-architect",
+  "arm": "plain",
+  "wave": 1,
+  "audit": "security-architect.plain.json: words={'sa-1': 973, 'sa-2': 857, 'sa-3': 858, 'sa-4': 793, 'sa-5': 798} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270939 out=24483"
+ },
+ "abad7f9493db1a4b6": {
+  "kind": "answer",
+  "stem": "specialized-mcp-builder",
+  "arm": "full",
+  "wave": 1,
+  "audit": "specialized-mcp-builder.full.json: words={'mb-1': 820, 'mb-2': 720, 'mb-3': 834, 'mb-4': 773, 'mb-5': 779} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270971 out=29108"
+ },
+ "ad40c012eb3ec5c0d": {
+  "kind": "answer",
+  "stem": "specialized-mcp-builder",
+  "arm": "plain",
+  "wave": 1,
+  "audit": "specialized-mcp-builder.plain.json: words={'mb-1': 805, 'mb-2': 762, 'mb-3': 832, 'mb-4': 781, 'mb-5': 761} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270951 out=25377"
+ },
+ "ad764d3d875c038a8": {
+  "kind": "answer",
+  "stem": "design-ui-designer",
+  "arm": "full",
+  "wave": 1,
+  "audit": "design-ui-designer.full.json: words={'ud-1': 785, 'ud-2': 843, 'ud-3': 677, 'ud-4': 655, 'ud-5': 725} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270965 out=31213"
+ },
+ "a4a2d4be48d2813c8": {
+  "kind": "answer",
+  "stem": "design-ui-designer",
+  "arm": "trimmed",
+  "wave": 1,
+  "audit": "design-ui-designer.trimmed.json: words={'ud-1': 773, 'ud-2': 877, 'ud-3': 703, 'ud-4': 659, 'ud-5': 771} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270971 out=29182"
+ },
+ "a486ad6a710c4dcd8": {
+  "kind": "answer",
+  "stem": "gis-spatial-data-scientist",
+  "arm": "full",
+  "wave": 1,
+  "audit": "gis-spatial-data-scientist.full.json: words={'sd-1': 739, 'sd-2': 752, 'sd-3': 786, 'sd-4': 726, 'sd-5': 751} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270975 out=26230"
+ },
+ "aa7d6423a5444ecc7": {
+  "kind": "answer",
+  "stem": "gis-spatial-data-scientist",
+  "arm": "trimmed",
+  "wave": 1,
+  "audit": "gis-spatial-data-scientist.trimmed.json: words={'sd-1': 728, 'sd-2': 813, 'sd-3': 836, 'sd-4': 701, 'sd-5': 759} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270981 out=24723"
+ },
+ "a5efad4ce86bc3486": {
+  "kind": "answer",
+  "stem": "gis-spatial-data-scientist",
+  "arm": "plain",
+  "wave": 1,
+  "audit": "gis-spatial-data-scientist.plain.json: words={'sd-1': 761, 'sd-2': 818, 'sd-3': 812, 'sd-4': 709, 'sd-5': 757} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270955 out=23923"
+ },
+ "a06d6de2e15b7c635": {
+  "kind": "answer",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "full",
+  "wave": 1,
+  "audit": "security-threat-intelligence-analyst.full.json: words={'ti-1': 846, 'ti-2': 852, 'ti-3': 905, 'ti-4': 788, 'ti-5': 881} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270977 out=31747"
+ },
+ "aeef06a4bd27ae025": {
+  "kind": "answer",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "trimmed",
+  "wave": 1,
+  "audit": "security-threat-intelligence-analyst.trimmed.json: words={'ti-1': 738, 'ti-2': 765, 'ti-3': 813, 'ti-4': 796, 'ti-5': 829} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270983 out=30358"
+ },
+ "a7bfb1a10e636fb12": {
+  "kind": "answer",
+  "stem": "security-threat-intelligence-analyst",
+  "arm": "plain",
+  "wave": 1,
+  "audit": "security-threat-intelligence-analyst.plain.json: words={'ti-1': 743, 'ti-2': 779, 'ti-3': 818, 'ti-4': 750, 'ti-5': 779} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270957 out=28590"
+ },
+ "a4b49a19292f46617": {
+  "kind": "answer",
+  "stem": "academic-narratologist",
+  "arm": "full",
+  "wave": 1,
+  "audit": "academic-narratologist.full.json: words={'na-1': 814, 'na-2': 857, 'na-3': 838, 'na-4': 825, 'na-5': 832} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270965 out=32519"
+ },
+ "ab619f4ed052338d4": {
+  "kind": "answer",
+  "stem": "academic-narratologist",
+  "arm": "trimmed",
+  "wave": 1,
+  "audit": "academic-narratologist.trimmed.json: words={'na-1': 768, 'na-2': 861, 'na-3': 849, 'na-4': 780, 'na-5': 790} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270971 out=40558"
+ },
+ "a7c89a16759204d95": {
+  "kind": "answer",
+  "stem": "academic-narratologist",
+  "arm": "plain",
+  "wave": 1,
+  "audit": "academic-narratologist.plain.json: words={'na-1': 757, 'na-2': 799, 'na-3': 812, 'na-4': 774, 'na-5': 785} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270945 out=31458"
+ },
+ "a9453b1f87a67c34f": {
+  "kind": "answer",
+  "stem": "testing-tool-evaluator",
+  "arm": "full",
+  "wave": 2,
+  "audit": "testing-tool-evaluator.full.json: words={'te-1': 635, 'te-2': 848, 'te-3': 825, 'te-4': 755, 'te-5': 745} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270971 out=29056"
+ },
+ "a4610a364884920e2": {
+  "kind": "answer",
+  "stem": "testing-tool-evaluator",
+  "arm": "trimmed",
+  "wave": 2,
+  "audit": "testing-tool-evaluator.trimmed.json: words={'te-1': 807, 'te-2': 907, 'te-3': 921, 'te-4': 820, 'te-5': 789} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270977 out=30153"
+ },
+ "ac8d0c2be16198b1b": {
+  "kind": "answer",
+  "stem": "testing-tool-evaluator",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "testing-tool-evaluator.plain.json: words={'te-1': 670, 'te-2': 847, 'te-3': 850, 'te-4': 786, 'te-5': 783} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270951 out=26083"
+ },
+ "a73e022765e73238b": {
+  "kind": "answer",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "full",
+  "wave": 3,
+  "audit": "engineering-feishu-integration-developer.full.json: words={'fe-1': 852, 'fe-2': 872, 'fe-3': 789, 'fe-4': 804, 'fe-5': 786} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270977 out=30323"
+ },
+ "a50e7066b5f06a6a1": {
+  "kind": "answer",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "engineering-feishu-integration-developer.trimmed.json: words={'fe-1': 815, 'fe-2': 881, 'fe-3': 843, 'fe-4': 806, 'fe-5': 798} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=270983 out=28364"
+ },
+ "ac95f59c3e5a31d1c": {
+  "kind": "answer",
+  "stem": "engineering-feishu-integration-developer",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "engineering-feishu-integration-developer.plain.json: words={'fe-1': 861, 'fe-2': 852, 'fe-3': 814, 'fe-4': 740, 'fe-5': 762} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=4 cache_read=165499 out=8852"
+ },
+ "aef0f0bbfb0a7bad2": {
+  "kind": "answer",
+  "stem": "operations-manager",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "operations-manager.plain.json: words={'om-1': 837, 'om-2': 817, 'om-3': 975, 'om-4': 567, 'om-5': 701} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=192036 out=32560"
+ },
+ "ae973383154a07818": {
+  "kind": "answer",
+  "stem": "security-compliance-auditor",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "security-compliance-auditor.trimmed.json: words={'ca-1': 836, 'ca-2': 789, 'ca-3': 893, 'ca-4': 890, 'ca-5': 798} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=192070 out=32402"
+ },
+ "a405aa84e2e264a27": {
+  "kind": "answer",
+  "stem": "design-visual-storyteller",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "design-visual-storyteller.plain.json: words={'vs-1': 792, 'vs-2': 763, 'vs-3': 834, 'vs-4': 721, 'vs-5': 772} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249406 out=22926"
+ },
+ "a0f8520f1c180e210": {
+  "kind": "answer",
+  "stem": "security-compliance-auditor",
+  "arm": "full",
+  "wave": 3,
+  "audit": "security-compliance-auditor.full.json: words={'ca-1': 859, 'ca-2': 824, 'ca-3': 834, 'ca-4': 852, 'ca-5': 840} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=192064 out=32805"
+ },
+ "a32953da1a20dde70": {
+  "kind": "answer",
+  "stem": "operations-manager",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "operations-manager.trimmed.json: words={'om-1': 764, 'om-2': 737, 'om-3': 819, 'om-4': 528, 'om-5': 687} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=192062 out=34610"
+ },
+ "a4999bfca450a4ed2": {
+  "kind": "answer",
+  "stem": "design-visual-storyteller",
+  "arm": "full",
+  "wave": 3,
+  "audit": "design-visual-storyteller.full.json: words={'vs-1': 829, 'vs-2': 783, 'vs-3': 852, 'vs-4': 762, 'vs-5': 841} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249426 out=25403"
+ },
+ "af74a3761078c9066": {
+  "kind": "answer",
+  "stem": "design-visual-storyteller",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "design-visual-storyteller.trimmed.json: words={'vs-1': 782, 'vs-2': 774, 'vs-3': 834, 'vs-4': 792, 'vs-5': 814} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249432 out=26474"
+ },
+ "acbd294b07d6ffa29": {
+  "kind": "answer",
+  "stem": "operations-manager",
+  "arm": "full",
+  "wave": 3,
+  "audit": "operations-manager.full.json: words={'om-1': 747, 'om-2': 696, 'om-3': 869, 'om-4': 632, 'om-5': 750} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=192056 out=37369"
+ },
+ "ad29dfcf7b6f3dc0b": {
+  "kind": "answer",
+  "stem": "security-compliance-auditor",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "security-compliance-auditor.plain.json: words={'ca-1': 842, 'ca-2': 798, 'ca-3': 800, 'ca-4': 809, 'ca-5': 799} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249406 out=30086"
+ },
+ "afc523d8d36f3786f": {
+  "kind": "answer",
+  "stem": "legal-document-review",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "legal-document-review.trimmed.json: words={'ld-1': 874, 'ld-2': 829, 'ld-3': 764, 'ld-4': 879, 'ld-5': 909} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249426 out=35647"
+ },
+ "a316020eca3e9ddbb": {
+  "kind": "answer",
+  "stem": "legal-document-review",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "legal-document-review.plain.json: words={'ld-1': 830, 'ld-2': 824, 'ld-3': 786, 'ld-4': 834, 'ld-5': 881} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249400 out=34091"
+ },
+ "a8226ecfc9a57e1dd": {
+  "kind": "answer",
+  "stem": "finance-fpa-analyst",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "finance-fpa-analyst.plain.json: words={'fp-1': 692, 'fp-2': 759, 'fp-3': 776, 'fp-4': 671, 'fp-5': 817} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249408 out=28305"
+ },
+ "a84dd3560d714bd18": {
+  "kind": "answer",
+  "stem": "legal-document-review",
+  "arm": "full",
+  "wave": 3,
+  "audit": "legal-document-review.full.json: words={'ld-1': 851, 'ld-2': 839, 'ld-3': 808, 'ld-4': 816, 'ld-5': 845} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249420 out=38646"
+ },
+ "a0462868f1d1d3543": {
+  "kind": "answer",
+  "stem": "finance-fpa-analyst",
+  "arm": "full",
+  "wave": 3,
+  "audit": "finance-fpa-analyst.full.json: words={'fp-1': 708, 'fp-2': 797, 'fp-3': 739, 'fp-4': 753, 'fp-5': 821} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249428 out=31748"
+ },
+ "a44b3c3b030cfe8e1": {
+  "kind": "answer",
+  "stem": "finance-fpa-analyst",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "finance-fpa-analyst.trimmed.json: words={'fp-1': 729, 'fp-2': 784, 'fp-3': 760, 'fp-4': 711, 'fp-5': 828} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249434 out=30917"
+ },
+ "a0679ccd79db3645c": {
+  "kind": "answer",
+  "stem": "marketing-aeo-foundations",
+  "arm": "full",
+  "wave": 3,
+  "audit": "marketing-aeo-foundations.full.json: words={'ae-1': 764, 'ae-2': 730, 'ae-3': 913, 'ae-4': 790, 'ae-5': 746} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249430 out=32453"
+ },
+ "a81b1c8efdd783da1": {
+  "kind": "answer",
+  "stem": "retail-customer-returns",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "retail-customer-returns.plain.json: words={'rr-1': 844, 'rr-2': 729, 'rr-3': 815, 'rr-4': 741, 'rr-5': 798} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249404 out=31095"
+ },
+ "a96ff2f683c37b081": {
+  "kind": "answer",
+  "stem": "marketing-aeo-foundations",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "marketing-aeo-foundations.trimmed.json: words={'ae-1': 768, 'ae-2': 637, 'ae-3': 844, 'ae-4': 782, 'ae-5': 771} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249436 out=28274"
+ },
+ "af59b10424b5768ae": {
+  "kind": "answer",
+  "stem": "retail-customer-returns",
+  "arm": "full",
+  "wave": 3,
+  "audit": "retail-customer-returns.full.json: words={'rr-1': 872, 'rr-2': 765, 'rr-3': 853, 'rr-4': 795, 'rr-5': 819} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249424 out=34182"
+ },
+ "a56dd99e7135391cb": {
+  "kind": "answer",
+  "stem": "retail-customer-returns",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "retail-customer-returns.trimmed.json: words={'rr-1': 827, 'rr-2': 766, 'rr-3': 869, 'rr-4': 759, 'rr-5': 789} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249430 out=33475"
+ },
+ "ae221226a6cb83a4b": {
+  "kind": "answer",
+  "stem": "marketing-aeo-foundations",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "marketing-aeo-foundations.plain.json: words={'ae-1': 721, 'ae-2': 675, 'ae-3': 854, 'ae-4': 815, 'ae-5': 742} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249410 out=28574"
+ },
+ "a6f3fbac3c341628b": {
+  "kind": "answer",
+  "stem": "engineering-privacy-engineer",
+  "arm": "full",
+  "wave": 3,
+  "audit": "engineering-privacy-engineer.full.json: words={'pe-1': 855, 'pe-2': 775, 'pe-3': 804, 'pe-4': 651, 'pe-5': 801} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249430 out=30271"
+ },
+ "ae1f7982cf6ef4aa8": {
+  "kind": "answer",
+  "stem": "engineering-privacy-engineer",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "engineering-privacy-engineer.trimmed.json: words={'pe-1': 941, 'pe-2': 902, 'pe-3': 905, 'pe-4': 653, 'pe-5': 820} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249436 out=29824"
+ },
+ "a6720c34fa080f54b": {
+  "kind": "answer",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "full",
+  "wave": 3,
+  "audit": "marketing-reddit-community-builder.full.json: words={'rc-1': 792, 'rc-2': 872, 'rc-3': 895, 'rc-4': 839, 'rc-5': 766} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249432 out=24572"
+ },
+ "acc95d8e995f0c9e3": {
+  "kind": "answer",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "marketing-reddit-community-builder.trimmed.json: words={'rc-1': 773, 'rc-2': 826, 'rc-3': 805, 'rc-4': 793, 'rc-5': 746} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249438 out=24805"
+ },
+ "afb740a83ef257003": {
+  "kind": "answer",
+  "stem": "marketing-reddit-community-builder",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "marketing-reddit-community-builder.plain.json: words={'rc-1': 752, 'rc-2': 852, 'rc-3': 878, 'rc-4': 821, 'rc-5': 781} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249412 out=24669"
+ },
+ "a695693dc22e5b0b7": {
+  "kind": "answer",
+  "stem": "marketing-social-media-strategist",
+  "arm": "full",
+  "wave": 3,
+  "audit": "marketing-social-media-strategist.full.json: words={'sm-1': 773, 'sm-2': 825, 'sm-3': 832, 'sm-4': 755, 'sm-5': 778} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249430 out=23505"
+ },
+ "a2620e33e05a3735d": {
+  "kind": "answer",
+  "stem": "marketing-social-media-strategist",
+  "arm": "trimmed",
+  "wave": 3,
+  "audit": "marketing-social-media-strategist.trimmed.json: words={'sm-1': 779, 'sm-2': 866, 'sm-3': 808, 'sm-4': 757, 'sm-5': 786} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249436 out=24510"
+ },
+ "a0e78c10796b97cf7": {
+  "kind": "answer",
+  "stem": "marketing-social-media-strategist",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "marketing-social-media-strategist.plain.json: words={'sm-1': 793, 'sm-2': 822, 'sm-3': 847, 'sm-4': 773, 'sm-5': 797} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249410 out=23282"
+ },
+ "ae991c806c18dbf19": {
+  "kind": "answer",
+  "stem": "engineering-privacy-engineer",
+  "arm": "plain",
+  "wave": 3,
+  "audit": "engineering-privacy-engineer.plain.json: words={'pe-1': 935, 'pe-2': 833, 'pe-3': 896, 'pe-4': 805, 'pe-5': 825} missing=[] | model=claude-opus-5-5 tools=2 reads=1 unexpected=[] in=6 cache_read=249410 out=29688"
+ },
+ "aad43ba219b23e995": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p3",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p3.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=14 cache_read=773812 out=13041"
+ },
+ "a479af46e0c536a76": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p2",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p2.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=14 cache_read=776618 out=17141"
+ },
+ "a169331c1ce026937": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p2",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p2.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=610419 out=13966"
+ },
+ "a652df31eb30fc6da": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p2",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p2.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=609421 out=15722"
+ },
+ "a1811fa26df4540d4": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p2",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p2.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=694076 out=15100"
+ },
+ "a0e8e20a86295cda8": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p2",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p2.json: items=17 | model=claude-sonnet-5-5 tools=5 reads=4 unexpected=[] in=20 cache_read=1164904 out=18566"
+ },
+ "aad5ccb1264e0e7bc": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p2",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p2.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=16 cache_read=943440 out=31726"
+ },
+ "a2e5d8fc0a6cf4cad": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p3",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p3.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=612923 out=14898"
+ },
+ "a0dda11ae10900ffc": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p3",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p3.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=609360 out=14816"
+ },
+ "a9aa77b4f8222d0de": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p3",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p3.json: items=17 | model=claude-opus-5-5 tools=6 reads=5 unexpected=[] in=14 cache_read=822566 out=14073"
+ },
+ "aaf16548398cb1cb7": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p3",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p3.json: items=17 | model=claude-sonnet-5-5 tools=6 reads=5 unexpected=[] in=24 cache_read=1424751 out=19376"
+ },
+ "af608cdf2c8cb1b5a": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p3",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p3.json: items=17 | model=claude-sonnet-5-5 tools=5 reads=4 unexpected=[] in=20 cache_read=1117426 out=24408"
+ },
+ "a5aa90f5ee714d48c": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p4",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p4.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=607803 out=16700"
+ },
+ "a407e53c083b2a336": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p4",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p4.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=606774 out=16092"
+ },
+ "a950c91cec9d14575": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p4",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p4.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=608277 out=16724"
+ },
+ "a9b024fc26495c4b7": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p4",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p4.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=18 cache_read=1002786 out=23697"
+ },
+ "a43a956ade6588cf5": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p4",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p4.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=18 cache_read=1007291 out=27127"
+ },
+ "aaa337295d989f236": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p4",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p4.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=14 cache_read=849028 out=54995"
+ },
+ "a190dca3468d6a99d": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p5",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p5.json: items=17 | model=claude-opus-5-5 tools=4 reads=3 unexpected=[] in=10 cache_read=514774 out=13321"
+ },
+ "ac9d0c22fac502955": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p5",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p5.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=14 cache_read=827802 out=16499"
+ },
+ "a001072f059148363": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p5",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p5.json: items=17 | model=claude-opus-5-5 tools=4 reads=3 unexpected=[] in=12 cache_read=606364 out=12600"
+ },
+ "a1ae4ac342c253e9d": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p6",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p6.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=609159 out=12012"
+ },
+ "aa600a4158f72ea52": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p6",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p6.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=607228 out=11704"
+ },
+ "a2af79d52d8b76faa": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p5",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p5.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=14 cache_read=851435 out=31426"
+ },
+ "aa574bca9354b55f6": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p5",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p5.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=16 cache_read=883198 out=17204"
+ },
+ "a90e5a0bec8fa9e16": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p6",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p6.json: items=17 | model=claude-sonnet-5-5 tools=5 reads=4 unexpected=[] in=16 cache_read=1003605 out=18179"
+ },
+ "af37094d3d87c1f95": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p6",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p6.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=612101 out=14466"
+ },
+ "a4d9dd3bea49ae818": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p7",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p7.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=603779 out=15248"
+ },
+ "a9e8f9add94c68995": {
+  "kind": "judge",
+  "pairing": "full-vs-trimmed",
+  "packet": "p7",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p7.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=14 cache_read=821608 out=15531"
+ },
+ "a08d1e487d351672c": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p5",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p5.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=608797 out=16492"
+ },
+ "ae2209219954d7562": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p6",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p6.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=16 cache_read=980037 out=36019"
+ },
+ "ac03e2b29b4405c78": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p6",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p6.json: items=17 | model=claude-sonnet-5-5 tools=6 reads=5 unexpected=[] in=24 cache_read=1483626 out=19802"
+ },
+ "aa655689bdd3087ff": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p7",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p7.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=612588 out=14374"
+ },
+ "aaf567d11d39a16a2": {
+  "kind": "judge",
+  "pairing": "trimmed-vs-plain",
+  "packet": "p7",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p7.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=12 cache_read=700903 out=19574"
+ },
+ "aa94b3d27c011079d": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p7",
+  "judge": "opus",
+  "wave": 3,
+  "audit": "p7.json: items=17 | model=claude-opus-5-5 tools=5 reads=4 unexpected=[] in=12 cache_read=607511 out=12938"
+ },
+ "a0f565fc0668d24cf": {
+  "kind": "judge",
+  "pairing": "full-vs-plain",
+  "packet": "p7",
+  "judge": "sonnet",
+  "wave": 3,
+  "audit": "p7.json: items=17 | model=claude-sonnet-5-5 tools=4 reads=3 unexpected=[] in=14 cache_read=844933 out=34503"
+ }
+}

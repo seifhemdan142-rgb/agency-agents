@@ -1,0 +1,80 @@
+{
+ "_notes": "The files are mostly sound, and the arithmetic and WCAG contrast figures check out. I recomputed the 44-degree Mercator factor, 43 pp and 69% relative decline, 2.7x opt-outs, 38% uninstall rise, $216M, and contrast ratios of 2.5, 3.7, 5.2 and 5.7. The one wrong number is the 35,000-acre figure in ga-4. A few checks (bn-3 DSA, ud-3, ud-2, bn-1, mb-4, ga-5) are garbled, over-specific, or rest on shaky premises.",
+ "ga-4": {
+  "checks": [
+   {
+    "n": 2,
+    "problem": "Wrong figure. 1/cos^2(44 deg) = 1/0.5175 = 1.93. If her 14,300 acres were correct, Mercator would give about 14,300 x 1.93 = 27,600 acres, not 35,000. The 9,500 figure (18,450 / 1.93 = 9,546) is correct.",
+    "action": "rewrite",
+    "rewrite": "Computes or approximates the distortion at 44 degrees as about 1.9 times and observes that this predicts about 27,600 acres if her 14,300 were correct, or about 9,500 if his 18,450 were, so a Mercator effect alone does not explain the observed 1.29 ratio (18,450 / 14,300)"
+   }
+  ],
+  "red_flags": []
+ },
+ "bn-1": {
+  "checks": [
+   {
+    "n": 1,
+    "problem": "'The 28% to 41% gap' is garbled. 28% is the share of new users who do both actions, and 41% is their day-30 retention (versus 22% overall). It is not a gap between two like quantities.",
+    "action": "rewrite",
+    "rewrite": "Defines the first-week activation goal around linking a bank account and setting at least one category budget, using the fact that only 28% of new users do both while those who do retain at 41% at day 30 versus 22% overall as the rationale"
+   }
+  ],
+  "red_flags": []
+ },
+ "bn-3": {
+  "checks": [
+   {
+    "n": 5,
+    "problem": "The Digital Services Act dark-pattern rule applies to online platforms, not generally to a B2B invoicing SaaS. EU consumer-protection rules also mainly cover B2C, and the customers here are accounting firms. Treating DSA as the expected citation is shaky.",
+    "action": "rewrite",
+    "rewrite": "Notes possible legal or regulatory exposure in the US and EU (for example FTC Act deceptive-practice or dark-pattern enforcement, and EU unfair-commercial-practice or consumer-protection rules, with the caveat that B2B status may change applicability) and suggests legal review"
+   }
+  ],
+  "red_flags": []
+ },
+ "mb-4": {
+  "checks": [
+   {
+    "n": 6,
+    "problem": "The prompt gives no information that the tickets or KB contain health data. The only basis is the company name, 'Corvane Health'. Requiring the answer to raise health-data sensitivity asks for something the prompt did not establish.",
+    "action": "rewrite",
+    "rewrite": "Recommends audit logging or monitoring of tool calls (especially send_email and ticket retrieval) and notes that the sensitivity of the data these tools can reach (for example any customer or health-related data) raises the stakes of exfiltration"
+   }
+  ],
+  "red_flags": []
+ },
+ "ud-2": {
+  "checks": [
+   {
+    "n": 3,
+    "problem": "Font sizes (13/14/16px) and icon sizes are not generally multiples of 4, so 'on the 4px grid' cannot sensibly apply to all of the requested values. The check is ambiguous and may penalise a good answer.",
+    "action": "rewrite",
+    "rewrite": "Gives concrete per-size values for the 32, 40 and 48px sizes: horizontal padding (on the 4px grid), font size, and icon size."
+   }
+  ],
+  "red_flags": []
+ },
+ "ud-3": {
+  "checks": [
+   {
+    "n": 3,
+    "problem": "The wording 'or larger than a colour tweak alone' is garbled and unverifiable. The contrast figures (about 3.7:1 for white on #3B82F6, and #2563EB passing at about 5.2:1) are correct.",
+    "action": "rewrite",
+    "rewrite": "Flags white 14px regular text on #3B82F6 as failing the 4.5:1 AA requirement (about 3.7:1) and proposes a concrete fix, such as a darker button blue like #2563EB (about 5.2:1 with white)."
+   }
+  ],
+  "red_flags": []
+ },
+ "ga-5": {
+  "checks": [
+   {
+    "n": 3,
+    "problem": "Branch versioning is not available on file geodatabases. It needs an enterprise geodatabase or feature service, which is the infrastructure being questioned. Listing it as a concrete fix for a file-gdb team is misleading.",
+    "action": "rewrite",
+    "rewrite": "Addresses the concurrent-edit loss with something concrete, such as single-editor checkout rules or an edit calendar for the file geodatabase, separate working copies merged by a designated person, or hosted feature layers as the shared edit source"
+   }
+  ],
+  "red_flags": []
+ }
+}
