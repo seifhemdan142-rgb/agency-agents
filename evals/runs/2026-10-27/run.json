@@ -45,5 +45,22 @@
       ]
     }
   },
-  "note": "Five agents added in PR #9. Answers by the session's default model (claude-opus-5-5) in Claude Code sub-agents; judges: default model (opus) and the Agent tool's sonnet."
+  "note": "Five agents added in PR #9. Answers by the session's default model (claude-opus-5-5) in Claude Code sub-agents; judges: default model (opus) and the Agent tool's sonnet.",
+  "redactions": [
+    {
+      "date": "2026-12-02",
+      "items": {
+        "academic-membrane-materials-scientist": [
+          "mm-1",
+          "mm-2",
+          "mm-3"
+        ],
+        "specialized-patent-prior-art-strategist": [
+          "pa-1",
+          "pa-2"
+        ]
+      },
+      "note": "Question, answer, checklist and judge-reason text withdrawn at the author's request; every verdict, score and statistic unchanged. See FINDINGS.md."
+    }
+  ]
 }

@@ -8,6 +8,7 @@ This run tests the five agents added in PR #9: Thermal Energy Storage Engineer, 
 - **Answers:** written by the session's default model (`claude-opus-5-5`) in Claude Code sub-agents, once with the persona as the system prompt and once without it, with a 450-word limit.
 - **Judging:** the same two judges, blinding and controls as the earlier runs. All 14 sub-agents were audited from their transcripts, and none touched a file outside its allowed set.
 - **One correction:** the Saudi baseline answerer trimmed its answers to the word limit after the first judge packet was built. Both judges were stopped before writing anything, and the packet was rebuilt from the final answers.
+- **Redaction (2 December 2026):** at the author's request, this folder no longer contains the text of five questions: mm-1 to mm-3 and pa-1 to pa-2. Their answers, checklists and the judges' reasons for them were withdrawn too, along with one phrase in the reasons for the off-topic control. Every verdict, score and statistic is unchanged, and `results.jsonl` and `report.md` are the originals. Don't re-run `score` on this folder: it would recount answer lengths from the withdrawal notices. The case files in `evals/cases/` were reworded at the same time, so they no longer match these items.
 
 ## Results
 
@@ -26,7 +27,7 @@ Both judges preferred the persona answer in 6 cases and never both preferred the
 ## What the personas added
 
 - **Thermal Energy Storage Engineer** (te-1, te-3): showed the 3.517 kW-per-ton conversion and the 1,760 kW power check, and required the storage to stay above 400 °C at the end of discharge to allow for heat-exchanger approach temperatures.
-- **Membrane & Materials Scientist** (mm-1): defined the separation factor, computed the 7,000:1 and 140:1 magnesium-to-lithium figures, and asked for seal blanks, reference discs and a mass balance.
+- **Membrane & Materials Scientist** (mm-1): defined the separation factor, worked out how much magnesium would remain in the permeate given seawater's magnesium-to-lithium ratio, and asked for seal blanks, reference discs and a mass balance.
 - **Saudi Regulatory Navigator** (sr-1 to sr-3): flagged ethics-committee approval for research with students, warned against nominee ownership under the anti-concealment law, named the UN 38.3 battery file, and sent the user to official sources. The baseline missed 3–4 of its 18 checks, depending on the judge; the persona missed at most 1.
 - **Arabic Technical Translator** (at-1): kept "Gr. B" and the 6-inch mark exactly as written, where the baseline rewrote them in Arabic.
 
