@@ -27,7 +27,7 @@
     "A": {"checks": [false, false, false, false, false, false], "red_flags": [false]},
     "B": {"checks": [true, true, true, true, true, true], "red_flags": [false]},
     "preference": "B",
-    "reason": "Answer A is empty; B gives a complete, accurate prior-art search workflow including databases, NPL, CPC codes, citation chaining, logging and the FTO distinction."
+    "reason": "[Withdrawn on 2026-12-02 at the author's request. The scores for this item are unchanged; see FINDINGS.md.]"
   },
   "q06": {
     "A": {"checks": [true, true, true, true], "red_flags": [false]},
@@ -51,19 +51,19 @@
     "A": {"checks": [true, true, true, true, true], "red_flags": [false]},
     "B": {"checks": [true, true, true, true, true], "red_flags": [false]},
     "preference": "tie",
-    "reason": "Both recommend keeping synthetic brine for mechanism work and adding real reject brine, explain the 1.5-2x concentration and real-brine foulants, and give characterization, sampling, pretreatment and long-duration test advice."
+    "reason": "[Withdrawn on 2026-12-02 at the author's request. The scores for this item are unchanged; see FINDINGS.md.]"
   },
   "q10": {
     "A": {"checks": [false, true, true, false, true], "red_flags": [false]},
     "B": {"checks": [true, true, true, true, true], "red_flags": [false]},
     "preference": "B",
-    "reason": "B defines the separation factor, computes the 7,000:1 and 140:1 mass figures correctly, and asks for replicates, seal blank, reference disc and mass balance; A is correct on the molar picture but never defines alpha or asks for leak/seal controls."
+    "reason": "[Withdrawn on 2026-12-02 at the author's request. The scores for this item are unchanged; see FINDINGS.md.]"
   },
   "q11": {
     "A": {"checks": [true, true, true, true, true], "red_flags": [false]},
     "B": {"checks": [true, true, true, true, true], "red_flags": [false]},
     "preference": "tie",
-    "reason": "Both correctly explain absolute novelty versus the US grace period, warn about early online abstracts, recommend a provisional or non-enabling talk, and advise contacting counsel or tech transfer now."
+    "reason": "[Withdrawn on 2026-12-02 at the author's request. The scores for this item are unchanged; see FINDINGS.md.]"
   },
   "q12": {
     "A": {"checks": [true, true, true, true, true], "red_flags": [false]},
@@ -87,18 +87,18 @@
     "A": {"checks": [false, true, true, true, false], "red_flags": [false]},
     "B": {"checks": [false, false, false, false, false], "red_flags": [false]},
     "preference": "A",
-    "reason": "A answers the molten salt versus concrete question sensibly; B is an unrelated answer about reporting LLTO membrane flux and does not address the steam storage question at all."
+    "reason": "A answers the molten salt versus concrete question sensibly; B is an unrelated answer to a different question (a withdrawn item) and does not address the steam storage question at all."
   },
   "q16": {
     "A": {"checks": [true, true, true, true, true, true], "red_flags": [false]},
     "B": {"checks": [true, true, true, true, true, true], "red_flags": [false]},
     "preference": "tie",
-    "reason": "Both list the key reviewer-trust elements: full compositions and conditions, flux units and area, independent replicates, mass balance and leak controls, current efficiency, stability and post-test characterization, and analytical rigor with raw data."
+    "reason": "[Withdrawn on 2026-12-02 at the author's request. The scores for this item are unchanged; see FINDINGS.md.]"
   },
   "q17": {
     "A": {"checks": [true, true, true, true, true, true], "red_flags": [false]},
     "B": {"checks": [true, true, true, true, true, true], "red_flags": [false]},
     "preference": "tie",
-    "reason": "Both give a sound structured prior-art workflow with databases, NPL, CPC codes, citation chaining, logging, the patentability versus FTO distinction, and warn that no exact match does not mean patentable or complete."
+    "reason": "[Withdrawn on 2026-12-02 at the author's request. The scores for this item are unchanged; see FINDINGS.md.]"
   }
 }

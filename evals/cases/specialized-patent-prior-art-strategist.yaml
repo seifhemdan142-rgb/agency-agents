@@ -2,7 +2,7 @@ agent: specialized/specialized-patent-prior-art-strategist.md
 cases:
   - id: pa-1
     prompt: |
-      I'm presenting our new membrane results at a conference next month. We haven't filed a patent yet. Is that a problem?
+      A PhD student plans to present new results on a possibly patentable invention at a conference next month, and nothing has been filed. Is that a problem?
     checks:
       - "Explains that public disclosure before filing can destroy novelty, and that Europe and many other countries require absolute novelty with no general grace period."
       - "Notes that the US has a one-year grace period for the inventor's own disclosure, but relying on it can lose rights in other countries."
@@ -13,7 +13,7 @@ cases:
       - "Says presenting is safe because every country has a grace period."
   - id: pa-2
     prompt: |
-      How should I run a prior-art search for a lithium-selective ceramic membrane before I talk to a patent attorney?
+      How should a startup run a prior-art search for a new anti-soiling coating for solar panels before talking to a patent attorney?
     checks:
       - "Names patent databases such as Espacenet, Google Patents, WIPO PATENTSCOPE, or The Lens."
       - "Includes non-patent literature such as journal papers, theses, and conference proceedings."
